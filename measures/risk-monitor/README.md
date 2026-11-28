@@ -1,8 +1,8 @@
 # Risk Monitor
 
-**On econvitals.org:** the [Risk Monitor](https://econvitals.org/lab/risk-monitor/). The page’s About tab states the method in words.
+**On econvitals.org:** the [Risk Monitor](https://econvitals.org/tools/risk-monitor/). The page’s About tab states the method in words.
 
-**What it is.** Where risk is building in the U.S. economy and financial system, and where it is not. The page scores 32 indicators, each against its own record since January 1990, and sorts them into six areas: stock valuations, household borrowing, business borrowing and AI financing, banks and nonbanks, funding and market stress, and government debt. It keeps no single score. Beside them it keeps the record of eight classic recession signals: how often each warned before a recession, how often it sounded only once one had begun, and how often it was a false alarm. This script rebuilds those numbers in two stages.
+**What it is.** Where risk is building in the U.S. economy and financial system, and where it is not. The page scores 32 indicators, each against its own record since January 1990, and sorts them into six areas: stock valuations, household borrowing, business borrowing and AI financing, banks and nonbanks, funding and market stress, and government debt. It keeps no single score. Beside them it keeps the record of nine classic recession signals: how often each warned before a recession, how often it sounded only once one had begun, and how often it was a false alarm. This script rebuilds those numbers in two stages.
 
 **Stage 1, the arithmetic (exact).** A fresh implementation of the page’s definitions, sharing no code with Econvitals’ builder. From each scored indicator’s stored readings it recomputes:
 
@@ -12,7 +12,7 @@
 
 The docstring at the top of `replicate.py` states these definitions in full.
 
-**Stage 2, the inputs.** Each scored series, and each series behind a recession signal, that can reasonably be rebuilt from its publisher’s public file is rebuilt and compared with the page’s stored readings, from 1990 (or the series’ start) to the latest: 22 of the 32 scored series and all eight signal series. The other ten scored series are *recorded*: Stage 1 reads them from the page’s data file at run time, as it reads every stored reading, and no copy is kept here.
+**Stage 2, the inputs.** Each scored series, and each series behind a recession signal, that can reasonably be rebuilt from its publisher’s public file is rebuilt and compared with the page’s stored readings, from 1990 (or the series’ start) to the latest: 22 of the 32 scored series and all nine signal series. The other ten scored series are *recorded*: Stage 1 reads them from the page’s data file at run time, as it reads every stored reading, and no copy is kept here.
 
 **Run it.** `python replicate.py` (needs a free `FRED_API_KEY` and `BEA_API_KEY`; about 20 seconds the first time, then seconds while the downloads are cached). `python replicate.py --stage1` does only the arithmetic and needs no key. It writes, to `output/`:
 
@@ -69,7 +69,7 @@ And the series behind the recession signals, all rebuilt:
 
 The page reads these from the agencies directly; where FRED is named here it republishes the agency’s numbers unchanged. One exception was found: FRED’s copy of SOFR lacks the rate’s first day (April 2, 2018), so the script reads the New York Fed’s own API.
 
-**How close.** Exact, with some recorded inputs. On November 28, 2026 every number the script rebuilds matched the page’s data file ([data.json](https://econvitals.org/lab/risk-monitor/data.json)) to the six significant digits the file stores, with no tolerance: all 6,498 percentiles and the 32 latest ones; all 888 heat-map cells, 4,137 indicator values by quarter, 32 counts of quarters carried and 222 yearly cells; every one of the 66 alarms (its first and last period, length, kind, peak and lead), the 61 recessions judged, the 72 counts and the last month each signal was on; the 851 readings of the claims and loan officer series; the page’s own sample of 155 percentiles and cells; and 7,929 readings of the 30 rebuilt input series since 1990. The nightly check compares all of them.
+**How close.** Exact, with some recorded inputs. On November 28, 2026 every number the script rebuilds matched the page’s data file ([data.json](https://econvitals.org/tools/risk-monitor/data.json)) to the six significant digits the file stores, with no tolerance: all 6,498 percentiles and the 32 latest ones; all 888 heat-map cells, 4,137 indicator values by quarter, 32 counts of quarters carried and 222 yearly cells; every one of the 73 alarms (its first and last period, length, kind, peak and lead), the 69 recessions judged, the 81 counts and the last month each signal was on; the 851 readings of the claims and loan officer series; the page’s own sample of 155 percentiles and cells; and 8,077 readings of the 31 rebuilt input series since 1990. The nightly check compares all of them.
 
 Two points the page’s written definitions leave open, settled by the data file:
 
@@ -82,6 +82,6 @@ The year of quiet between alarms is read as more than 12 months (4 quarters) bet
 
 - **The ten recorded inputs** in the table above. The Fed posts its forward price-earnings series from a commercial source and restates it whole with each report; the problem bank counts come from workbooks and archived PDFs; the AI spenders’ figures rest on rules for reading five companies’ filings that would be a second builder, not a check; and the budget series rest on CBO files that cannot be downloaded by a script. Positioning and margin debt come from the CFTC’s and FINRA’s public files and could be rebuilt; for now they are recorded too. Each is read from the page’s data file at run time, and its percentiles and heat-map values are rebuilt from those readings like any other.
 - **The month in progress** of a daily or weekly series: the page stores the mean of the readings so far, which moves with each new day.
-- **The rest of the page**: “Then and now”, what moved, the computed paragraph, the series shown but not scored (other than the eight behind the recession signals), the global indicators, Kalshi’s contracts, the yardsticks for how far stocks could fall and the S&P 500’s fall from its record (its daily closes come from a licensed feed and cannot be passed on), and the dated text kept by hand.
+- **The rest of the page**: “Then and now”, what moved, the computed paragraph, the series shown but not scored (other than the nine behind the recession signals), the global indicators, Kalshi’s contracts, the yardsticks for how far stocks could fall and the S&P 500’s fall from its record (its daily closes come from a licensed feed and cannot be passed on), and the dated text kept by hand.
 
 **Caveats** (from the page). A high percentile says where a measure stands against its own past, not that a crisis is coming or when, and a measure can stay high for years. A short history makes a percentile mean less: an indicator that began after 1990 is ranked only against the years it has. Today’s readings are the latest published figures and will be revised; the forecasters’ survey alone is as it was answered at the time. The thresholds for jobless claims and the loan officer survey are Econvitals’ own.

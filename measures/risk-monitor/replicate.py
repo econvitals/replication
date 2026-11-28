@@ -5,7 +5,7 @@ as far as public data allows, the readings themselves.
     python replicate.py --stage1   # only the arithmetic on the published readings (no keys, one download)
 
 The page scores 32 indicators against their own record since January 1990, averages them into a heat map
-of six areas, and keeps a record of eight recession signals. It reads them all from one data file (its
+of six areas, and keeps a record of nine recession signals. It reads them all from one data file (its
 address is `published` in check.json, the one place it is written). This script works in two stages.
 
 STAGE 1, THE ARITHMETIC (exact; a fresh implementation of the definitions on the page and in its method
@@ -588,11 +588,13 @@ def claims() -> dict:
     return monthly_mean(fred_d("ICSA"))
 
 
-def spf_recess2() -> dict:
+def spf_recess(col: str) -> dict:
+    """One column of the Philadelphia Fed's mean recession probabilities: RECESS2 is next quarter, RECESS5 the
+    fourth quarter after the survey."""
     x = pd.read_excel(io.BytesIO(get("https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/"
                                      "survey-of-professional-forecasters/data-files/files/mean_recess_level.xlsx",
                                      binary=True)))
-    return {f"{int(y)}-Q{int(q)}": float(v) for y, q, v in zip(x["YEAR"], x["QUARTER"], x["RECESS2"])
+    return {f"{int(y)}-Q{int(q)}": float(v) for y, q, v in zip(x["YEAR"], x["QUARTER"], x[col])
             if isinstance(v, (int, float)) and v == v}
 
 
@@ -628,7 +630,8 @@ REBUILT = {
     "claims": (claims, "Labor Department weekly claims (FRED: ICSA)"),
     "ebp_recession_prob": (lambda: ebp_file("est_prob", 100.0), "Federal Reserve Board, ebp_csv.csv"),
     "sloos_ci": (lambda: fred_q("DRTSCILM"), "Federal Reserve Board loan officer survey (FRED: DRTSCILM)"),
-    "spf_recess2": (spf_recess2, "Federal Reserve Bank of Philadelphia, mean_recess_level.xlsx"),
+    "spf_recess2": (lambda: spf_recess("RECESS2"), "Federal Reserve Bank of Philadelphia, mean_recess_level.xlsx"),
+    "spf_recess5": (lambda: spf_recess("RECESS5"), "Federal Reserve Bank of Philadelphia, mean_recess_level.xlsx"),
 }
 RECORDED = {
     "fwd_pe_fsr": "the Federal Reserve's Financial Stability Report chart data, posted twice a year from a "
