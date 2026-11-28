@@ -1,0 +1,4 @@
+# Python 3.14 (tested with 3.14.8). Exact versions used to produce and verify the results.
+matplotlib==3.11.0
+numpy==2.5.1
+pandas==2.3.3

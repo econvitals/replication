@@ -1,0 +1,121 @@
+{
+ "hh_debt_gdp": {
+  "name": "Household debt",
+  "long": "Mortgages, consumer credit and other loans owed by households and nonprofit organizations, from the Federal Reserve’s Financial Accounts of the United States, divided by GDP.",
+  "unit": "percent of GDP",
+  "src": "Federal Reserve Board; Bureau of Economic Analysis",
+  "url": "https://www.federalreserve.gov/releases/z1/"
+ },
+ "hh_dsr": {
+  "name": "Household debt payments",
+  "long": "Required payments on mortgages and consumer debt as a percent of households’ after-tax income (the debt service ratio), from the Federal Reserve Board.",
+  "unit": "percent of disposable income",
+  "src": "Federal Reserve Board",
+  "url": "https://www.federalreserve.gov/releases/dsr/"
+ },
+ "hh_delinq": {
+  "name": "Household debt 90 or more days past due",
+  "long": "The share of household debt balances that is 90 or more days past due, from the Federal Reserve Bank of New York’s Quarterly Report on Household Debt and Credit.",
+  "unit": "percent of balances",
+  "src": "Federal Reserve Bank of New York",
+  "url": "https://www.newyorkfed.org/microeconomics/hhdc"
+ },
+ "nyfed_cet1_big": {
+  "name": "Largest banks’ common equity capital ratio (discontinued)",
+  "long": "Common equity tier 1 capital of bank holding companies with more than $750 billion in assets as a percent of their risk-weighted assets, from the Federal Reserve Bank of New York’s Quarterly Trends for Consolidated U.S. Banking Organizations.",
+  "unit": "percent of risk-weighted assets",
+  "src": "Federal Reserve Bank of New York",
+  "url": "https://www.newyorkfed.org/research/banking_research/quarterly_trends.html"
+ },
+ "bank_capital_leverage": {
+  "name": "Bank capital, percent of assets",
+  "long": "Tier 1 capital of all FDIC-insured banks as a percent of their average total assets (the leverage ratio), from the FDIC.",
+  "unit": "percent",
+  "src": "Federal Deposit Insurance Corporation",
+  "url": "https://www.fdic.gov/quarterly-banking-profile"
+ },
+ "problem_banks_pct": {
+  "name": "Banks on the FDIC’s problem list, share of all banks",
+  "long": "The number of banks on the FDIC’s confidential problem list, which holds its two weakest supervisory ratings, as a percent of all insured banks.",
+  "unit": "percent",
+  "src": "Federal Deposit Insurance Corporation",
+  "url": "https://www.fdic.gov/quarterly-banking-profile"
+ },
+ "uninsured_deposits_share": {
+  "name": "Uninsured deposits",
+  "long": "Deposits above the federal insurance limit, as the FDIC estimates them, as a percent of banks’ domestic deposits.",
+  "unit": "percent of domestic deposits",
+  "src": "Federal Deposit Insurance Corporation",
+  "url": "https://www.fdic.gov/quarterly-banking-profile"
+ },
+ "bank_unrealized_pct_tier1": {
+  "name": "Banks’ unrealized gains or losses on securities",
+  "long": "The gap between the market value of banks’ bond holdings and what the banks paid for them, as a percent of their tier 1 capital, from banks’ reports to the FDIC; a negative number is a loss.",
+  "unit": "percent of tier 1 capital",
+  "src": "Federal Deposit Insurance Corporation",
+  "url": "https://www.fdic.gov/quarterly-banking-profile"
+ },
+ "bd_leverage": {
+  "name": "Securities dealers’ leverage",
+  "long": "Total financial assets of securities brokers and dealers divided by their equity capital, from the Federal Reserve’s Financial Accounts of the United States: the dollars of assets carried on each dollar of equity.",
+  "unit": "times",
+  "src": "Federal Reserve Board",
+  "url": "https://www.federalreserve.gov/releases/z1/"
+ },
+ "bdc_leverage_assets": {
+  "name": "Business development companies: assets per dollar of equity",
+  "long": "Total financial assets of business development companies, which lend to mid-sized firms, divided by their equity, from the Federal Reserve’s Financial Accounts of the United States.",
+  "unit": "times",
+  "src": "Federal Reserve Board",
+  "url": "https://www.federalreserve.gov/releases/z1/"
+ },
+ "bdc_leverage": {
+  "name": "Business development companies: debt per dollar of equity",
+  "long": "What business development companies owe divided by their equity, from the Federal Reserve’s Financial Accounts of the United States.",
+  "unit": "times",
+  "src": "Federal Reserve Board",
+  "url": "https://www.federalreserve.gov/releases/z1/"
+ },
+ "biz_debt_gdp": {
+  "name": "Business debt",
+  "long": "Debt securities and loans owed by nonfinancial businesses, corporate and noncorporate, from the Federal Reserve’s Financial Accounts of the United States, divided by GDP.",
+  "unit": "percent of GDP",
+  "src": "Federal Reserve Board; Bureau of Economic Analysis",
+  "url": "https://www.federalreserve.gov/releases/z1/"
+ },
+ "nfc_interest_coverage": {
+  "name": "Corporate interest coverage",
+  "long": "Nonfinancial corporations’ profits before tax plus their net interest payments, divided by their net interest payments, from the Bureau of Economic Analysis’s national accounts: how many times earnings cover the interest bill.",
+  "unit": "times",
+  "src": "Bureau of Economic Analysis",
+  "url": "https://www.bea.gov/itable/national-gdp-and-personal-income"
+ },
+ "gz_spread": {
+  "name": "Extra yield on corporate bonds",
+  "long": "The average gap between the yields on bonds of U.S. nonfinancial companies and the yields on Treasury securities of the same maturity (the Gilchrist–Zakrajšek spread), from the Federal Reserve Board.",
+  "unit": "percentage points",
+  "src": "Federal Reserve Board",
+  "url": "https://www.federalreserve.gov/econres/notes/feds-notes/updating-the-recession-risk-and-the-excess-bond-premium-20161006.html"
+ },
+ "mktcap_gdp": {
+  "name": "Value of U.S. stocks",
+  "long": "The market value of all U.S. corporate stock, closely held companies included, divided by GDP, from the Federal Reserve’s Financial Accounts of the United States and the Bureau of Economic Analysis.",
+  "unit": "percent of GDP",
+  "src": "Federal Reserve Board; Bureau of Economic Analysis",
+  "url": "https://www.federalreserve.gov/releases/z1/"
+ },
+ "margin_debt_gdp": {
+  "name": "Margin debt",
+  "long": "What investors have borrowed from their brokers against securities, from FINRA, divided by GDP.",
+  "unit": "percent of GDP",
+  "src": "FINRA; Bureau of Economic Analysis",
+  "url": "https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics"
+ },
+ "h8_nonbank_dom": {
+  "name": "Bank loans to nonbank financial firms, domestically chartered banks",
+  "long": "What domestically chartered commercial banks have lent to nonbank financial firms, seasonally adjusted, from the Federal Reserve’s weekly H.8 release.",
+  "unit": "$ billions",
+  "src": "Federal Reserve Board",
+  "url": "https://www.federalreserve.gov/releases/h8/current/default.htm"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "calendar": {
+  "2022": {
+   "capex": 157.762,
+   "ocf": 288.181
+  },
+  "2023": {
+   "capex": 154.162,
+   "ocf": 377.491
+  },
+  "2024": {
+   "capex": 239.087,
+   "ocf": 478.374
+  },
+  "2025": {
+   "capex": 411.528,
+   "ocf": 602.829
+  }
+ },
+ "latest_4q": {
+  "quarter": "2026-Q3",
+  "capex_4q": 691.015,
+  "ocf_4q": 723.756
+ },
+ "companies": [
+  "Microsoft",
+  "Alphabet",
+  "Amazon",
+  "Meta",
+  "Oracle"
+ ]
+}

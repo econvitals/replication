@@ -1,0 +1,23 @@
+company,item,value,unit,as_of,source,url
+Lehman Brothers,total assets,691.063,$ billions,2007-11-30,"Form 10-K for fiscal 2007 (filed January 29, 2008), consolidated statement of financial condition",https://www.sec.gov/Archives/edgar/data/806085/000110465908005476/a08-3530_110k.htm
+Lehman Brothers,total stockholders' equity,22.490,$ billions,2007-11-30,"Form 10-K for fiscal 2007, consolidated statement of financial condition",https://www.sec.gov/Archives/edgar/data/806085/000110465908005476/a08-3530_110k.htm
+Nvidia,marketable equity securities,44.2,$ billions,2026-10-25,"Earnings release and CFO commentary, fiscal Q3 2027 (Form 8-K, November 17, 2026)",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,publicly traded equity under lock-up carried in other assets,4.7,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,non-marketable equity securities,61.65,$ billions,2026-10-25,"Supplemental financial information, fiscal Q3 2027 (non-marketable equity securities; the balance-sheet line of non-marketable securities, 65.5, also holds instruments not identified as equity)",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,equity investment commitments,20,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,guarantee: SB Energy (OpenAI-tenant) credit support,105.0,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027; Form 8-K, August 17, 2026",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,guarantee: land and power and shell for neoclouds,3.5,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,guarantee: power and systems credit support,9.5,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,neocloud capacity agreements,32,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,cloud service agreements,28,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,cash and marketable debt securities,53.5,$ billions,2026-10-25,"Earnings release, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,long-term debt,32.4,$ billions,2026-10-25,"Earnings release, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,free cash flow first nine months of fiscal 2027,113.7,$ billions,2026-10-25,"CFO commentary, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Nvidia,free cash flow fourth quarter of fiscal 2026,34.9,$ billions,2026-01-25,Form 10-K for fiscal 2026 less the first three quarters (Econvitals arithmetic),https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=10-K
+Nvidia,basic weighted average shares fiscal Q3 2027,24.106,billions,2026-10-25,"Earnings release, fiscal Q3 2027",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/
+Federal Reserve stress test,common equity tier 1 ratio at start (32 banks),12.8,percent,2025-12-31,2026 Federal Reserve Stress Test Results (June 2026),https://www.federalreserve.gov/publications/2026-june-dodd-frank-act-stress-test-results.htm
+Federal Reserve stress test,common equity tier 1 ratio at its minimum in the severe scenario,11.2,percent,2025-12-31,2026 Federal Reserve Stress Test Results (June 2026),https://www.federalreserve.gov/publications/2026-june-dodd-frank-act-stress-test-results.htm
+Lehman Brothers,long-term borrowings,123.150,$ billions,2007-11-30,"Form 10-K for fiscal 2007, Item 6 selected financial data (excludes borrowings maturing within twelve months)",https://www.sec.gov/Archives/edgar/data/806085/000110465908005476/a08-3530_110k.htm
+Nvidia,total assets,372.188,$ billions,2026-10-25,"Earnings release, fiscal Q3 2027, condensed consolidated balance sheet",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm
+Nvidia,shareholders' equity,266.666,$ billions,2026-10-25,"Earnings release, fiscal Q3 2027, condensed consolidated balance sheet",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm
+Nvidia,balance-sheet long-term debt,32.371,$ billions,2026-10-25,"Earnings release, fiscal Q3 2027, condensed consolidated balance sheet",https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm

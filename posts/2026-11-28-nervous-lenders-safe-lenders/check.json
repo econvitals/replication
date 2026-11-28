@@ -1,0 +1,5 @@
+{
+  "status": "documented",
+  "why_not_compared": "the post's inputs are frozen and nothing it checks changes after publication; run_all.py rebuilds every number in the post from data/ (and licensed/ when supplied) and ends with verify.py, which checks all 115 numbers in the post: 115 PASS with the licensed files, 88 PASS and 28 SKIPPED without them (November 28, 2026)",
+  "compare": []
+}
