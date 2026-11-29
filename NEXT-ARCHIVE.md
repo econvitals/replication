@@ -6,6 +6,11 @@ design — which is why finished investigations belong here and never under `## 
 
 Written by `jobhost-ops/next_archive.py`, daily. Newest sweep first.
 
+## Swept 2026-11-29
+
+### Blocked
+- ~~[blocked] AI Bubble Part 4 (“Nervous Lenders Are Safe Lenders”): on the day the post goes out, copy its finished replication package from Dropbox `/Desk/Research/Wealth-Effect-MPC/AI-Bubble-Aftermath/part4/replication/` into `posts/<the post's slug>/` (leave `licensed/*.csv` out; its `.gitignore` already does), put the post's link in its README where it says “[link added at publication]”, rerun `python run_all.py` in a fresh venv (expect 88 PASS, 27 SKIPPED), add its row to the repo README, commit and push. Blocked on: the post's publication date (it is still in rounds). Done = the folder is live on GitHub and the post's closing note links to it.~~
+
 ## Swept 2026-11-18
 
 ### Next
