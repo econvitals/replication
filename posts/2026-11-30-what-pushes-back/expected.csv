@@ -1,0 +1,67 @@
+id,where,quote,metric,expected,tol,lo,hi,note
+T01,text,Ending AI investment would take about 0.3 percentage point off the level of GDP over time,CITED: Part 1 (the buildout raised the level of GDP 0.3 percent; FRB/US),0.3,,,,"from the Part 1 package, 2026-11-09-ai-boom-two-engines"
+T02,text,a plausible stock market decline another 0.6 percentage point over the next year,"CITED: Part 3 (25 percent decline, preferred specification)",0.6,,,,"from the Part 3 package, 2026-11-17-consumers-stock-crash"
+T03,text,About 75 percent of the money going into the AI buildout is being spent on foreign goods,ai_import_share,,,0.70,0.85,Part 1 assumed 75 percent; the by-type shares applied to the increase since 2023Q4 give the share here
+T04,text,the housing boom in the oughts was an even larger amount of domestic stuff,fig1_housing_domestic,,,0.75,,housing built at home exceeds the 1990s tech boom's (0.75)
+T05,text,"Employment in the core technology industries is actually down about 230,000 since the end of 2023",jobs_ai_tech_k,-230,5,,,thousands; December 2023 to October 2026
+T06,text,"the AI boom has added only about 130,000 jobs",jobs_ai_total_k,130,5,,,thousands; core technology plus nonresidential construction and electrical equipment
+T07,text,0.1 percent of all jobs,fig2_ai_total_pct,0.1,0.05,,,
+T08,text,against 1.7 percent in the telecom and computer boom of the 1990s,fig2_tech_total_pct,1.7,0.05,,,
+T08a,text,"A recent Stanford study estimates that the current pace of data center construction supports about 300,000 U.S. manufacturing jobs in its supply chain making things like building materials and electrical systems","CITED: Zoffer and Sampson, SIEPR policy brief, October 2026 (304,000)",,,,,
+T08b,text,about two and a half times as large relative to GDP in the 1990s,domestic_ratio_tech_vs_ai,2.5,0.25,,,"Figure 1 domestic content, 1990s boom over AI"
+T08c,text,and six times as large in the housing boom (Figure 1),domestic_ratio_housing_vs_ai,6,0.5,,,"Figure 1 domestic content, housing over AI"
+T09,text,private construction outside of data centers and power is down 17 percent over the last two years,constr_ex_dc_power_pct,-17,0.5,,,"adjusted for construction costs (PPI, final demand construction)"
+T10,text,led by factories (down 37 percent),fig3_factories,-37,0.5,,,
+T11,text,with home building and improvements down 11 to 21 percent,home_building_min_fall,-11,0.5,,,"smallest fall of single-family, apartments, improvements"
+T12,text,with home building and improvements down 11 to 21 percent,home_building_max_fall,-21,0.5,,,largest fall
+T13,text,about 1.3 million starts over the past year,starts_12m_avg_m,1.3,0.05,,,
+T14,text,below the average since 1959,starts_avg_since_1959_m,,,1.35,,the 1959-2026 average exceeds the past year's 1.34 million
+T15,text,even though the population has nearly doubled,population_ratio_vs_1959,,,1.8,1.999,now relative to 1959
+T16,text,"the high price of housing, which adjusted for inflation is above its 2006 bubble peak",real_hp_now_vs_2006_pct,,,0.0001,,"FHFA purchase-only index / CPI, percent above the 2006 peak"
+T17,text,housing construction is currently 3.6 percent of GDP,res_share_now,3.6,0.05,,,
+T18,text,its average of 4.2 percent of GDP since 1990,res_share_avg_since_1990,4.2,0.05,,,1990Q1 to the latest quarter
+T19,text,about twice as large an addition to the U.S. economy (adjusting both for imported content),housing_vs_ai_multiple_1990avg,2,0.25,,,0.9 x (1990 average - now) / AI domestic content (Figure 1)
+T20,text,the expectation of the Federal Reserve cutting rates by 50 basis points in 2026,"CITED: CME FedWatch, year-end 2026 implied rate on 2025-12-31 (3.04 percent vs a 3.625 midpoint)",50,,,,licensed (CME); about 60 basis points
+T21,text,the hike in September,hikes_2026_dates,2026-09-17,,,,the only 2026 increase in the target range's upper bound through the data's end
+T22,text,a nearly guaranteed one in December,"CITED: CME FedWatch, December 9 meeting, 99.7 percent (2026-11-27)",,,,,licensed (CME)
+T23,text,with the possibility of more next year,"CITED: FOMC Summary of Economic Projections, September 2026 (median 4.1 percent end-2026 and end-2027)",,,,,
+T24,text,The 10-year Treasury yield is up about 0.7 percentage point this year,ytd_10y_yield,0.7,0.05,,,"Econvitals Interest Rate Decomposer (zero-coupon 10-year), 2025-12-31 to the latest day"
+T25,text,attributes all of it to a higher expected path of short-term interest rates,ytd_10y_expected_path,,,0.689,,the expected-path change is at least the yield change
+T26,text,with the term premium ... slightly lower,ytd_10y_term_premium,,,-0.25,-0.0001,
+T27,text,it could cut rates by 4 percentage points or more (depending on how high the federal funds rate gets before the cuts),fed_upper_now,,,4.0,,upper bound of the target range now (4.25 after a December hike)
+T28,text,smaller than the 550 basis points after 2001,cut_2001_bp,550,0,,,6.50 (2000-05) to 1.00 (2003-06)
+T29,text,or the 500 basis points in 2007–08,cut_2007_08_bp,500,0,,,5.25 (2007-09) to an upper bound of 0.25 (2008-12)
+T30,text,Since 2019 federal debt held by the public is up about 20 percent of GDP,debt_rise_since_2019,20,1.5,,,"19.0 points, 2019Q4 to 2026Q2; deliberately rounded"
+T31,text,"according to standard rules, adds about half a percentage point to rates",debt_rate_effect_pp,0.5,0.05,,,"2.5 basis points per point of GDP (CBO, Gamber and Seliski 2019: 2 to 3)"
+T32,text,The dollar is at the high end of its historical range,dollar_percentile_since_2006,,,80,,"Fed real broad dollar index, percentile of its monthly history since 2006"
+T33,text,passed by a Democratic House and signed by a Republican President (February 2008 and March 2020),CITED: Economic Stimulus Act of 2008 (signed 2008-02-13); CARES Act (signed 2020-03-27),,,,,
+T34,text,nearly 90 percent of the loss of routine jobs since the mid-1980s came within a year of a recession,"CITED: Jaimovich and Siu, NBER w18334 (88 percent)",,,,,
+T35,text,Australia went nearly three decades without one,CITED: no Australian recession from 1991 to 2020 (about 29 years),,,,,
+T36,text,it would likely take about 1 percentage point off growth,CITED: 0.3 + 0.6 (T01 + T02),,,,,
+F01,figure 1,"Telecom and computers, made in the United States 0.7",fig1_tech_domestic,0.7,0.05,,,
+F02,figure 1,"Telecom and computers, imported 0.2",fig1_tech_imported,0.2,0.05,,,
+F03,figure 1,"Housing, made in the United States 1.8",fig1_housing_domestic,1.8,0.05,,,
+F04,figure 1,"Housing, imported 0.2",fig1_housing_imported,0.2,0.05,,,
+F05,figure 1,"AI, made in the United States 0.3",fig1_ai_domestic,0.3,0.05,,,
+F06,figure 1,"AI, imported 1.1",fig1_ai_imported,1.1,0.05,,,
+F07,figure 2,"Telecom and computers, technology industries +1.5",fig2_tech_tech_pct,1.5,0.05,,,
+F08,figure 2,"Telecom and computers, construction +0.2",fig2_tech_constr_pct,0.2,0.05,,,
+F09,figure 2,"Housing, construction +0.6",fig2_housing_constr_pct,0.6,0.05,,,
+F10,figure 2,"AI, technology industries −0.1",fig2_ai_tech_pct,-0.1,0.05,,,
+F11,figure 2,"AI, construction and electrical equipment +0.2",fig2_ai_constr_pct,0.2,0.05,,,
+F12,figure 2,"AI, total +0.1",fig2_ai_total_pct,0.1,0.05,,,
+F13,figure 3,Data centers +142%,fig3_data_centers,142,0.5,,,
+F14,figure 3,Power (incl. oil and gas) +9%,fig3_power,9,0.5,,,
+F15,figure 3,Health care −1%,fig3_health,-1,0.5,,,
+F16,figure 3,Single-family homes −11%,fig3_single_family,-11,0.5,,,
+F17,figure 3,Apartments −12%,fig3_multifamily,-12,0.5,,,
+F18,figure 3,Commercial (incl. warehouses) −14%,fig3_commercial,-14,0.5,,,
+F19,figure 3,Offices (excl. data centers) −15%,fig3_offices_ex_dc,-15,0.5,,,
+F20,figure 3,Educational −16%,fig3_educational,-16,0.5,,,
+F21,figure 3,Lodging −17%,fig3_lodging,-17,0.5,,,
+F22,figure 3,Home improvements −21%,fig3_improvements,-21,0.5,,,
+F23,figure 3,Factories −37%,fig3_factories,-37,0.5,,,
+F24,figure 4,"Residential investment, latest 3.6",res_share_now,3.6,0.05,,,
+F25,figure 4,"Average since 1990, 4.2",res_share_avg_since_1990,4.2,0.05,,,
+F26,figure 5,"10-year yield change, November 27: +0.7",ytd_10y_yield,0.7,0.05,,,
+T37,text,as shown in Figure 5 (term premium slightly lower),ytd_10y_term_premium,,,-0.25,-0.0001,the last bar of Figure 5

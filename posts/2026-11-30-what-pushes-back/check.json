@@ -1,0 +1,5 @@
+{
+  "status": "documented",
+  "why_not_compared": "the post's inputs are frozen and nothing it checks changes after publication; run_all.py rebuilds every number from data/ in a few seconds and ends with verify.py, which checks each one against the post",
+  "compare": []
+}
