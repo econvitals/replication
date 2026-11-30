@@ -32,17 +32,22 @@ note, sharing no code with Econvitals' builder). From each scored indicator's st
    the numbers the step before it stored: quarterly values are means of the rounded percentiles, cells
    means of the rounded quarterly values, years means of the rounded cells.
 
-3. THE SIX AREAS BY MONTH, for the month the file was built in (the month in progress), the month before
-   and the same month a year earlier, and for the months of the page's own sample. An indicator's value
-   in a month m is its percentile (rounded to six significant digits, as stored) for the period on its
-   own grid that holds m (the month; the quarter; the year, the FISCAL year for the four budget series),
-   or, when that period has no reading, for the latest earlier period that has one. It has no value
-   before the series begins, for a period before 1990, or when the period used ended more than 12 months
-   before m (its last month: the month itself, a quarter's third month, September of a fiscal year,
-   December of a calendar year). An area's reading is the plain mean of its indicators' values, rounded
-   to six significant digits; its whole percentile is that rounded half away from zero and held to 1
-   through 99; a change in points is the difference of two months' six-digit readings, rounded half away
-   from zero.
+3. THE SIX AREAS BY MONTH, for the month the file was built in (the month in progress) and for the months
+   of the page's own sample. An indicator's value in a month m is its percentile (rounded to six
+   significant digits, as stored) for the period on its own grid that holds m (the month; the quarter;
+   the year, the FISCAL year for the four budget series), or, when that period has no reading, for the
+   latest earlier period that has one. It has no value before the series begins, for a period before
+   1990, or when the period used ended more than 12 months before m (its last month: the month itself, a
+   quarter's third month, September of a fiscal year, December of a calendar year). An area's reading is
+   the plain mean of its indicators' values, rounded to six significant digits; its whole percentile is
+   that rounded half away from zero and held to 1 through 99.
+   Its two changes are like for like: each indicator's value is set against ITS OWN percentile a fixed
+   step back from the period it used, on its own grid - a quarter: 3 months, 1 quarter, or the same year
+   (a yearly figure does not move within its year); a year: 12 months, 4 quarters, or the year before -
+   or, when that period has no reading, the latest earlier one. An indicator with no such earlier value
+   (none at all, or only one before 1990) is left out of both sides of that comparison. The change is the
+   mean of the values minus the mean of the earlier values, over the same indicators, each mean rounded
+   to six significant digits, then rounded half away from zero to a whole number of points.
 
 4. THE RECESSION SIGNALS. Each signal is on or off at each of its readings. An ALARM is a run of readings
    with it on; once off it must stay off for a year (12 months; 4 quarters for the forecasters' survey)
@@ -76,13 +81,13 @@ Writes to output/ (keys are the positions the page's data file uses, so check.js
     percentiles.csv      indicator x period: the percentile         pct.csv           latest reading's percentile
     heat_rows.csv        area x quarter: the cell                   heat_parts.csv    area x indicator x quarter
     heat_held.csv        area x indicator: quarters carried         heat_years.csv    area x year: the cell
-    this_month.csv       area: the three months' readings, the whole percentile and the two changes
-    this_month_labels.csv  the three months
+    this_month.csv       area: the month's reading, its whole percentile, the earlier averages and the two changes
+    this_month_labels.csv  the month
     signal_alarms.csv    each alarm: first, last, n, kind, peak, lead
     signal_recessions.csv  each judged recession: kind, first_on, lead
     signal_counts.csv    the counts the page tabulates              signal_last_on.csv  last period on
     signal_tested.csv    claims and loan officer series rebuilt from the stored readings
-    checks.csv           the page's own sample of percentiles, heat cells and month readings, from the above
+    checks.csv           the page's own sample of percentiles, heat cells, month readings and their changes
     inputs.csv           every rebuilt reading, beside the page's   inputs_summary.csv  one line a series
 """
 from __future__ import annotations
@@ -208,8 +213,9 @@ def quarter_values(iid: str, ind: dict, p: dict, q0: int, q1: int) -> tuple[list
     return out, held
 
 
-def month_value(iid: str, ind: dict, p: dict, m: int):
-    """An indicator's percentile in month m (a month index), as section 3 of the docstring defines it."""
+def month_period(iid: str, ind: dict, p: dict, m: int):
+    """(the period an indicator uses for month m, its percentile), as section 3 of the docstring defines
+    them, or None."""
     g = ind["grid"]
     y, k = divmod(m, 12)
     if g == "M":
@@ -232,12 +238,41 @@ def month_value(iid: str, ind: dict, p: dict, m: int):
         last = u * 12 + (8 if iid in BUDGET else 11)              # September of a fiscal year, else December
     if m - last > 12 or u not in p:
         return None
-    return sig6(p[u])
+    return u, sig6(p[u])
+
+
+def month_value(iid: str, ind: dict, p: dict, m: int):
+    """An indicator's percentile in month m (a month index)."""
+    got = month_period(iid, ind, p, m)
+    return None if got is None else got[1]
+
+
+BACK = {"quarter": {"M": 3, "Q": 1, "A": 0}, "year": {"M": 12, "Q": 4, "A": 1}}
+
+
+def earlier_value(ind: dict, p: dict, u: int, span: str):
+    """The indicator's own percentile a quarter or a year (`span`) before period u, or the latest earlier
+    one with a reading; None when there is none, or only one before 1990."""
+    have = [t for t in stored(ind) if t <= u - BACK[span][ind["grid"]]]
+    return sig6(p[max(have)]) if have and max(have) in p else None
 
 
 def area_month(ids: list, ind: dict, pct_by: dict, m: int):
     xs = [x for x in (month_value(i, ind[i], pct_by[i], m) for i in ids) if x is not None]
     return sig6(sum(xs) / len(xs)) if xs else None
+
+
+def area_change(ids: list, ind: dict, pct_by: dict, m: int, span: str):
+    """(the mean of the values, the mean of the same indicators' earlier values) over the indicators that
+    have both, or (None, None)."""
+    now, then = [], []
+    for i in ids:
+        got = month_period(i, ind[i], pct_by[i], m)
+        e = None if got is None else earlier_value(ind[i], pct_by[i], got[0], span)
+        if e is not None:
+            now.append(got[1])
+            then.append(e)
+    return (sig6(sum(now) / len(now)), sig6(sum(then) / len(then))) if now else (None, None)
 
 
 def half_away(x: float) -> int:
@@ -286,16 +321,17 @@ def stage1(data: dict) -> dict:
                           "cell": fmt(sig6(sum(cells) / len(cells))) if cells else ""})
     write("heat_years", years)
 
-    # The six areas by month: the month the file was built in, the month before, the same month a year earlier.
+    # The six areas by month: the month the file was built in, with its changes from a quarter and a year earlier.
     m0 = idx(data["meta"]["asof"][:7], "M")
-    months = {"month": m0, "prev": m0 - 1, "year_ago": m0 - 12}
-    write("this_month_labels", [{"key": k, "value": lab(m, "M")} for k, m in months.items()])
+    write("this_month_labels", [{"key": "month", "value": lab(m0, "M")}])
     tm = []
     for a, ids in areas.items():
-        p, pp, py = (area_month(ids, ind, pct_by, m) for m in months.values())
-        tm.append({"key": a, "p": fmt(p), "whole": "" if p is None else min(99, max(1, half_away(p))),
-                   "prev_p": fmt(pp), "d_prev": "" if None in (p, pp) else half_away(p - pp),
-                   "year_p": fmt(py), "d_year": "" if None in (p, py) else half_away(p - py)})
+        p = area_month(ids, ind, pct_by, m0)
+        row = {"key": a, "p": fmt(p), "whole": "" if p is None else min(99, max(1, half_away(p)))}
+        for span, kp, kd in (("quarter", "quarter_p", "d_quarter"), ("year", "year_p", "d_year")):
+            now, then = area_change(ids, ind, pct_by, m0, span)
+            row[kp], row[kd] = fmt(then), "" if now is None else half_away(now - then)
+        tm.append(row)
     write("this_month", tm)
 
     # The page's own sample (`checks`), from the numbers above.
@@ -313,6 +349,11 @@ def stage1(data: dict) -> dict:
         elif c["what"] == "month":
             checks.append({"key": f"month|{c['area']}|{c['at']}",
                            "value": fmt(area_month(areas[c["area"]], ind, pct_by, idx(c["at"], "M")))})
+        elif c["what"] in ("month_dq", "month_dy"):
+            now, then = area_change(areas[c["area"]], ind, pct_by, idx(c["at"], "M"),
+                                    "quarter" if c["what"] == "month_dq" else "year")
+            checks.append({"key": f"{c['what']}|{c['area']}|{c['at']}",
+                           "value": "" if now is None else fmt(sig6(now - then))})
     write("checks", checks)
 
     signals(data)
