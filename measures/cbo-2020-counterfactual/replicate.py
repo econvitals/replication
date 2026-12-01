@@ -1,4 +1,4 @@
-"""CBO-2020 Counterfactual — rebuilds ten of the 47 series on econvitals.org/tools/cbo-jan2020/.
+"""CBO-2020 Counterfactual — rebuilds ten of the series in the CBO January 2020 view of econvitals.org/tools/trend-gaps/ (data file: tools/cbo-jan2020/data.json).
 
     python replicate.py            # data as they stood the day the live page was last built
     python replicate.py --latest   # today's data instead
@@ -35,7 +35,7 @@ WINDOW_START = pd.Period("2018Q1")    # the page starts here
 if "--latest" in sys.argv:
     AS_OF = None
 else:
-    AS_OF = published("tools/cbo-jan2020/data.json")["meta"]["generated"]
+    AS_OF = published("site:tools/cbo-jan2020/data.json")["meta"]["generated"]
 TODAY = pd.Timestamp(AS_OF or pd.Timestamp.today()).normalize()
 
 

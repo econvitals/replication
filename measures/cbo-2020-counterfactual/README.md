@@ -1,6 +1,6 @@
 # CBO-2020 Counterfactual
 
-**On econvitals.org:** the [CBO January-2020 Counterfactual Explorer](https://econvitals.org/tools/cbo-jan2020/). Method note: [Methods](https://econvitals.org/methods/#cbo-2020-counterfactual).
+**On econvitals.org:** the CBO January 2020 view of [Economy vs. Trend](https://econvitals.org/tools/trend-gaps/?p=all&t=cbo) (the CBO January-2020 Counterfactual Explorer until 2026-12-01). Method note: [Methods](https://econvitals.org/methods/#cbo-2020-counterfactual).
 
 **What it is.** CBO’s last projection before the pandemic, from *The Budget and Economic Outlook: 2020 to 2030* (January 2020), laid against what actually happened, for 47 economic variables. Each variable is shown as two quarterly lines from 2018 Q1: the actual data and CBO’s projection, put on today’s footing by one of four rules:
 

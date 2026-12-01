@@ -259,7 +259,13 @@ def eia(route: str, params: dict) -> pd.DataFrame:
 
 # ------------------------------------------------------------------------------ Econvitals
 def published(path: str) -> dict:
-    """A published Econvitals data file (e.g. "data/underlying-inflation-pce.json")."""
+    """A published Econvitals data file (e.g. "data/underlying-inflation-pce.json").
+
+    A "site:" prefix reads the copy served beside the page on econvitals.org and skips the data
+    repository, for a file whose only maintained copy is the site's (the CBO January-2020 data,
+    rewritten by Economy vs. Trend's build since 2026-12-01)."""
+    if path.startswith("site:"):
+        return json.loads(get(SITE_BASE + path[5:]))
     local = os.environ.get("ECONVITALS_PUBLISHED_DIR")
     if local and (Path(local) / path).exists():
         return json.loads((Path(local) / path).read_text())
