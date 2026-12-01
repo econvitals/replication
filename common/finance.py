@@ -87,8 +87,13 @@ MSPD = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt
 SOMA_DATES = "https://markets.newyorkfed.org/api/soma/asofdates/list.json"
 SOMA_TSY = "https://markets.newyorkfed.org/api/soma/tsy/get/asof/{d}.json"
 SOMA_AGENCY = "https://markets.newyorkfed.org/api/soma/agency/get/asof/{d}.json"
-CURVE = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-         "daily-treasury-rates.csv/{y}/all?type={kind}&field_tdr_date_value={y}&page&_format=csv")
+# Treasury's yield curves are static archive files: one a year from 2024, multi-year bundles before
+# (par-yield-curve-rates-2000-2009.csv ...). The manifest its rates page reads lists them all.
+# (The per-year "daily-treasury-rates.csv/{y}/all" export these scripts used was retired in 2026.)
+TREASURY_SITE = "https://home.treasury.gov"
+CURVE_MANIFEST = TREASURY_SITE + "/api/rates/manifest.json"
+CURVE_DIR = "/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/"
+CURVE_FILE = {"par": "par-yield-curve-rates", "real": "par-real-yield-curve-rates"}
 
 # Table 3's security classes. Before June 2004 Treasury filed TIPS as "Inflation-Indexed Notes"
 # and "Inflation-Indexed Bonds"; missing those drops about $200 billion of long debt.
@@ -199,14 +204,44 @@ def soma_agency(soma_date: str) -> list[dict]:
     return json.loads(get(SOMA_AGENCY.format(d=soma_date), timeout=300))["soma"]["holdings"]
 
 
+@functools.lru_cache(maxsize=None)
+def _curve_files() -> tuple[str, ...]:
+    man = json.loads(get(CURVE_MANIFEST))
+    return tuple(a["path"] for a in man.get("artifacts", []) if str(a.get("path", "")).endswith(".csv"))
+
+
 def treasury_curve(kind: str, year: int) -> pd.DataFrame:
     """Treasury's daily par ("par") or real ("real") yield curve for one year, percent; one row per
     business day, columns headed in years to maturity (1/12, 0.25, ..., 30)."""
-    t = {"par": "daily_treasury_yield_curve", "real": "daily_treasury_real_yield_curve"}[kind]
-    df = pd.read_csv(io.StringIO(get(CURVE.format(y=year, kind=t))))
-    df.index = pd.to_datetime(df.pop("Date"), format="%m/%d/%Y").dt.date
+    prefix = CURVE_DIR + CURVE_FILE[kind] + "-"
+    best = None                                      # the narrowest file covering `year`
+    for path in _curve_files():
+        span = path[len(prefix):-4].split("-") if path.startswith(prefix) else []
+        if span and all(x.isdigit() and len(x) == 4 for x in span):
+            lo, hi = int(span[0]), int(span[-1])
+            if lo <= year <= hi and (best is None or hi - lo < best[0]):
+                best = (hi - lo, path)
+    if best is None:
+        raise ValueError(f"Treasury lists no {kind} curve file covering {year}")
+    df = pd.read_csv(io.StringIO(get(TREASURY_SITE + best[1])), na_values=["N/A"])
+    date_col = next(c for c in df.columns if c.strip().lower() == "date")
+    # Dates are MM/DD/YYYY, except in the older bundles, which write M/D/YY.
+    raw = df.pop(date_col).astype(str)
+    df.index = pd.to_datetime(raw, format="%m/%d/%Y", errors="coerce").fillna(
+        pd.to_datetime(raw, format="%m/%d/%y", errors="coerce")).dt.date
+    df = df[[d == d and d.year == year for d in df.index]]
     tenors = {}
-    for col in df.columns:
-        n, unit = col.split()[0], col.split()[1].lower()
-        tenors[col] = float(n) / 12 if unit.startswith("mo") else float(n)
-    return df.rename(columns=tenors).sort_index()
+    for col in df.columns:                           # "1 Mo", "1.5 Month", "10 Yr", "10 YR" only
+        parts = col.split()
+        if len(parts) != 2:
+            continue
+        n, unit = parts[0], parts[1].lower()
+        if unit.startswith("mo"):
+            tenors[col] = float(n) / 12
+        elif unit.startswith(("yr", "year")):
+            tenors[col] = float(n)
+    df = df[list(tenors)].rename(columns=tenors)
+    # The 2026 files carry the long-term table's "20 YR" / "30 YR" ahead of the curve's own
+    # columns; the curve's (the later one) wins.
+    df = df.loc[:, ~df.columns.duplicated(keep="last")]
+    return df.sort_index()

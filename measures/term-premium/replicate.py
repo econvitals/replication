@@ -96,9 +96,10 @@ def par_tail(curve, par, freq, min_points):
 
 
 # ---------------------------------------------------------------- each economy's zero curve
+# One archive file a year from 2024 (the "daily-treasury-rates.csv/{y}/all" export was retired in
+# 2026). Only the last ~45 days are read here, so a pre-2024 multi-year bundle is never needed.
 TREASURY = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-            "daily-treasury-rates.csv/{y}/all?type=daily_treasury_yield_curve"
-            "&field_tdr_date_value={y}&page&_format=csv")
+            "daily-treasury-rate-archives/par-yield-curve-rates-{y}.csv")
 UST_TENORS = {"1 Mo": 1 / 12, "2 Mo": 2 / 12, "3 Mo": 0.25, "4 Mo": 4 / 12, "6 Mo": 0.5,
               "1 Yr": 1, "2 Yr": 2, "3 Yr": 3, "5 Yr": 5, "7 Yr": 7, "10 Yr": 10, "20 Yr": 20,
               "30 Yr": 30}
