@@ -1,0 +1,5 @@
+# Python 3.11 or later. run_all.py and verify.py use the standard library only.
+# Only the optional refresh/adb_origin_shares.py needs packages (versions used):
+numpy==2.5.1
+openpyxl==3.1.5
+requests==2.34.2

@@ -1,0 +1,5 @@
+{
+  "status": "documented",
+  "why_not_compared": "the inputs are frozen and nothing the Chart of the Day states changes after publication; run_all.py ends with verify.py, which checks every number in the text and every bar of the chart: 28 PASS of 28 (December 3, 2026)",
+  "compare": []
+}

@@ -1,0 +1,29 @@
+metric,expected,tol,source
+gross_Taiwan,241,0.5,text: Taiwan ($241 billion in the 12 months through September 2026)
+gross_Mexico,189,0.5,text: and Mexico ($189 billion)
+mexico_from_Taiwan_2022,8,0.5,text: their imports from Taiwan rose from $8 billion in 2022
+mexico_from_Taiwan_latest,83,0.5,text: to $83 billion over the most recent 12 months
+mexico_from_Vietnam_2022,3,0.5,text: their imports from Vietnam rose from $3 billion in 2022
+mexico_from_Vietnam_latest,25,0.5,text: to $25 billion
+value_added_China > value_added_Mexico,,,text: China actually jumps way ahead of Mexico
+value_added_South Korea > value_added_Mexico,,,text: as does South Korea
+gross_Taiwan,240.9,0.05,chart bar
+gross_Mexico,189.2,0.05,chart bar
+gross_Vietnam,142.8,0.05,chart bar
+gross_Thailand,89.5,0.05,chart bar
+gross_South Korea,50.7,0.05,chart bar
+gross_Malaysia,50.7,0.05,chart bar
+gross_China,28.2,0.05,chart bar
+gross_Japan,10.1,0.05,chart bar
+gross_United States,0.0,0.05,chart bar
+gross_All other,80.7,0.05,chart bar
+value_added_Taiwan,246.3,0.05,chart bar
+value_added_Mexico,48.8,0.05,chart bar
+value_added_Vietnam,40.0,0.05,chart bar
+value_added_Thailand,16.4,0.05,chart bar
+value_added_South Korea,89.1,0.05,chart bar
+value_added_Malaysia,39.3,0.05,chart bar
+value_added_China,148.5,0.05,chart bar
+value_added_Japan,37.6,0.05,chart bar
+value_added_United States,51.5,0.05,chart bar
+value_added_All other,165.1,0.05,chart bar

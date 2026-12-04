@@ -28,7 +28,7 @@ Shared readers for the public data sources are in `common/`.
 
 The one exception is [`simulator/`](simulator/): the Macroeconomic Simulator’s own engine, the Federal Reserve Board’s FRB/US model and data as the page’s runs were made from them, and a sample of those stored runs, with its own `requirements.txt` (Python 3.14) and a `verify.py` that rebuilds the sample, in place of `replicate.py`. It needs no network and no keys.
 
-Folders under [`posts/`](posts/) are the same kind of exception: each is the replication package of one of [Jason’s Occasional Posts](https://econvitals.org/posts/), with its own frozen data, `requirements.txt`, `run_all.py` and `verify.py`, which checks the post’s numbers. They need no network and no keys. A post that rests on licensed data gets a partial package: all the code and the public data, with each licensed input described in the folder’s `licensed/README.md` but not included, and `verify.py` skipping the numbers that need one.
+Folders under [`posts/`](posts/) are the same kind of exception: each is the replication package of one of [Jason’s Occasional Posts](https://econvitals.org/posts/) or of a Morning Note Chart of the Day that rests on an Econvitals estimate, with its own frozen data, `requirements.txt`, `run_all.py` and `verify.py`, which checks the post’s numbers. They need no network and no keys. A post that rests on licensed data gets a partial package: all the code and the public data, with each licensed input described in the folder’s `licensed/README.md` but not included, and `verify.py` skipping the numbers that need one.
 
 ## What “matches” means
 
@@ -88,6 +88,7 @@ Folders under [`posts/`](posts/) are the same kind of exception: each is the rep
 | Occasional Posts | [Consumers Can Handle a Stock Crash](posts/2026-11-17-consumers-stock-crash/) and its online appendix (November 17, 2026) | Exact for the post and the appendix (414 numbers, every appendix table cell); 3 numbers need the licensed S&P 500 and the county check is run by hand; run by hand |
 | Occasional Posts | [Nervous Lenders Are Safe Lenders](posts/2026-11-28-nervous-lenders-safe-lenders/) (November 28, 2026) | Exact for the post (115 numbers: 88 from the public data here, 27 more with the licensed stock prices and ICE BofA spreads described in its licensed/README.md); run by hand |
 | Occasional Posts | [What Pushes Back If AI Busts](posts/2026-11-30-what-pushes-back/) (November 30, 2026) | Exact (56 numbers from the public data here; 10 more cited from elsewhere and listed); run by hand |
+| Chart of the Day | [U.S. Imports of Data-Center Goods: Gross vs. Value Added](posts/2026-12-04-data-center-value-added/) (December 4, 2026) | Exact (28 numbers: every number in the text and every bar); run by hand |
 Not here yet: the [Fedspeak Tracker’s](https://econvitals.org/tools/fedspeak/) hawk–dove score, whose method is described on the Methods page.
 
 ## The nightly check
