@@ -1,6 +1,6 @@
 # Real Net Interest
 
-**On econvitals.org:** the net interest chart on [Fiscal](https://econvitals.org/fiscal/), and the series and its stat card in the [Fiscal Explorer](https://econvitals.org/tools/fiscal-explorer/). Method note: [Methods](https://econvitals.org/methods/#real-net-interest).
+**On econvitals.org:** the net interest chart on [Fiscal](https://econvitals.org/fiscal/), and the series and its stat card in the [U.S. Fiscal Explorer](https://econvitals.org/tools/fiscal-explorer/). Method note: [Methods](https://econvitals.org/methods/#real-net-interest).
 
 **What it is.** Part of every dollar of interest the government pays only compensates lenders for expected inflation, so it is not a real cost. Real net interest strips that part out, fiscal year by fiscal year:
 
