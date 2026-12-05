@@ -68,6 +68,7 @@ Folders under [`posts/`](posts/) are the same kind of exception: each is the rep
 | Household finance | [Loans to Lower Credit Scores](measures/loans-to-lower-credit-scores/) | Exact |
 | Household finance | [Real Net Worth by Wealth Group](measures/real-net-worth-by-wealth-group/) | Exact |
 | Fiscal | [Consolidated Debt Maturity](measures/consolidated-debt-maturity/) | Exact, with some recorded inputs |
+| Fiscal | [Global Fiscal Explorer](measures/global-fiscal-explorer/), including its Productivity scenarios | Exact, with some recorded inputs |
 | Fiscal | [U.S. Fiscal Explorer](measures/fiscal-explorer/), including its Productivity scenarios | Exact, with some recorded inputs |
 | Fiscal | [Real Net Interest](measures/real-net-interest/) | Exact, with some recorded inputs |
 | Fiscal | [Treasury Duration Index](measures/treasury-duration/) | Exact |

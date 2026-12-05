@@ -1,0 +1,24 @@
+{
+  "status": "recorded-inputs",
+  "timeout_seconds": 300,
+  "needs_keys": [],
+  "published": "site:tools/global-fiscal-explorer/data/fiscal.json",
+  "note": "The reproduction is compared with every baseline's own debt path in the page's data file, 2026-2056 (905 values on 2026-12-05). The productivity scenarios are compared with the figures of the Occasional Post \"Can AI Fix Government Budgets?\" (published_cases.csv, the post's own script to full precision), which the page's engine reproduces to the last digit; the page's build/check_cases.mjs holds the same figures. If the page's data is rebuilt and these move, update both together.",
+  "recorded_inputs_note": "Every input is a published projection read from the page's data file (data/fiscal.json) and the bad case's labor-market shock from data/ai_cases.json; those projections were typed or read from the publishers' tables and PDFs, several of which refuse scripted downloads. See README.md.",
+  "compare": [
+    {"output": "output/reproduction.csv", "output_index": "key", "output_column": "debt",
+     "published_glob": "countries.*.sources.*.debt.*", "last_n": 1000000, "at_least": 900, "tolerance": 0.000001},
+    {"output": "output/cases.csv", "output_index": "iso", "output_column": "good",
+     "published": "repo:measures/global-fiscal-explorer/published_cases.csv", "published_index": "iso", "published_column": "good",
+     "last_n": 100, "at_least": 10, "tolerance": 0.000001},
+    {"output": "output/cases.csv", "output_index": "iso", "output_column": "base",
+     "published": "repo:measures/global-fiscal-explorer/published_cases.csv", "published_index": "iso", "published_column": "base",
+     "last_n": 100, "at_least": 10, "tolerance": 0.000001},
+    {"output": "output/cases.csv", "output_index": "iso", "output_column": "bad",
+     "published": "repo:measures/global-fiscal-explorer/published_cases.csv", "published_index": "iso", "published_column": "bad",
+     "last_n": 100, "at_least": 10, "tolerance": 0.000001},
+    {"output": "output/cases.csv", "output_index": "iso", "output_column": "gap",
+     "published": "repo:measures/global-fiscal-explorer/published_cases.csv", "published_index": "iso", "published_column": "gap",
+     "last_n": 100, "at_least": 10, "tolerance": 0.000001}
+  ]
+}
