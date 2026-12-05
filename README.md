@@ -74,7 +74,7 @@ Folders under [`posts/`](posts/) are the same kind of exception: each is the rep
 | Fiscal | [Treasury Duration Index](measures/treasury-duration/) | Exact |
 | Yield decomposition | [Term Premium](measures/term-premium/) | Exact |
 | Analytic tools | [CBO-2020 Counterfactual](measures/cbo-2020-counterfactual/) | Exact, with some recorded inputs |
-| Analytic tools | [Inequality Explorer](measures/inequality-explorer/) | Run by hand |
+| Analytic tools | [Inequality Explorer](measures/inequality-explorer/) | Exact |
 | Analytic tools | [Market-Implied Expectations](measures/market-implied-expectations/) | Exact, with some recorded inputs |
 | Analytic tools | [Policy-Cycle Phase](measures/policy-cycle-phase/) | Exact |
 | Analytic tools | [Policy-Rule Tracker](measures/policy-rule-tracker/) | Exact |

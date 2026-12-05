@@ -262,6 +262,44 @@ nonelderly.index.name = "group"
 save(nonelderly.loc[SPLIT + ["all"]], HERE, f"nonelderly_{YEAR}")
 
 
+# ------------------------------------------------------------------------------ for the nightly check
+# The page's data.json stores each series as a list in the order of its `years` (1979 onward), and the
+# nightly check names a list's values by their position, so the same numbers are written here keyed
+# the way it names them: "var|group|i" for CBO's headline panel (`core`), "measure|i" for the Gini
+# and the medians. One row per key, a column for each of the three; a key the page does not carry
+# simply has nothing to compare with.
+def page_values() -> pd.DataFrame:
+    years = list(P[AFTER].index)
+    pos = {y: i for i, y in enumerate(years)}
+    rows: dict[str, dict[str, float]] = {}
+
+    def put(key, col, v):
+        if v is not None and not pd.isna(v):
+            rows.setdefault(key, {})[col] = float(v)
+    for var, frame in P.items():
+        for g in frame.columns:
+            for y, v in frame[g].items():
+                put(f"{var}|{g}|{pos[y]}", "core", v)
+    for c in gini.columns:
+        for y, v in gini[c].items():
+            if y in pos:
+                put(f"{c}|{pos[y]}", "gini", v)
+    meds = {c: med[col] for c, col in (("market", "market_inc"), ("before", "inc_before_transfers_taxes"),
+                                       ("after", "inc_after_transfers_taxes"))}
+    meds.update({c + "_adj": med["adj_" + meds[c].name] for c in ("market", "before", "after")})
+    for c, ser in meds.items():
+        for y, v in ser.items():
+            if y in pos:
+                put(f"{c}|{pos[y]}", "medians", v)
+    out = pd.DataFrame.from_dict(rows, orient="index")
+    out.index.name = "key"
+    return out
+
+
+(HERE / "output").mkdir(exist_ok=True)
+page_values().to_csv(HERE / "output" / "page_values.csv", float_format="%.12g")
+
+
 # ------------------------------------------------------------------------------ self-check
 def compare_with_live():
     """Compare with the page’s own data files. Never fails the run if the site is unreachable."""
