@@ -4,13 +4,18 @@
   "needs_keys": ["FRED_API_KEY"],
   "compare": [
     {"output": "output/baseline.csv", "output_column": "net_interest_pct",
-     "published": "data/federal-debt-service.json", "published_column": "net_interest",
-     "last_n": 42, "tolerance": 0.0001},
+     "published": "data/federal-debt-service.json", "published_column": "net_interest", "last_n": 42, "tolerance": 0.0001},
     {"output": "output/baseline.csv", "output_index": "date_dec31", "output_column": "debt_pct",
-     "published": "data/debt-gdp-cbo-vs-preferred-baseline.json", "published_column": "cbo",
-     "last_n": 117, "tolerance": 0.001},
+     "published": "data/debt-gdp-cbo-vs-preferred-baseline.json", "published_column": "cbo", "last_n": 117, "tolerance": 0.001},
     {"output": "output/baseline.csv", "output_column": "deficit_pct",
-     "published": "data/deficit-gdp-history.json", "published_column": "value",
-     "last_n": 126, "tolerance": 0.0002}
+     "published": "data/deficit-gdp-history.json", "published_column": "value", "last_n": 126, "tolerance": 0.0002},
+    {"output": "output/productivity_scenarios.csv", "output_index": "date_dec31", "output_column": "debt_pct_no_ai",
+     "published": "data/debt-gdp-ai-scenarios.json", "published_column": "no_ai", "last_n": 33, "tolerance": 0.001},
+    {"output": "output/productivity_scenarios.csv", "output_index": "date_dec31", "output_column": "debt_pct_good",
+     "published": "data/debt-gdp-ai-scenarios.json", "published_column": "good", "last_n": 33, "tolerance": 0.001},
+    {"output": "output/productivity_scenarios.csv", "output_index": "date_dec31", "output_column": "debt_pct_base",
+     "published": "data/debt-gdp-ai-scenarios.json", "published_column": "base", "last_n": 33, "tolerance": 0.001},
+    {"output": "output/productivity_scenarios.csv", "output_index": "date_dec31", "output_column": "debt_pct_bad",
+     "published": "data/debt-gdp-ai-scenarios.json", "published_column": "bad", "last_n": 33, "tolerance": 0.001}
   ]
 }

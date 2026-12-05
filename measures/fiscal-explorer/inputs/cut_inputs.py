@@ -7,18 +7,30 @@ exactly which cells each number came from, and redo the cut if CBO publishes a n
 
 The folder must hold, under these names (download them by hand; CBO refuses scripted downloads):
     51118-2026-02-Budget-Projections.xlsx      CBO, cbo.gov/publication/61882 (February 2026)
+    55022-2026-02-Historical-Economic-Data-Annual-FY.csv
+                                               CBO, cbo.gov/data/budget-economic-data (February 2026)
     51134-2026-02-Historical-Budget-Data.xlsx  CBO, cbo.gov/publication/61882 (February 2026)
     51119-2026-02-25-LTBO-Budget.xlsx          CBO, cbo.gov/publication/62044 (February 2026)
     57054-2026-02-LTBO-econ.xlsx               CBO, cbo.gov/publication/62044 (February 2026)
     hist01z1.xlsx, hist01z2.xlsx, hist03z1.xlsx, hist07z1.xlsx
                                                OMB Historical Tables, FY2027 Budget
 The Census figures (Series F 1) are typed from the printed table; see the README.
+
+The two explorer_*.csv files are not cut from a government file: they are tables the U.S. Fiscal
+Explorer carries inside its public page (the responses of the budget to faster productivity
+growth, higher unemployment and a lower labor share, and four current-policy alternatives), read
+straight from that page. `python cut_inputs.py --explorer-tables` rewrites just those two.
 """
+import json
+import re
 import sys
+import urllib.request
 from pathlib import Path
 
 import openpyxl
 import pandas as pd
+
+PAGE = "https://econvitals.org/tools/fiscal-explorer/"
 
 HERE = Path(__file__).resolve().parent
 
@@ -40,7 +52,8 @@ def main(src: Path):
     years = list(range(2025, 2037))
     want = {"revenues": (17, "Total"), "outlays": (24, "Total"), "net_interest": (23, "Net interest"),
             "deficit_neg": (27, "Total deficit"), "primary_deficit_neg": (30, "Primary deficit"),
-            "debt_held_public": (31, "Debt held by the public"), "gdp": (33, "GDP")}
+            "debt_held_public": (31, "Debt held by the public"), "gdp": (33, "GDP"),
+            "discretionary": (22, "Discretionary")}
     out = {}
     for name, (r, label) in want.items():
         row = t11[r - 1]
@@ -67,7 +80,7 @@ def main(src: Path):
     #    Long-Term Budget Outlook, sheet "1. Summary Ext Baseline".
     cols = {6: "revenues_pct", 13: "noninterest_outlays_pct", 14: "net_interest_pct",
             15: "outlays_pct", 16: "primary_deficit_neg_pct", 17: "deficit_neg_pct",
-            18: "debt_pct", 21: "gdp_trillions"}
+            18: "debt_pct", 21: "gdp_trillions", 12: "discretionary_pct"}
     lt = [r for r in rows(src / "51119-2026-02-25-LTBO-Budget.xlsx", "1. Summary Ext Baseline")
           if isinstance(r[0], int) and 2026 <= r[0] <= 2056]
     pd.DataFrame({name: {r[0]: num(r[j]) for r in lt} for j, name in cols.items()}).rename_axis(
@@ -81,10 +94,22 @@ def main(src: Path):
     g_row = next(r for r in ec if isinstance(r[0], str) and r[0].strip().lower().startswith("nominal gdp"))
     r_row = next(r for r in ec if isinstance(r[0], str)
                  and "all federal debt held by the public" in r[0].lower())
-    rates = {y: (num(r_row[j]), num(g_row[j])) for j, y in enumerate(hdr)
+    #    Also the growth of the GDP price index (calendar years), which the productivity
+    #    scenarios' good case grows discretionary spending by.
+    p_row = next(r for r in ec if isinstance(r[0], str)
+                 and r[0].strip().lower().startswith("growth of the gdp price index"))
+    rates = {y: (num(r_row[j]), num(g_row[j]), num(p_row[j])) for j, y in enumerate(hdr)
              if isinstance(y, int) and 2025 <= y <= 2056}
-    pd.DataFrame(rates, index=["interest_rate_pct", "nominal_gdp_growth_pct"]).T.rename_axis(
+    pd.DataFrame(rates, index=["interest_rate_pct", "nominal_gdp_growth_pct",
+                               "gdp_price_growth_pct"]).T.rename_axis(
         "year").to_csv(HERE / "cbo_ltbo_interest_and_growth_2026-02.csv")
+
+    # 4b. CBO's projected unemployment rate, fiscal years 2026-2036 (percent), from the data file
+    #     of its economic projections (column `unemployment_rate`, unrounded): the path the bad
+    #     case's rise to 15 percent starts from.
+    econ = pd.read_csv(src / "55022-2026-02-Historical-Economic-Data-Annual-FY.csv", index_col="date")
+    econ.loc[2026:2036, "unemployment_rate"].rename("unemployment_rate_pct").rename_axis(
+        "fiscal_year").to_csv(HERE / "cbo_unemployment_rate_2026-02.csv")
 
     # 5. OMB Historical Tables, 1901-1990: receipts, outlays and the surplus (Table 1.1,
     #    millions), fiscal-year GDP (Table 1.2, billions, from 1930), net interest (Table 3.1,
@@ -116,5 +141,56 @@ def main(src: Path):
     print("wrote the CSVs in", HERE)
 
 
+def explorer_tables():
+    """6. Two tables the Explorer carries in its page (const FISCAL_DATA = {...}), in billions
+    of dollars by fiscal year, 2026-2056.
+
+    explorer_rules_of_thumb_2026-02.csv — how the budget responds to the economy:
+      productivity_*   per 1 percentage point of faster total factor productivity growth, every
+                       year: revenues, mandatory outlays, nominal GDP, and net interest from the
+                       higher interest rates and from inflation that CBO's rule of thumb attaches.
+                       CBO's interactive workbook (cbo.gov/publication/61914) for 2026-2036,
+                       extended to 2056 by Econvitals.
+      unemployment_mandatory          per 1 point of unemployment in one year (outlays by year since)
+      labor_share_revenues, _mandatory  per 1 percent of GDP more in wages and salaries (and less in
+                       profits) in one year; a falling labor share is a negative amount of it
+                       Both from CBO's Budgetary Feedback Model
+                       (github.com/US-CBO/budgetary-feedback-model), through Econvitals' mapping.
+    explorer_policy_alternatives_2026-02.csv — four current-policy alternatives, each as its
+      change in revenues and in outlays: extending the expiring tax cuts, undoing the low-income
+      cuts and extending the enhanced health insurance credits, letting the new tariffs expire,
+      and holding defense at a constant share of GDP.
+    """
+    req = urllib.request.Request(PAGE, headers={"User-Agent": "econvitals-replication"})
+    html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    page, _ = json.JSONDecoder().raw_decode(html[re.search(r"const FISCAL_DATA\s*=\s*", html).end():])
+    years = page["econ"]["meta"]["years"]
+    lev = page["econ"]["levers"]
+    prod, unemp, share = (lev["productivity"]["shapes"]["annual_full"], lev["unemployment"]["shapes"]["one_time"],
+                          lev["laborshare"]["shapes"]["one_time"])
+    pd.DataFrame({"productivity_revenues": prod["d_revenues"],
+                  "productivity_mandatory": prod["d_mandatory"],
+                  "productivity_gdp": prod["d_nominal_gdp_fy"],
+                  "productivity_interest_from_rates": prod["d_ni_from_rates"],
+                  "productivity_interest_from_inflation": prod["d_ni_from_inflation"],
+                  "unemployment_mandatory": unemp["d_mandatory"],
+                  "labor_share_revenues": share["d_revenues"],
+                  "labor_share_mandatory": share["d_mandatory"]},
+                 index=pd.Index(years, name="fiscal_year")).to_csv(HERE / "explorer_rules_of_thumb_2026-02.csv")
+    alts = {}
+    for name in page["ai"]["dials"]:
+        for kind, col in (("revenue", "revenues"), ("outlay", "outlays")):
+            total = {y: 0.0 for y in years}
+            for by_year in page["scenarios"][name].get(kind, {}).values():
+                for y, v in by_year.items():
+                    if int(y) in total:
+                        total[int(y)] += v
+            alts[f"{name}_{col}"] = total
+    pd.DataFrame(alts).rename_axis("fiscal_year").to_csv(HERE / "explorer_policy_alternatives_2026-02.csv")
+    print("wrote the two explorer_*.csv files from", PAGE, "(built", page["meta"].get("built"), ")")
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    if sys.argv[1] != "--explorer-tables":
+        main(Path(sys.argv[1]))
+    explorer_tables()

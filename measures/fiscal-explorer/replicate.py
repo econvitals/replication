@@ -1,8 +1,10 @@
-"""Fiscal Explorer — rebuilds the baseline budget the Explorer starts from
-(econvitals.org/tools/fiscal-explorer/), plus two worked examples of the arithmetic on top.
+"""U.S. Fiscal Explorer — rebuilds the baseline budget the Explorer starts from
+(econvitals.org/tools/fiscal-explorer/), plus three worked examples of the arithmetic on top:
+the fiscal gap, the interest-rate dial and the Productivity scenarios tab's four lines.
 
-    python replicate.py      # needs FRED_API_KEY; writes output/baseline.csv,
-                             # output/rate_scenario.csv and output/fiscal_gap.csv
+    python replicate.py      # needs FRED_API_KEY; writes output/baseline.csv, fiscal_gap.csv,
+                             # rate_scenario.csv, productivity_scenarios.csv and
+                             # productivity_summary.csv
 
 The baseline is federal revenues, outlays, net interest, the deficit and debt held by the public,
 fiscal years 1901-2056, in billions of dollars and as a percent of GDP:
@@ -154,7 +156,155 @@ print("Debt in 2056 with rates 1 point higher from 2027: "
       f"{scen['debt_pct_rates_plus_1pt'].iloc[-1]:.1f}% of GDP, against {d.loc[2056]:.1f}%")
 
 
-# ---------------------------------------------------------------- 5. self-check against the live page
+# ---------------------------------------------------------------- 5. worked example: productivity scenarios
+# The Explorer's "Productivity scenarios" tab: what faster productivity growth from AI would do to
+# debt, under three sets of assumptions about what comes with it (the cases of the Occasional Post
+# "Can AI Fix Government Budgets?"). Here at the tab's default: 0.5 point a year of extra real GDP
+# growth from 2027.
+#
+#   No AI      the starting point: the baseline above plus half of each of four current-policy
+#              alternatives (about 1.0 percent of GDP a year of extra primary deficit).
+#   Good case  + faster productivity, with no rise in interest rates from the faster growth, and
+#              discretionary spending growing only with inflation.
+#   Base case  + faster productivity, with CBO's rule that interest rates rise with growth, and
+#              discretionary spending holding its share of GDP from 2031.
+#   Bad case   base case + unemployment rising in a straight line to 15 percent in 2036 and
+#              labor's share of national income falling from 60.8 to 50 percent by 2056. GDP is
+#              the base case's; the shock is about who receives the income.
+# On every line, interest rates are 2 basis points higher for each point by which debt exceeds
+# the baseline's as a share of GDP (and lower when it is below), repricing as debt rolls over.
+#
+# The budget's responses to productivity, unemployment and the labor share are the Explorer's own
+# tables (inputs/explorer_rules_of_thumb_2026-02.csv): CBO's rules of thumb for 2026-2036 extended
+# to 2056, and CBO's Budgetary Feedback Model through Econvitals' mapping. They are taken as the
+# Explorer carries them; everything done WITH them is below.
+rot = read_input(HERE, "explorer_rules_of_thumb_2026-02.csv")        # $ billions per unit, by fiscal year
+alts = read_input(HERE, "explorer_policy_alternatives_2026-02.csv")  # $ billions, change from baseline
+cbo_u = read_input(HERE, "cbo_unemployment_rate_2026-02.csv")["unemployment_rate_pct"]
+SIM = list(range(2026, 2057))                 # fiscal 2026 is closed: every change starts in 2027
+END = SIM[-1]
+POLICY_SHARE = 0.5                            # "realistic" = half of each current-policy alternative
+FEEDBACK_BP = 2.0                             # basis points per point of debt above the baseline's
+BASE_DISC_FROM, DISC_SWITCH = 2031, 2040      # base case; and the year CBO's own rule switches to GDP
+U_END, U_YEAR = 15.0, 2036                    # bad case: the unemployment rate, and when it gets there
+LS_NOW, LS_END, LS_YEAR = 60.8, 50.0, END     # labor's share of national income (BEA, 2025), bad case
+NI_GDP, WAGE_SHARE = 0.837, 0.82              # national income / GDP (BEA); wages / compensation (CBO)
+
+G = b["gdp"]
+disc = pd.Series(index=pd.Index(SIM), dtype=float)                  # CBO's discretionary outlays
+disc.loc[2026:2036] = cbo10.loc[2026:2036, "discretionary"]
+disc.loc[2037:END] = ltbo.loc[2037:END, "discretionary_pct"] / 100 * G.loc[2037:END]
+price_cy = {2024: 1.0}                                               # GDP price index, calendar years
+for y in range(2025, END + 1):
+    price_cy[y] = price_cy[y - 1] * (1 + rates.loc[y, "gdp_price_growth_pct"])
+price = {y: 0.25 * price_cy[y - 1] + 0.75 * price_cy[y] for y in SIM}   # fiscal years
+policy_rev = {y: POLICY_SHARE * alts.loc[y, [c for c in alts if c.endswith("_revenues")]].sum() for y in SIM}
+policy_out = {y: POLICY_SHARE * alts.loc[y, [c for c in alts if c.endswith("_outlays")]].sum() for y in SIM}
+
+
+def one_year_later(col, scale):
+    """A rule-of-thumb response, scaled, starting a year later and kept at its share of GDP."""
+    return {y: (scale * rot.loc[y - 1, col] / G[y - 1] * G[y] if y > SIM[0] else 0.0) for y in SIM}
+
+
+def path_response(col, level):
+    """Percent-of-GDP response to a path of levels, adding up the response to each year's step."""
+    lagged = {y - SIM[0]: rot.loc[y, col] / G[y] * 100 for y in SIM}
+    step = {y: level[y] - (level[y - 1] if y > SIM[0] else 0.0) for y in SIM}
+    return {y: sum(step[s] * lagged[y - s] for s in SIM if s <= y) for y in SIM}
+
+
+def line(tfp=0.0, rate_share=1.0, disc_from=None, real_disc=False, labor=False, tighten=0.0):
+    """One line: debt as a percent of GDP by fiscal year, and the line's GDP.
+
+    tfp         faster total factor productivity growth, points a year (CBO's rule of thumb)
+    rate_share  the share of CBO's productivity-to-interest-rate response kept (0 = none)
+    disc_from   the year from which discretionary spending holds its share of GDP
+    real_disc   discretionary spending grows only with inflation (after CBO's 2040 switch too)
+    labor       the bad case's unemployment and labor-share paths
+    tighten     a permanent cut in the primary deficit from 2027, percent of the line's GDP
+    """
+    d_gdp = one_year_later("productivity_gdp", tfp)
+    gm = {y: G[y] + d_gdp[y] for y in SIM}
+    d_rev = one_year_later("productivity_revenues", tfp)
+    d_mand = one_year_later("productivity_mandatory", tfp)
+    ni_rates = one_year_later("productivity_interest_from_rates", tfp * rate_share)
+    ni_infl = one_year_later("productivity_interest_from_inflation", tfp)
+    if real_disc:
+        disc_path = {y: disc[y] if y <= DISC_SWITCH else disc[DISC_SWITCH] * price[y] / price[DISC_SWITCH] for y in SIM}
+    elif disc_from:
+        disc_path = {y: disc[y] if y < disc_from else disc[disc_from] / gm[disc_from] * gm[y] for y in SIM}
+    else:
+        disc_path = dict(disc)
+    rev = {y: policy_rev[y] + d_rev[y] for y in SIM}
+    out = {y: policy_out[y] + d_mand[y] + disc_path[y] - disc[y] for y in SIM}
+    if labor:
+        ramp = lambda y, by: min(max(0, y - SIM[0]), by - SIM[0]) / (by - SIM[0])
+        u_gap = {y: ramp(y, U_YEAR) * (U_END - cbo_u.get(y, cbo_u.iloc[-1])) for y in SIM}
+        wages = {y: -(LS_NOW - LS_END) * NI_GDP * WAGE_SHARE * ramp(y, LS_YEAR) for y in SIM}   # % of GDP
+        u_out = path_response("unemployment_mandatory", u_gap)       # outlays only: GDP is unchanged
+        w_rev, w_out = path_response("labor_share_revenues", wages), path_response("labor_share_mandatory", wages)
+        for y in SIM:
+            out[y] += (u_out[y] + w_out[y]) / 100 * gm[y]
+            rev[y] += w_rev[y] / 100 * gm[y]
+    extra, premium, gap_prev, debt_pct = 0.0, 0.0, 0.0, {}
+    for y in SIM:
+        # the debt-sensitive premium reprices as debt rolls over (one-sixth a year), like section 4
+        premium = FEEDBACK_BP / 10000 * gap_prev / MATURITY + (1 - 1 / MATURITY) * premium
+        interest = (rates.loc[y, "interest_rate_pct"] * extra + ni_rates[y] + ni_infl[y]
+                    + premium * (b.loc[y - 1, "debt"] + extra))
+        cut = tighten / 100 * gm[y] if y >= 2027 else 0.0
+        extra += out[y] - rev[y] - cut + interest
+        debt_pct[y] = 100 * (b.loc[y, "debt"] + extra) / gm[y]
+        gap_prev = debt_pct[y] - d.loc[y]
+    return debt_pct, gm
+
+
+def gdp_growth_added(tfp):
+    """Average extra real GDP growth a year, 2026-2056, from that much faster productivity."""
+    return ((line(tfp)[1][END] / G[END]) ** (1 / (END - SIM[0])) - 1) * 100
+
+
+def bisect(too_low, lo, hi, steps):
+    for _ in range(steps):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if too_low(mid) else (lo, mid)
+    return (lo + hi) / 2
+
+
+GROWTH = 0.5                                                          # the tab's default
+TFP = round(bisect(lambda t: gdp_growth_added(t) < GROWTH, 0.0, 3.0, 40), 4)
+CASES = {"no_ai": dict(),
+         "good": dict(tfp=TFP, rate_share=0.0, real_disc=True),
+         "base": dict(tfp=TFP, rate_share=1.0, disc_from=BASE_DISC_FROM),
+         "bad": dict(tfp=TFP, rate_share=1.0, disc_from=BASE_DISC_FROM, labor=True)}
+target = line()[0][SIM[0]]                                            # debt in 2026, percent of GDP
+paths, summary = {}, []
+for name, kw in CASES.items():
+    paths[name] = line(**kw)[0]
+    # the fiscal gap: the permanent primary tightening from 2027 that returns debt to `target` in 2056
+    gap_case = bisect(lambda x: line(**kw, tighten=x)[0][END] > target, -10.0, 15.0, 50)
+    needed = None
+    if name != "no_ai":                                               # the growth that does it alone
+        alone = {k: v for k, v in kw.items() if k != "tfp"}
+        if line(tfp=5.0, **alone)[0][END] <= target:
+            needed = gdp_growth_added(bisect(lambda t: line(tfp=t, **alone)[0][END] > target, 0.0, 5.0, 40))
+    summary.append({"case": name, "debt_2056_pct": paths[name][END], "fiscal_gap_pct_gdp": gap_case,
+                    "growth_needed_pp": needed})
+prod = pd.DataFrame({f"debt_pct_{name}": {**{y: d.loc[y] for y in (2024, 2025)}, **paths[name]}
+                     for name in CASES})
+prod.index = pd.to_datetime([f"{y}-01-01" for y in prod.index])
+prod.index.name = "date"
+prod.insert(0, "date_dec31", [f"{ts.year}-12-31" for ts in prod.index])
+save(prod, HERE, "productivity_scenarios")
+summary = pd.DataFrame(summary).set_index("case")
+save(summary, HERE, "productivity_summary")
+print(f"\nProductivity scenarios, {GROWTH} point of extra GDP growth (productivity {TFP}); "
+      f"debt back to {target:.1f}% of GDP by {END}:")
+print(summary.round(2).to_string())
+
+
+# ---------------------------------------------------------------- 6. self-check against the live page
 def check_live_page():
     """Compare every dollar figure with the copy built into the live Explorer page.
 
@@ -188,7 +338,32 @@ def check_live_page():
     print(f"\nLive page ({len(cmp)} numbers in $ billions): largest difference {worst:.4f}")
     # The page rounds every dollar figure to $1 million; nine OMB-era deficits differ by one
     # rounding step because the page takes them from OMB's printed balance, not CBO's.
-    return 1 if worst > 0.002 else 0
+    return 1 if worst > 0.002 or check_productivity_record() else 0
+
+
+def check_productivity_record():
+    """Compare section 5 with the record the live page ships beside it (fingerprint.json): the
+    numbers the Explorer's own engine gives for its default Productivity scenarios view. The site
+    refuses to deploy a page that does not reproduce that record exactly, so it is the page."""
+    try:
+        rec = json.loads(get("https://econvitals.org/tools/fiscal-explorer/fingerprint.json", timeout=60))
+        lines = {ln["key"]: ln for ln in rec["results"]["ai-default"]["lines"]}
+    except Exception as exc:  # noqa: BLE001 - the check is optional
+        print(f"Productivity scenarios: check against the page's record skipped ({type(exc).__name__}).")
+        return 0
+    if rec.get("bundle_built") != VINTAGE:
+        print(f"Productivity scenarios: check skipped, the page's record is from the {rec.get('bundle_built')} build.")
+        return 0
+    worst = 0.0
+    for ours, theirs in (("no_ai", "none"), ("good", "good"), ("base", "base"), ("bad", "bad")):
+        there = lines[theirs]
+        worst = max([worst] + [abs(paths[ours][y] - there["debt"][str(y)]) for y in SIM])
+        worst = max(worst, abs(summary.loc[ours, "fiscal_gap_pct_gdp"] - there["gap"]))
+        if there.get("needed") is not None:
+            worst = max(worst, abs(summary.loc[ours, "growth_needed_pp"] - there["needed"]))
+    print(f"Productivity scenarios against the page's own record (debt every year, the fiscal gap and "
+          f"the growth needed, four lines): largest difference {worst:.6f} percentage point")
+    return 1 if worst > 0.0005 else 0
 
 
 sys.exit(check_live_page())
