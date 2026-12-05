@@ -236,7 +236,8 @@ def daily_history(spec, markets, start, end):
         res = distribution(rungs, spec["res"])
         if res:
             out[d] = round(res[0] / spec["scale"], 4)
-    return pd.Series(out, dtype=float)
+    # Keyed by ISO date even when empty (a card with no firm day yet), so callers can compare dates.
+    return pd.Series(out, index=pd.Index(list(out), dtype=object), dtype=float)
 
 
 def week_change(path):
