@@ -1,0 +1,100 @@
+id,where,quote,metric,expected,tol,lo,hi,needs,note
+T01,text,also below the United States’ 3 percent annual growth rate of labor productivity during the 1995 to 2005 speedup,prod_1995q4_2005q4,3,0.5,,,,
+T02,text,2.3 percent productivity growth would be below the pace the United States achieved from 1960 to 1973,prod_1960q2_1973q4,,,2.45,,,"1960Q2–1973Q4, peak to peak"
+T03,text,It would be about the pace of the current U.S. cycle,prod_cycle_2019_2026,,,2.0,2.6,,“about the pace” of 2.3
+T04,text,... as well as the postwar average,prod_longrun_avg,,,2.0,2.6,,“about the pace” of 2.3
+T05,text,interest rates ... rise or fall by 2 basis points for each percentage point by which the debt path differs from CBO’s,us_debt_feedback_bp,2,0,,,,
+T06,text,I have added an average of about 1.0 percent of GDP in annual primary deficits,us_realistic_policy_avg_pct_gdp,,,0.9,1.1,,“about 1.0”
+T07,text,"Under this case the debt rises steadily relative to GDP, to about 175 percent of GDP in 2056",us_debt_base_2056,,,170,180,,“about 175”
+T08,text,... rises steadily ... (still rising at the end),us_base_rise_2055_2056,,,0,,,“rises steadily”
+T09,text,I simulate enough extra productivity growth in the United States to add 0.5 percentage point a year to GDP growth,us_ai_gdp_gain,0.5,0.05,,,,
+T10,text,That corresponds to about 0.7 percentage point faster labor productivity growth in the nonfarm business sector,us_nfb_productivity_gain_approx,,,0.6,0.8,,approximate: extra GDP growth over the nonfarm business share of GDP (0.76)
+T11,text,... to about 2.5 percent a year,us_nfb_productivity_level_approx,,,2.4,2.6,,CBO’s 1.8 plus the approximate gain
+T12,text,"interest rates are 0.5 percentage point higher than the CBO forecast (CBO’s rule, 10-year rate by 2036)",us_rate_rise_2036,0.5,0.05,,,,
+T13,text,compared with about 220 percent with no AI,us_debt_no_ai_2056,,,215,225,,“about 220”
+T14,text,assumptions that together are about half as important as the interest rate and discretionary assumptions made in the base case,us_bad_minus_base_over_base_minus_good_2056,,,0.4,0.6,,"bad minus base over base minus good, 2056 debt"
+T15,text,In this case the debt will rise gradually as a share of GDP until the late 2040s,us_good_peak_year,,,2046,2050,,“the late 2040s”
+T16,text,the same budget cost ... as the United States does in its bad case—rising to about 1 percent of GDP a year by 2056,us_bad_case_cost_2056,,,0.9,1.1,,“about 1 percent”
+T17,text,In the base case the United States would need an extra 1.3 percentage points of productivity growth a year,us_need_base,1.3,0.05,,,,
+T18,text,"Germany ... would need even more, roughly 2 to 2.5 points",deu_need_base,,,1.75,2.55,,“roughly 2 to 2.5”
+T19,text,"Korea ... would need even more, roughly 2 to 2.5 points",kor_need_base,,,1.75,2.55,,“roughly 2 to 2.5”
+T20,text,"the Netherlands would need even more, roughly 2 to 2.5 points",nld_need_base,,,1.75,2.55,,“roughly 2 to 2.5”
+T21,text,France has one of the largest fiscal gaps in the table but needs less than 1 percentage point,fra_need_base,,,,0.999,,
+T22,text,In the good case only Korea would need more than 1 point (Korea),kor_need_good,,,1.0,,,
+T23,text,In the good case only Korea would need more than 1 point (everyone else),max_good_need_excluding_kor,,,,1.0,,
+T24,text,In the bad case the requirements rise by about 0.2 to 0.8 point (smallest rise),min_bad_minus_base,,,0.15,0.25,,among economies that need something in the base case
+T25,text,In the bad case the requirements rise by about 0.2 to 0.8 point (largest rise),max_bad_minus_base,,,0.75,0.85,,
+T26,text,even Canada ... would need some extra productivity growth just to stay there,can_need_bad,,,0.01,,,
+T27,text,even ... Australia ... would need some extra productivity growth just to stay there,aus_need_bad,,,0.01,,,
+T28,text,Italy is the exception in all three cases,ita_need_bad,,,,0,,
+F29,figure,Figure 1 bar 1948–1953: 3.5,prod_cycle_1948_1953,3.5,0.0505,,,,
+F30,figure,Figure 1 bar 1953–1957: 2.1,prod_cycle_1953_1957,2.1,0.0505,,,,
+F31,figure,Figure 1 bar 1957–1960: 2.2,prod_cycle_1957_1960,2.2,0.0505,,,,
+F32,figure,Figure 1 bar 1960–1970: 2.7,prod_cycle_1960_1970,2.7,0.0505,,,,
+F33,figure,Figure 1 bar 1970–1973: 3.0,prod_cycle_1970_1973,3.0,0.0505,,,,
+F34,figure,Figure 1 bar 1973–1980: 1.4,prod_cycle_1973_1980,1.4,0.0505,,,,
+F35,figure,Figure 1 bar 1980–1990: 1.6,prod_cycle_1980_1990,1.6,0.0505,,,,
+F36,figure,Figure 1 bar 1990–2001: 2.1,prod_cycle_1990_2001,2.1,0.0505,,,,
+F37,figure,Figure 1 bar 2001–2007: 2.8,prod_cycle_2001_2007,2.8,0.0505,,,,
+F38,figure,Figure 1 bar 2007–2019: 1.5,prod_cycle_2007_2019,1.5,0.0505,,,,
+F39,figure,Figure 1 bar 2019–2026: 2.2,prod_cycle_2019_2026,2.2,0.0505,,,,
+F40,figure,"Figure 1 dashed line: average, 1947–2026, 2.2",prod_longrun_avg,2.2,0.0505,,,,
+F41,figure,Figure 2 end label no ai: 219%,us_debt_no_ai_2056,219,0.5005,,,,
+F42,figure,Figure 2 end label bad: 199%,us_debt_bad_2056,199,0.5005,,,,
+F43,figure,Figure 2 end label base: 173%,us_debt_base_2056,173,0.5005,,,,
+F44,figure,Figure 2 end label good: 125%,us_debt_good_2056,125,0.5005,,,,
+T45,table,"Table 4, Australia (federal), assumed real GDP growth: 2.1",aus_real_gdp_growth,2.1,0.0505,,,,
+T46,table,"Table 4, Australia (federal), fiscal gap: −0.4",aus_fiscal_gap,-0.4,0.0505,,,,
+T47,table,"Table 4, Australia (federal), good case: None",aus_need_good,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T48,table,"Table 4, Australia (federal), base case: None",aus_need_base,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T49,table,"Table 4, Australia (federal), bad case: 0.3",aus_need_bad,0.3,0.0505,,,,
+T50,table,"Table 4, Canada (federal), assumed real GDP growth: 1.5",can_real_gdp_growth,1.5,0.0505,,,,
+T51,table,"Table 4, Canada (federal), fiscal gap: −0.4",can_fiscal_gap,-0.4,0.0505,,,,
+T52,table,"Table 4, Canada (federal), good case: None",can_need_good,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T53,table,"Table 4, Canada (federal), base case: None",can_need_base,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T54,table,"Table 4, Canada (federal), bad case: 0.3",can_need_bad,0.3,0.0505,,,,
+T55,table,"Table 4, France, assumed real GDP growth: 0.8",fra_real_gdp_growth,0.8,0.0505,,,,
+T56,table,"Table 4, France, fiscal gap: 2.3",fra_fiscal_gap,2.3,0.0505,,,,
+T57,table,"Table 4, France, good case: 0.5",fra_need_good,0.5,0.0505,,,,
+T58,table,"Table 4, France, base case: 0.9",fra_need_base,0.9,0.0505,,,,
+T59,table,"Table 4, France, bad case: 1.2",fra_need_bad,1.2,0.0505,,,,
+T60,table,"Table 4, Germany, assumed real GDP growth: 0.6",deu_real_gdp_growth,0.6,0.0505,,,,
+T61,table,"Table 4, Germany, fiscal gap: 1.7",deu_fiscal_gap,1.7,0.0505,,,,
+T62,table,"Table 4, Germany, good case: 0.6",deu_need_good,0.6,0.0505,,,,
+T63,table,"Table 4, Germany, base case: 1.8",deu_need_base,1.8,0.0505,,,,
+T64,table,"Table 4, Germany, bad case: 2.5",deu_need_bad,2.5,0.0505,,,,
+T65,table,"Table 4, Italy, assumed real GDP growth: 0.8",ita_real_gdp_growth,0.8,0.0505,,,,
+T66,table,"Table 4, Italy, fiscal gap: −1.2",ita_fiscal_gap,-1.2,0.0505,,,,
+T67,table,"Table 4, Italy, good case: None",ita_need_good,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T68,table,"Table 4, Italy, base case: None",ita_need_base,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T69,table,"Table 4, Italy, bad case: None",ita_need_bad,,,0,0,,“None”: the baseline already returns debt to its 2026 level
+T70,table,"Table 4, Japan, assumed real GDP growth: 0.4",jpn_real_gdp_growth,0.4,0.0505,,,,
+T71,table,"Table 4, Japan, fiscal gap: 0.7",jpn_fiscal_gap,0.7,0.0505,,,,
+T72,table,"Table 4, Japan, good case: 0.2",jpn_need_good,0.2,0.0505,,,,
+T73,table,"Table 4, Japan, base case: 0.5",jpn_need_base,0.5,0.0505,,,,
+T74,table,"Table 4, Japan, bad case: 0.8",jpn_need_bad,0.8,0.0505,,,,
+T75,table,"Table 4, Korea, assumed real GDP growth: 1.2",kor_real_gdp_growth,1.2,0.0505,,,,
+T76,table,"Table 4, Korea, fiscal gap: 2.6",kor_fiscal_gap,2.6,0.0505,,,,
+T77,table,"Table 4, Korea, good case: 1.2",kor_need_good,1.2,0.0505,,,,
+T78,table,"Table 4, Korea, base case: 2.5",kor_need_base,2.5,0.0505,,,,
+T79,table,"Table 4, Korea, bad case: 3.2",kor_need_bad,3.2,0.0505,,,,
+T80,table,"Table 4, Netherlands, assumed real GDP growth: 1.2",nld_real_gdp_growth,1.2,0.0505,,,,
+T81,table,"Table 4, Netherlands, fiscal gap: 2.2",nld_fiscal_gap,2.2,0.0505,,,,
+T82,table,"Table 4, Netherlands, good case: 0.9",nld_need_good,0.9,0.0505,,,,
+T83,table,"Table 4, Netherlands, base case: 2.4",nld_need_base,2.4,0.0505,,,,
+T84,table,"Table 4, Netherlands, bad case: 3.2",nld_need_bad,3.2,0.0505,,,,
+T85,table,"Table 4, Spain, assumed real GDP growth: 1.2",esp_real_gdp_growth,1.2,0.0505,,,,
+T86,table,"Table 4, Spain, fiscal gap: 1.2",esp_fiscal_gap,1.2,0.0505,,,,
+T87,table,"Table 4, Spain, good case: 0.3",esp_need_good,0.3,0.0505,,,,
+T88,table,"Table 4, Spain, base case: 0.5",esp_need_base,0.5,0.0505,,,,
+T89,table,"Table 4, Spain, bad case: 0.7",esp_need_bad,0.7,0.0505,,,,
+T90,table,"Table 4, United Kingdom, assumed real GDP growth: 1.4",gbr_real_gdp_growth,1.4,0.0505,,,,
+T91,table,"Table 4, United Kingdom, fiscal gap: 1.6",gbr_fiscal_gap,1.6,0.0505,,,,
+T92,table,"Table 4, United Kingdom, good case: 0.4",gbr_need_good,0.4,0.0505,,,,
+T93,table,"Table 4, United Kingdom, base case: 1.4",gbr_need_base,1.4,0.0505,,,,
+T94,table,"Table 4, United Kingdom, bad case: 2.0",gbr_need_bad,2.0,0.0505,,,,
+T95,table,"Table 4, United States, assumed real GDP growth: 1.6",us_real_gdp_growth_2026_2056,1.6,0.0505,,,,
+T96,table,"Table 4, United States, fiscal gap: 2.9",us_fiscal_gap,2.9,0.0505,,,,
+T97,table,"Table 4, United States, good case: 0.7",us_need_good,0.7,0.0505,,,,
+T98,table,"Table 4, United States, base case: 1.3",us_need_base,1.3,0.0505,,,,
+T99,table,"Table 4, United States, bad case: 1.5",us_need_bad,1.5,0.0505,,,,
