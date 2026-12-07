@@ -94,7 +94,7 @@ A62,table,"Table 4, rates rise as under CBO’s rule, same, plus higher unemploy
 A63,table,"Table 4, rates rise as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt back to its 2026 level in 2056: 1.8",t4_r100_share2031_labor_back2026,1.8,0.0505,,,,
 A64,table,"Table 4, rates rise as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt stable by 2036: 2.0",t4_r100_share2031_labor_stable2036,2.0,0.0505,,,,
 F01,figure,Figure 1 title and labels: Base Case With 1.6 Points Faster GDP Growth,fig1_base_gdp,1.6,0.0505,,,,
-X01,text,"Capital income is taxed at a lower rate than labor income ... Popular discussions often miss the second effect even though it offsets about 90 percent of the reduction in revenue as a share of GDP in 2056",apx_offset_pct_2056,90,5,,,,"online appendix; outlays below the baseline as a percent of revenue below it, 2056"
+X01,text,"Capital income is taxed at a lower rate than labor income ... Popular discussions often miss the second effect even though it offsets about 90 percent of the reduction in revenue as a share of GDP in 2056 if the change in the labor share is phased in over thirty years",apx_offset_pct_2056,90,5,,,,"online appendix; outlays below the baseline as a percent of revenue below it, 2056"
 X02,text,"In the CBO baseline, Social Security rises from 10 percent of compensation in 2026",apx_ss_comp_2026,10,0.5,,,,online appendix
 X03,text,to 12 percent in 2056,apx_ss_comp_cbo_2056,12,0.5,,,,online appendix
 X04,text,In the revenue-only approach it rises to 14 percent,apx_ss_comp_revonly_2056,14,0.5,,,,online appendix
