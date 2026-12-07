@@ -1,0 +1,112 @@
+id,where,quote,metric,expected,tol,lo,hi,needs,note
+T01,text,my base case is that GDP growth would need to rise by 1.6 percentage points a year,base,1.6,0.05,,,,
+T02,text,with a good case of 0.8 percentage point a year,good,0.8,0.05,,,,
+T03,text,and a bad case of 1.8 percentage points a year,bad,1.8,0.05,,,,
+T04,text,"In the Congressional Budget Office’s model, 1.0 percentage point higher GDP growth would be enough to stabilize the debt by 2036",cbo_extra_gdp_growth,1.0,0.05,,,,"2027–2036 average real GDP growth, extrapolated case minus CBO baseline"
+T05,text,simulate a 0.8 percentage point increase in annual total factor productivity growth,t1_extrap_tfp,0.8,0.05,,,,
+T06,text,both growth rates and interest rates 1.0 percentage point higher than the CBO baseline over the next decade (interest rates),cbo_extra_rate_2036,1.0,0.05,,,,"10-year Treasury rate, 2036"
+T07,text,the debt/GDP ratio would be unchanged from 2035 to 2036,t1_extrap_debt_change_2035_2036,0,0.0005,,,,
+T09,text,the primary deficit ... falls from 2.1 percent of GDP in the baseline,t2_primary_base,2.1,0.05,,,,
+T10,text,... to 0.0 percent of GDP under the higher growth rate,t1_extrap_primary_2036,0.0,0.05,,,,
+T11,text,which would turn to a growing surplus outside the budget window,after2036_primary_2056,,,,0,,primary deficit negative (a surplus) in 2056
+T12,text,a 1 percentage point increase in both GDP growth and interest rates does more for the long-run debt trajectory ... than a 2 percentage point increase in the growth rate without any change in interest rates or the primary deficit,algebra_both_minus_growth_only_2056,,,,0,,"2056 debt, first case minus second"
+T13,text,which adds an average of about 1.0 percent of GDP a year to the primary deficit through 2056,realistic_add_avg_2027_2056,,,0.9,1.1,,“about 1.0”
+T14,text,they rise or fall by 2 basis points for each percentage point by which the debt path differs from CBO’s,debt_feedback_bp,2,0,,,,
+T15,text,which raises them by about as much as growth—somewhat more for larger increases in growth,fig1_rate_minus_growth_2036,,,0,,,"10-year rate rise by 2036 minus the extra GDP growth, base case at 1.3 points"
+T16,text,"Without the faster growth, debt rises to about 220 percent of GDP in 2056",fig1_baseline_debt_2056,,,215,225,,“about 220”
+T16b,text,This would require the economy to grow at a 3.3 percent annual rate over the next decade,fig1_base_real_growth_2026_2036,3.3,0.05,,,,"base case, real GDP, fiscal 2026–2036"
+T17,text,"With it, debt peaks at about 105 percent of GDP",fig1_base_peak,,,104.5,105.5,,“about 105”
+T18,text,... in the early 2040s,fig1_base_peak_year,,,2040,2043,,
+T19,text,"and is back to about 100 percent, its level today, by 2056",fig1_base_minus_target_2056,0,0.05,,,,2056 debt minus FY2026 debt
+T20,text,... about 100 percent,fig1_base_debt_2056,,,99.5,100.5,,
+T21,text,as the primary deficit turns into a surplus in the mid-2040s,fig1_base_first_surplus_year,,,2043,2046,,
+T22,text,The amount of added growth needed ... could plausibly be 0.8 to 1.8 percentage points (low end),good,0.8,0.05,,,,
+T23,text,... (high end),bad,1.8,0.05,,,,
+T24,text,The full set of options I show ranges from a 0.5,t4_min,0.5,0.05,,,,
+T25,text,... to a 2.0 percentage point increase in the annual growth rate,t4_max,2.0,0.05,,,,
+T26,text,these 27 combinations,t4_cells,27,0,,,,
+T27,text,an increase in the growth rate of 1.6 percentage points—my base case,base,1.6,0.05,,,,
+T28,text,the growth rate might only need to go up by a more plausible 0.8 percentage point,good,0.8,0.05,,,,
+T29,text,a temperature of 55 degrees or higher in Boston this Christmas—... the chances that happens are about 10 percent,boston_share_55_or_more,,,9,11,,share of Christmas Days 1872–2025 with a high of 55°F or more
+T30,text,ranging from the debt/GDP ratio being stable by the end of a 30-year window (the easiest) ... to stable by the end of the 10-year window (the hardest),t4_rows_out_of_order,0,0,,,,in every row of Table 4: stable by 2056 <= back to 2026 <= stable by 2036
+A01,table,"Table 1, Real GDP growth, 2027–36 average, CBO baseline: 1.8",t1_cbo_gdp_growth_2027_36,1.8,0.0505,,,,
+A02,table,"Table 1, 10-year Treasury rate, 2036, CBO baseline: 4.4",t1_cbo_rate10_2036,4.4,0.0505,,,,
+A03,table,"Table 1, Debt, 2035, CBO baseline: 118.0",t1_cbo_debt_2035,118.0,0.0505,,,,
+A04,table,"Table 1, Debt, 2036, CBO baseline: 120.2",t1_cbo_debt_2036,120.2,0.0505,,,,
+A05,table,"Table 1, Change in debt, 2035 to 2036, CBO baseline: 2.2",t1_cbo_debt_change_2035_2036,2.2,0.0505,,,,
+A06,table,"Table 1, Deficit, 2036, CBO baseline: 6.7",t1_cbo_deficit_2036,6.7,0.0505,,,,
+A07,table,"Table 1, Primary deficit, 2036, CBO baseline: 2.1",t1_cbo_primary_2036,2.1,0.0505,,,,
+A08,table,"Table 1, Real GDP growth, 2027–36 average, +0.5 point (CBO): 2.4",t1_cap_gdp_growth_2027_36,2.4,0.0505,,,,
+A09,table,"Table 1, 10-year Treasury rate, 2036, +0.5 point (CBO): 5.0",t1_cap_rate10_2036,5.0,0.0505,,,,
+A10,table,"Table 1, Debt, 2035, +0.5 point (CBO): 108.8",t1_cap_debt_2035,108.8,0.0505,,,,
+A11,table,"Table 1, Debt, 2036, +0.5 point (CBO): 109.6",t1_cap_debt_2036,109.6,0.0505,,,,
+A12,table,"Table 1, Change in debt, 2035 to 2036, +0.5 point (CBO): 0.8",t1_cap_debt_change_2035_2036,0.8,0.0505,,,,
+A13,table,"Table 1, Deficit, 2036, +0.5 point (CBO): 5.6",t1_cap_deficit_2036,5.6,0.0505,,,,
+A14,table,"Table 1, Primary deficit, 2036, +0.5 point (CBO): 0.8",t1_cap_primary_2036,0.8,0.0505,,,,
+A15,table,"Table 1, Real GDP growth, 2027–36 average, +0.8 point (CBO extrapolated): 2.8",t1_extrap_gdp_growth_2027_36,2.8,0.0505,,,,
+A16,table,"Table 1, 10-year Treasury rate, 2036, +0.8 point (CBO extrapolated): 5.4",t1_extrap_rate10_2036,5.4,0.0505,,,,
+A17,table,"Table 1, Debt, 2035, +0.8 point (CBO extrapolated): 103.1",t1_extrap_debt_2035,103.1,0.0505,,,,
+A18,table,"Table 1, Debt, 2036, +0.8 point (CBO extrapolated): 103.1",t1_extrap_debt_2036,103.1,0.0505,,,,
+A19,table,"Table 1, Change in debt, 2035 to 2036, +0.8 point (CBO extrapolated): 0.0",t1_extrap_debt_change_2035_2036,0.0,0.0505,,,,
+A20,table,"Table 1, Deficit, 2036, +0.8 point (CBO extrapolated): 4.9",t1_extrap_deficit_2036,4.9,0.0505,,,,
+A21,table,"Table 1, Primary deficit, 2036, +0.8 point (CBO extrapolated): 0.0",t1_extrap_primary_2036,0.0,0.0505,,,,
+A22,table,"Table 1, column head “+0.8 point”",t1_extrap_tfp,0.8,0.0505,,,,
+A23,table,"Table 2, Primary deficit, CBO baseline: 2.08",t2_primary_base,2.08,0.0055,,,,
+A24,table,"Table 2, Mandatory spending: −1.30",t2_mandatory,-1.30,0.0055,,,,
+A25,table,"Table 2, Social Security: −0.58",t2_social_security,-0.58,0.0055,,,,
+A26,table,"Table 2, Medicare (net of premiums): −0.42",t2_medicare_net,-0.42,0.0055,,,,
+A27,table,"Table 2, Medicaid, CHIP and ACA subsidies: −0.24",t2_medicaid_chip_subsidies,-0.24,0.0055,,,,
+A28,table,"Table 2, All other mandatory: −0.25",t2_other_mandatory,-0.25,0.0055,,,,
+A29,table,"Table 2, Added mandatory spending: 0.18",t2_added_mandatory,0.18,0.0055,,,,
+A30,table,"Table 2, Discretionary spending: −0.47",t2_discretionary,-0.47,0.0055,,,,
+A31,table,"Table 2, Revenue: −0.26",t2_revenue,-0.26,0.0055,,,,
+A32,table,"Table 2, Primary deficit, faster growth: 0.04",t2_primary_faster,0.04,0.0055,,,,
+A33,table,Table 2: GDP is about 11 percent larger in 2036,t2_gdp_larger_pct,,,10.5,11.5,,
+A34,table,Table 2: CBO’s rule adds only about 2 cents of mandatory spending per extra dollar of GDP,t2_mand_cents_per_dollar,,,1.5,2.5,,
+A35,table,Table 2: About 20 cents of revenue per extra dollar of GDP,t2_rev_cents_per_dollar,,,19.5,20.5,,
+A36,table,Table 2: above the average of 18 cents,t2_rev_avg_cents,,,17.5,18.5,,
+A37,table,Table 2 title: From 1.0 Percentage Point Faster GDP Growth,cbo_extra_gdp_growth,1.0,0.0505,,,,
+A38,table,"Table 4, interest rates do not rise, discretionary constant in real terms, Debt stable by 2056: 0.5",t4_r0_real_stable2056,0.5,0.0505,,,,
+A39,table,"Table 4, interest rates do not rise, discretionary constant in real terms, Debt back to its 2026 level in 2056: 0.8",t4_r0_real_back2026,0.8,0.0505,,,,
+A40,table,"Table 4, interest rates do not rise, discretionary constant in real terms, Debt stable by 2036: 1.0",t4_r0_real_stable2036,1.0,0.0505,,,,
+A41,table,"Table 4, interest rates do not rise, discretionary a constant share of GDP from 2031, Debt stable by 2056: 0.9",t4_r0_share2031_stable2056,0.9,0.0505,,,,
+A42,table,"Table 4, interest rates do not rise, discretionary a constant share of GDP from 2031, Debt back to its 2026 level in 2056: 1.1",t4_r0_share2031_back2026,1.1,0.0505,,,,
+A43,table,"Table 4, interest rates do not rise, discretionary a constant share of GDP from 2031, Debt stable by 2036: 1.2",t4_r0_share2031_stable2036,1.2,0.0505,,,,
+A44,table,"Table 4, interest rates do not rise, same, plus higher unemployment and a lower labor share, Debt stable by 2056: 1.1",t4_r0_share2031_labor_stable2056,1.1,0.0505,,,,
+A45,table,"Table 4, interest rates do not rise, same, plus higher unemployment and a lower labor share, Debt back to its 2026 level in 2056: 1.3",t4_r0_share2031_labor_back2026,1.3,0.0505,,,,
+A46,table,"Table 4, interest rates do not rise, same, plus higher unemployment and a lower labor share, Debt stable by 2036: 1.4",t4_r0_share2031_labor_stable2036,1.4,0.0505,,,,
+A47,table,"Table 4, rates rise half as much as under CBO’s rule, discretionary constant in real terms, Debt stable by 2056: 0.5",t4_r50_real_stable2056,0.5,0.0505,,,,
+A48,table,"Table 4, rates rise half as much as under CBO’s rule, discretionary constant in real terms, Debt back to its 2026 level in 2056: 0.9",t4_r50_real_back2026,0.9,0.0505,,,,
+A49,table,"Table 4, rates rise half as much as under CBO’s rule, discretionary constant in real terms, Debt stable by 2036: 1.2",t4_r50_real_stable2036,1.2,0.0505,,,,
+A50,table,"Table 4, rates rise half as much as under CBO’s rule, discretionary a constant share of GDP from 2031, Debt stable by 2056: 1.1",t4_r50_share2031_stable2056,1.1,0.0505,,,,
+A51,table,"Table 4, rates rise half as much as under CBO’s rule, discretionary a constant share of GDP from 2031, Debt back to its 2026 level in 2056: 1.3",t4_r50_share2031_back2026,1.3,0.0505,,,,
+A52,table,"Table 4, rates rise half as much as under CBO’s rule, discretionary a constant share of GDP from 2031, Debt stable by 2036: 1.4",t4_r50_share2031_stable2036,1.4,0.0505,,,,
+A53,table,"Table 4, rates rise half as much as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt stable by 2056: 1.3",t4_r50_share2031_labor_stable2056,1.3,0.0505,,,,
+A54,table,"Table 4, rates rise half as much as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt back to its 2026 level in 2056: 1.5",t4_r50_share2031_labor_back2026,1.5,0.0505,,,,
+A55,table,"Table 4, rates rise half as much as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt stable by 2036: 1.6",t4_r50_share2031_labor_stable2036,1.6,0.0505,,,,
+A56,table,"Table 4, rates rise as under CBO’s rule, discretionary constant in real terms, Debt stable by 2056: 0.6",t4_r100_real_stable2056,0.6,0.0505,,,,
+A57,table,"Table 4, rates rise as under CBO’s rule, discretionary constant in real terms, Debt back to its 2026 level in 2056: 1.1",t4_r100_real_back2026,1.1,0.0505,,,,
+A58,table,"Table 4, rates rise as under CBO’s rule, discretionary constant in real terms, Debt stable by 2036: 1.4",t4_r100_real_stable2036,1.4,0.0505,,,,
+A59,table,"Table 4, rates rise as under CBO’s rule, discretionary a constant share of GDP from 2031, Debt stable by 2056: 1.3",t4_r100_share2031_stable2056,1.3,0.0505,,,,
+A60,table,"Table 4, rates rise as under CBO’s rule, discretionary a constant share of GDP from 2031, Debt back to its 2026 level in 2056: 1.6",t4_r100_share2031_back2026,1.6,0.0505,,,,
+A61,table,"Table 4, rates rise as under CBO’s rule, discretionary a constant share of GDP from 2031, Debt stable by 2036: 1.7",t4_r100_share2031_stable2036,1.7,0.0505,,,,
+A62,table,"Table 4, rates rise as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt stable by 2056: 1.5",t4_r100_share2031_labor_stable2056,1.5,0.0505,,,,
+A63,table,"Table 4, rates rise as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt back to its 2026 level in 2056: 1.8",t4_r100_share2031_labor_back2026,1.8,0.0505,,,,
+A64,table,"Table 4, rates rise as under CBO’s rule, same, plus higher unemployment and a lower labor share, Debt stable by 2036: 2.0",t4_r100_share2031_labor_stable2036,2.0,0.0505,,,,
+F01,figure,Figure 1 title and labels: Base Case With 1.6 Points Faster GDP Growth,fig1_base_gdp,1.6,0.0505,,,,
+X01,text,"Capital income is taxed at a lower rate than labor income ... Popular discussions often miss the second effect even though it offsets about 90 percent of the reduction in revenue as a share of GDP in 2056",apx_offset_pct_2056,90,5,,,,"online appendix; outlays below the baseline as a percent of revenue below it, 2056"
+X02,text,"In the CBO baseline, Social Security rises from 10 percent of compensation in 2026",apx_ss_comp_2026,10,0.5,,,,online appendix
+X03,text,to 12 percent in 2056,apx_ss_comp_cbo_2056,12,0.5,,,,online appendix
+X04,text,In the revenue-only approach it rises to 14 percent,apx_ss_comp_revonly_2056,14,0.5,,,,online appendix
+X05,text,In the Econvitals approach it rises to 13 percent,apx_ss_comp_econvitals_2056,13,0.5,,,,online appendix
+X06,text,By 2056 the primary deficit is 2.3 percent of GDP in the Econvitals approach,apx_primary_econvitals_2056,2.3,0.05,,,,online appendix
+X07,text,compared with 2.2 percent in the CBO baseline,apx_primary_cbo_2056,2.2,0.05,,,,online appendix
+X08,text,and 3.4 percent in the revenue-only approach,apx_primary_revonly_2056,3.4,0.05,,,,online appendix
+X09,text,debt reaches 182 percent of GDP in 2056 in the Econvitals approach,apx_debt_econvitals_2056,182,0.5,,,,online appendix
+X10,text,compared with 175 percent in the CBO baseline,apx_debt_cbo_2056,175,0.5,,,,online appendix
+X11,text,and 199 percent in the revenue-only approach,apx_debt_revonly_2056,199,0.5,,,,online appendix
+X12,text,debt in the bad case reaches 203 percent of GDP in 2056 in the Econvitals approach,apx_bad_debt_2056_econvitals,203,0.5,,,,online appendix
+X13,text,compared with 219 percent in the realistic baseline with no added growth,apx_realistic_debt_2056,219,0.5,,,,online appendix
+X14,text,In the revenue-only approach it reaches 219 percent,apx_bad_debt_2056_revonly,219,0.5,,,,online appendix
+X15,text,would take 2.0 percentage points of extra growth a year,apx_bad_need_revonly,2.0,0.05,,,,online appendix
+X16,text,rather than 1.8,apx_bad_need_econvitals,1.8,0.05,,,,online appendix

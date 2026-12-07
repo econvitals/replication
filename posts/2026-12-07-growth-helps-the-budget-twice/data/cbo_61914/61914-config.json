@@ -1,0 +1,6 @@
+{
+    "startYear": 2025,
+    "baselineSeriesName": "February 2026 baseline",
+    "dollarIndexYear": 2017,
+    "__comments": "startYear is first displayed year minus one. So for the 2025 edition, where the first year column in the tables is 2025, startYear is 2024. That's because some of the calculations require constants from the prior year. baselineSeriesName is a string for the name of the baseline to appear in rowstubs and csv export, e.g. 'Real GDP growth (percent): January 2025 baseline'. It cannot contain a comma. dollarIndexYear is a year, for this particular rowstub: 'Real GDP (billions of x dollars)'."
+}
