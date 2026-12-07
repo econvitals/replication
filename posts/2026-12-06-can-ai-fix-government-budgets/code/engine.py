@@ -35,6 +35,7 @@ reference; engine.js — the engine the website runs — mirrors it in lockstep,
 crosscheck/crosscheck.py proves the two agree to exactly 0 on the built Explorer page.
 """
 import json
+import math
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -44,7 +45,7 @@ _B = None
 def bundle():
     global _B
     if _B is None:
-        _B = json.loads((HERE.parent / "data" / "fiscal_data_lr.json").read_text())
+        _B = json.loads((HERE.parent / "data" / "fiscal_data_lr.json").read_text())   # replication package: bundle in data/
     return _B
 
 _FALLBACK = {"colors": {"ink": "#262626", "muted": "#808080", "gridline": "#D9D9D9"},
@@ -356,8 +357,99 @@ def econ_basis(lever, shape):
     sh = L.get("shapes", {}).get(shape)
     if not sh: return None
     yrs = _econ_years()
-    return {row: {yrs[i]: vals[i] for i in range(min(len(yrs), len(vals)))}
+    rows = {row: {yrs[i]: vals[i] for i in range(min(len(yrs), len(vals)))}
             for row, vals in sh.items()}
+    return _comp_apply(lever, rows, shape)
+
+# ---- wage-linked programs follow COMPENSATION (the `comp` block; Jason 2026-12-06) ------ #
+# A program indexed to wages follows the wage LEVEL with a lag: a new retiree's benefit is set by
+# the average wage when they turn 60 and then rises only with prices. The bundle's `comp` block
+# (reference/compensation-kernels/comp_kernels.py) holds lag weights W[group][year][lag]:
+#     change in a program, share of its baseline dollars, year t = sum_a W[t][a] * c[t - a]
+# with c = compensation above baseline (a fraction). Productivity: c = the lever's nominal-GDP
+# change / baseline GDP (labor share unchanged); its Social Security, Medicare, Medicaid and other
+# mandatory rows keep CBO's 10-year rule through 2036 and follow the weights from 2037, the 2036
+# gap fading out in a straight line over `fade` years. Labor share: c = the lever's wages change
+# (points of GDP) / baseline wages and salaries (% of GDP); its Social Security follows the
+# weights in every year, replacing the BFM's one-year response. Both on one line: econ_effect adds
+# Social Security's response to the product of the two. Twin: compApply etc. in engine.js.
+def _comp(): return _econ().get("comp") or {}
+
+def _comp_ws():
+    """Baseline wages and salaries, percent of GDP — the Productivity scenarios' own inputs
+    (labor share 60.8 x national income / GDP 0.837 x wages / compensation 0.82)."""
+    A = bundle().get("ai") or {}
+    return float(A.get("labor_share_now", 60.8)) * float(A.get("ni_gdp", 0.837)) * float(A.get("ws_comp", 0.82))
+
+def _comp_kern(key, c, y):
+    """Group `key`'s response in year y to a compensation path c ({year: fraction})."""
+    W = ((_comp().get("weights") or {}).get(key) or {}).get(str(y))
+    if not W: return 0.0
+    return _nsum(W[a] * c.get(y - a, 0.0) for a in range(len(W)))
+
+def _comp_level(shape, y, path=None):
+    """A LEVEL lever's level in year y per unit, by shape (bfm_levers._x_full); a custom path
+    is the level in each year it names, none in the others."""
+    cfg = _comp(); first = cfg["years"][0]; seam = cfg["seam"]
+    if shape == "custom": return float((path or {}).get(y, 0.0))
+    if shape == "one_time": return 1.0
+    if shape == "annual_10yr": return float(min(y, seam) - (first - 1))
+    return float(y - (first - 1))
+
+def _comp_apply(lever, rows, shape, path=None):
+    """Make a lever's wage-linked program rows follow compensation (see above). `rows` is a
+    per-unit basis or a custom path's scaled rows ({row: {year: $bn}}); returns a new dict with
+    the group rows, d_mandatory and d_primary_deficit adjusted and the compensation path the
+    weights used as `c_comp`. A lever the block does not name comes back unchanged."""
+    cfg = _comp(); L = (cfg.get("levers") or {}).get(lever)
+    if not L or not rows: return rows
+    S = bundle()["series"]; G = bundle()["gdp"]
+    yrs = cfg["years"]; seam = cfg["seam"]; fade = cfg["fade"]; frm = L["from"]
+    if L["source"] == "gdp":
+        gd = rows.get("d_nominal_gdp_fy") or {}
+        c = {y: gd.get(y, 0.0) / G[str(y)] for y in yrs}
+    else:
+        ws = _comp_ws()
+        c = {y: _comp_level(shape, y, path) / ws for y in yrs}
+    out = dict(rows)
+    for k in ("d_mandatory", "d_primary_deficit"):
+        if k in out: out[k] = dict(out[k])
+    groups = {g["key"]: g for g in cfg["groups"]}
+    for key in L["groups"]:
+        g = groups[key]; base = S[g["base"]]
+        names = ["bd_" + r for r in g["rows"]]
+        src = {b: (rows.get(b) or {}) for b in names}
+        for b in names: out[b] = dict(src[b])
+        old = {y: _nsum(src[b].get(y, 0.0) for b in names) for y in yrs}
+        t36 = old[seam]; n = len(names)
+        shares = [(src[b].get(seam, 0.0) / t36 if t36 else (1.0 if i == n - 1 else 0.0))
+                  for i, b in enumerate(names)]
+        k36 = _comp_kern(key, c, seam); e36 = t36 / base[str(seam)]
+        for y in yrs:
+            if y < frm: continue
+            k = _comp_kern(key, c, y)
+            if frm > seam:
+                k += (e36 - k36) * max(0.0, 1.0 - (y - seam) / fade)
+            new = k * base[str(y)]
+            if n == 1:
+                out[names[0]][y] = new; tot = new
+            else:
+                for b, s in zip(names, shares): out[b][y] = new * s
+                tot = _nsum(out[b][y] for b in names)
+            d = tot - old[y]
+            if "d_mandatory" in out: out["d_mandatory"][y] = out["d_mandatory"].get(y, 0.0) + d
+            if "d_primary_deficit" in out: out["d_primary_deficit"][y] = out["d_primary_deficit"].get(y, 0.0) + d
+    out["c_comp"] = c
+    return out
+
+def _comp_cross_ss(cP, cW, y):
+    """Social Security's response in year y, $bn, to the product of a line's productivity and
+    labor-share compensation paths (the term neither lever carries alone)."""
+    cfg = _comp()
+    if not cfg: return 0.0
+    g = next(x for x in cfg["groups"] if x["key"] == "social_security")
+    cx = {s: cP.get(s, 0.0) * cW.get(s, 0.0) for s in cfg["years"]}
+    return _comp_kern("social_security", cx, y) * bundle()["series"][g["base"]][str(y)]
 
 def econ_operator_effect(lever, path):
     """The 'custom' shape: path = {year: pp} for any of 2026-2036 (sparse — omitted years
@@ -420,7 +512,7 @@ def econ_operator_effect(lever, path):
         k = sh36.get(b[3:], 0.0)
         for y in range(2037, 2057):
             out[b][y] = out[grp][y] * k
-    return out
+    return _comp_apply(lever, out, "custom", path)
 
 
 def econ_effect(levspecs):
@@ -432,6 +524,7 @@ def econ_effect(levspecs):
     dRev, dMand, dDisc, dNIdirect, dGDP, dGDPinf = _z(), _z(), _z(), _z(), _z(), _z()
     rc, mc = _bd_cats(); cats = rc + mc
     dBd = {c: _z() for c in cats}
+    cP, cW, hasP, hasW = _z(), _z(), False, False
     for ls in (levspecs or []):
         shape = ls.get("shape", "annual_full")
         if shape == "custom":
@@ -459,6 +552,17 @@ def econ_effect(levspecs):
             if not row: continue
             acc = dBd[c]
             for y in yrs: acc[y] += scale * row.get(y, 0.0)
+        cc = basis.get("c_comp")   # the compensation path behind the lever's wage-linked rows
+        if cc:
+            src = ((_comp().get("levers") or {}).get(ls.get("lever")) or {}).get("source")
+            acc = cP if src == "gdp" else cW
+            for y in yrs: acc[y] += scale * cc.get(y, 0.0)
+            if src == "gdp": hasP = True
+            else: hasW = True
+    if hasP and hasW and "social_security" in dBd:   # productivity x labor share, Social Security
+        for y in yrs:
+            v = _comp_cross_ss(cP, cW, y)
+            dBd["social_security"][y] += v; dMand[y] += v
     _disc_after_switch(dDisc, dGDP)
     return dict(dRev=dRev, dMand=dMand, dDisc=dDisc, dNIdirect=dNIdirect, dGDP=dGDP,
                 dGDPinf=dGDPinf, dBd=dBd)
@@ -775,11 +879,37 @@ def _attach_goal_deficit(eff, dGDP, solved):
 # --------------------------------------------------------------------------- #
 def _g(o, y): return o.get(y, 0.0) if o else 0.0
 
+# The economic levers' revenue-source and program rows (bd_*) behind each plotted variable
+# (2026-12-05), so a chart of Social Security or payroll taxes moves with the economics exactly as
+# the readout's rows do (line_breakdown). The aggregates already carry the economics (dRevTot,
+# dMandEcon, dDiscEcon) and are left alone. other_revenue includes Federal Reserve remittances;
+# other_mandatory includes the refundable tax credits. CHIP, the Social Security trust funds and
+# Medicaid/CHIP/subsidies have no row of their own and stay unavailable on a line with economics.
+# The twin is ECON_BD_VAR in engine.js.
+ECON_BD_VAR = {
+    "individual_income_tax": ("individual_income_tax",), "payroll_tax": ("payroll_tax",),
+    "corporate_income_tax": ("corporate_income_tax",), "customs_duties": ("customs_duties",),
+    "other_revenue": ("other_revenue", "fed_remittances"),
+    "social_security": ("social_security",), "medicare_net": ("medicare",),
+    "medicare_gross": ("medicare",), "medicaid": ("medicaid",),
+    "unemployment_comp": ("unemployment_comp",), "snap": ("snap",),
+    "other_mandatory": ("other_mandatory", "tax_credits"), "major_health": ("medicare", "medicaid"),
+}
+
+def econ_for_var(v, e, y):
+    """The economic levers' part of a plotted variable's change (0 for one with none)."""
+    if v in ECON_BD_VAR:
+        bd = e.get("dBdEcon") or {}
+        return _nsum(_g(bd.get(c), y) for c in ECON_BD_VAR[v])
+    if v in ("defense", "nondefense"):
+        return _g(e.get("dDiscEcon"), y) * _disc_share(v, y)
+    return 0.0
+
 def delta_for_var(v, e, y):
     D = bundle(); PIE = D.get("expected_inflation", {}); ROLL = D.get("rollup", {})
     if v == "revenues_total": return _g(e["dRevTot"], y)
     if v in ("individual_income_tax", "payroll_tax", "corporate_income_tax",
-             "customs_duties", "other_revenue"): return _g(e["dRev"].get(v, {}), y)
+             "customs_duties", "other_revenue"): return _g(e["dRev"].get(v, {}), y) + econ_for_var(v, e, y)
     if v == "outlays_total": return _g(e["dOutTot"], y) + _g(e["dNI"], y)
     if v == "primary_outlays": return _g(e["dOutTot"], y)
     if v == "net_interest": return _g(e["dNI"], y)
@@ -796,8 +926,8 @@ def delta_for_var(v, e, y):
         return _nsum(_g(e["dOut"].get(l, {}), y) for l in ROLL.get("mandatory", [])) + _g(e.get("dMandEcon"), y)
     if v == "discretionary":
         return _nsum(_g(e["dOut"].get(l, {}), y) for l in ROLL.get("discretionary", [])) + _g(e.get("dDiscEcon"), y)
-    if v in ROLL: return _nsum(_g(e["dOut"].get(leaf, {}), y) for leaf in ROLL[v])
-    return _g(e["dOut"].get(v, {}), y)
+    if v in ROLL: return _nsum(_g(e["dOut"].get(leaf, {}), y) for leaf in ROLL[v]) + econ_for_var(v, e, y)
+    return _g(e["dOut"].get(v, {}), y) + econ_for_var(v, e, y)
 
 # CBO's mandatory-outlay timing-shift deltas apply to these series when the
 # "include CBO timing shifts" toggle is on (Table 3-2 rows 71-76; forecast-only).
@@ -1220,3 +1350,308 @@ def goal_vs_baseline(spec):
         if n: dial -= s / n
     return {"solved": sv, "dial": dial, "is_flow": is_flow,
             "debt_end": rec["end_values"].get("debt_held_public") if rec else None}
+
+
+# --------------------------------------------------------------------------- #
+# Productivity scenarios (the AI cases) — the Explorer's "Productivity scenarios" tab, the
+# Static chart `debt-gdp-ai-scenarios` (ai_scenarios.py) and the United States on the Global
+# Fiscal Explorer. Twin: the ai* functions in engine.js; crosscheck and the fingerprint cover both.
+#
+# One line = a STARTING POINT + CBO's productivity lever + three assumptions about what comes
+# with faster growth. Fixed inputs are the bundle's `ai` block (build_lr_data.attach_ai).
+#   start     "cbo"        CBO's baseline
+#             "realistic"  + policy_share (half) of each of the four current-policy alternatives
+#             "fixed"      + a primary deficit `pb` percent of CBO's GDP bigger, every year from 2027
+#   endog_bp  rates rise this many basis points per point that debt/GDP exceeds CBO's (2; 0 = off)
+#   tfp       CBO's productivity lever, points a year (growth-rate change, 30 years). FY2026 is
+#             closed, so the response is moved one year later: it starts in FY2027. The reader's
+#             dial is extra REAL GDP GROWTH from productivity; ai_tfp_for_gdp maps it to this.
+#   rate_pct  CBO's rule raises interest rates with productivity growth (about one for one with the
+#             extra GDP growth by 2036). This is the percent of that response kept: 100 = CBO's
+#             rule, 0 = rates do not move with growth.
+#   rate_flat a change in rates, in points by 2036, whatever happens to growth, phased in as CBO
+#             phases in the response to productivity (rate_per_tfp points per point of TFP).
+#   disc      discretionary spending: "cbo" = CBO's rule (inflation to the switch year, GDP after);
+#             "real" = inflation only, through the end; a year Y = held at its share of GDP from Y.
+#   labor     the labor-market shock, as a multiple of the bad case's (0 = none): unemployment up
+#             to u_end by u_full_from and the labor share down to labor_share_end by the end.
+#             GDP is unchanged — the shock is about who gets the income. Unemployment: ONLY the
+#             lever's outlay rows (its revenue rows assume output falls with Okun's rule). Labor
+#             share: revenue and wage-indexed programs. Both superposed from one-time responses.
+#   u_end, u_year     the reader's own unemployment path: the rate moves in a straight line from
+#             CBO's path to u_end percent in u_year and stays there (None = `labor` decides).
+#   ls_end, ls_year   the reader's own labor share: it moves in a straight line from
+#             labor_share_now to ls_end percent in ls_year and stays there (None = `labor` decides).
+#             A dial that is set replaces that half of the `labor` shock; the other half follows
+#             `labor` (so u_end alone, with labor 0, is an unemployment shock and nothing else).
+#   tight     a permanent primary tightening from GAP_START, percent of the line's GDP (the gap solve).
+AI_CASES = {"good": {"rate_pct": 0.0, "disc": "real", "labor": 0.0},
+            "base": {"rate_pct": 100.0, "disc": "share", "labor": 0.0},
+            "bad":  {"rate_pct": 100.0, "disc": "share", "labor": 1.0}}
+
+def _ai(): return bundle().get("ai") or {}
+
+def ai_case_spec(case, tfp=0.0, common=None):
+    """The spec of a named case ("none" | "good" | "base" | "bad") at a TFP shock, on `common`'s
+    starting point and debt feedback."""
+    c = dict(common or {})
+    spec = {"start": c.get("start", "realistic"), "pb": c.get("pb", 1.0), "endog_bp": c.get("endog_bp", 2.0)}
+    if case == "none": return spec
+    d = AI_CASES[case]
+    spec.update(tfp=tfp, rate_pct=d["rate_pct"], rate_flat=0.0, labor=d["labor"],
+                disc=(int(_ai().get("base_disc_from", _proj() + 5)) if d["disc"] == "share" else d["disc"]))
+    return spec
+
+def _ai_start_tot(start, pb):
+    """The starting point's policy as (dRevTot, dOutTot), $bn."""
+    SC = bundle()["scenarios"]; A = _ai(); GDP = bundle()["gdp"]
+    dRevTot, dOutTot = _z(), _z()
+    if start == "realistic":
+        w = float(A.get("policy_share", 0.5))
+        half = {"revenue": {}, "outlay": {}}
+        for k in A.get("dials", []):
+            for kind in ("revenue", "outlay"):
+                for cat, m in (SC.get(k) or {}).get(kind, {}).items():
+                    tgt = half[kind].setdefault(cat, {})
+                    for y, v in m.items():
+                        tgt[y] = tgt.get(y, 0.0) + w * v
+        for cat, m in half["revenue"].items():
+            for y, v in m.items():
+                iy = int(y)
+                if iy in dRevTot: dRevTot[iy] += v
+        for cat, m in half["outlay"].items():
+            for y, v in m.items():
+                iy = int(y)
+                if iy in dOutTot: dOutTot[iy] += v
+    elif start == "fixed":
+        for y in _sim_years():
+            g = GDP.get(str(y))
+            if g is None: continue
+            dOutTot[y] = timing_frac(y, "immediate") * float(pb or 0) / 100.0 * g
+    return dRevTot, dOutTot
+
+def _ai_econ(tfp, rate_pct, rate_flat):
+    """CBO's productivity lever at `tfp` with the interest-rate link scaled, one year later."""
+    yrs = _sim_years(); G = bundle()["gdp"]
+    ec = econ_effect([{"lever": "productivity", "shape": "annual_full", "pp": tfp}] if tfp else [])
+    basis = econ_basis("productivity", "annual_full") or {}
+    nir = basis.get("d_ni_from_rates", {}); nii = basis.get("d_ni_from_inflation", {})
+    k = float(rate_pct) / 100.0
+    fl = float(rate_flat or 0.0) / float(_ai().get("rate_per_tfp", 1.2))
+    ni = {}
+    for y in yrs:
+        v = tfp * (k * nir.get(y, 0.0) + nii.get(y, 0.0)) if tfp else 0.0
+        if fl: v += fl * nir.get(y, 0.0)
+        ni[y] = v
+    ec = dict(ec); ec["dNIdirect"] = ni
+    out = dict(ec)
+    for key in ("dRev", "dMand", "dDisc", "dNIdirect", "dGDP"):
+        out[key] = {y: (ec[key][y - 1] / G[str(y - 1)] * G[str(y)] if y > yrs[0] else 0.0) for y in yrs}
+    return out
+
+def _ai_year(v, default):
+    """A dial's year, kept inside the projection after its first year."""
+    yrs = _sim_years()
+    return min(max(int(default if v is None else v), yrs[0] + 1), yrs[-1])
+
+def _ai_u_gap(mult, end=None, year=None):
+    """Unemployment above CBO's path, points, by year: a straight line to `end` percent in
+    `year`, held after (defaults: the bad case's)."""
+    A = _ai(); yrs = _sim_years(); U = A.get("cbo_unemployment", {})
+    last = U[str(max(int(y) for y in U))]; full = _ai_year(year, A.get("u_full_from", 2036))
+    end = float(A.get("u_end", 15.0) if end is None else end)
+    return {y: min(1.0, max(0.0, (y - yrs[0]) / (full - yrs[0]))) * (end - U.get(str(y), last)) * mult
+            for y in yrs}
+
+def _ai_ws_gap(mult, end=None, year=None):
+    """Wages and salaries against baseline, percent of GDP, by year (negative = lower): the labor
+    share in a straight line to `end` percent in `year`, held after (defaults: the bad case's)."""
+    A = _ai(); yrs = _sim_years(); full = _ai_year(year, yrs[-1])
+    drop = (float(A.get("labor_share_now", 60.8)) - float(A.get("labor_share_end", 50.0) if end is None else end)) \
+        * float(A.get("ni_gdp", 0.837)) * float(A.get("ws_comp", 0.82))
+    return {y: -drop * min(max(0, y - yrs[0]), full - yrs[0]) / (full - yrs[0]) * mult for y in yrs}
+
+def _ai_superpose(lever, row, level, minus=None):
+    """Percent-of-GDP response to a level path, from the lever's one-time response by lag
+    (less the `minus` row, when given)."""
+    yrs = _sim_years(); G = bundle()["gdp"]
+    bas = econ_basis(lever, "one_time"); b = bas[row]
+    m = (bas.get(minus) or {}) if minus else {}
+    R = {y - yrs[0]: (b[y] - m.get(y, 0.0)) / G[str(y)] * 100 for y in yrs}
+    prev, out, inc = 0.0, {}, {}
+    for y in yrs:
+        inc[y] = level[y] - prev; prev = level[y]
+    for y in yrs:
+        out[y] = _nsum(inc[s] * R[y - s] for s in yrs if s <= y)
+    return out
+
+def _ai_ls_outlays(wg, dGDP, gm):
+    """(The labor-share shock's mandatory outlays, its Social Security part), percent of the line's GDP: every program but
+    Social Security by the lever's one-time response by lag; Social Security through the
+    compensation weights on wages (wg / baseline wages and salaries), plus the product of that
+    with the line's productivity gain (see _comp_apply)."""
+    yrs = _sim_years(); G = bundle()["gdp"]; S = bundle()["series"]
+    rest = _ai_superpose("laborshare", "d_mandatory", wg, minus="bd_social_security")
+    ws = _comp_ws()
+    cW = {y: wg[y] / ws for y in yrs}
+    cP = {y: dGDP[y] / G[str(y)] for y in yrs}
+    out, ssp = {}, {}
+    for y in yrs:
+        ss = _comp_kern("social_security", cW, y) * S["social_security"][str(y)] + _comp_cross_ss(cP, cW, y)
+        ssp[y] = ss / gm[y] * 100
+        out[y] = rest[y] + ssp[y]
+    return out, ssp
+
+def ai_case(spec=None):
+    """One productivity-scenario line. Returns debt, deficit, primary deficit and net interest
+    as percent of the line's GDP by fiscal year (the two years before the projection included),
+    the line's GDP, discretionary spending as a share of it, the labor-shock parts and `eff`."""
+    spec = spec or {}
+    B = bundle(); S = B["series"]; G = B["gdp"]; P = B["indexes"]["gdp_price"]
+    yrs = _sim_years()
+    tfp = float(spec.get("tfp") or 0.0)
+    ec = _ai_econ(tfp, spec.get("rate_pct", 100.0), spec.get("rate_flat", 0.0))
+    fRev, fOut = _ai_start_tot(spec.get("start", "realistic"), spec.get("pb", 1.0))
+    gm = {y: G[str(y)] + ec["dGDP"][y] for y in yrs}
+    D = {y: S["discretionary"][str(y)] for y in yrs}
+    disc = spec.get("disc", "cbo")
+    if disc == "cbo":
+        T = {y: D[y] + ec["dDisc"][y] for y in yrs}
+    elif disc == "real":
+        sw = _disc_switch()
+        T = {y: (D[y] if y <= sw else D[sw] * P[str(y)] / P[str(sw)]) for y in yrs}
+    else:
+        Y = min(max(int(disc), yrs[0]), yrs[-1])
+        T = {y: (D[y] if y < Y else D[Y] / gm[Y] * gm[y]) for y in yrs}
+    dRev = {y: fRev[y] + ec["dRev"][y] for y in yrs}
+    dOut = {y: fOut[y] + ec["dMand"][y] + (T[y] - D[y]) for y in yrs}
+    labor = float(spec.get("labor") or 0.0); parts = {}
+    u_end, ls_end = spec.get("u_end"), spec.get("ls_end")
+    ug = (_ai_u_gap(1.0, u_end, spec.get("u_year")) if u_end is not None
+          else _ai_u_gap(labor) if labor else None)
+    wg = (_ai_ws_gap(1.0, ls_end, spec.get("ls_year")) if ls_end is not None
+          else _ai_ws_gap(labor) if labor else None)
+    if ug is not None or wg is not None:
+        parts = dict(unemp_outlays=_ai_superpose("unemployment", "d_mandatory", ug) if ug is not None else _z(),
+                     ls_revenue=_ai_superpose("laborshare", "d_revenues", wg) if wg is not None else _z(),
+                     ls_outlays=_z(), ls_ss=_z())
+        if wg is not None:   # ls_ss: the Social Security part of ls_outlays (the Global Fiscal Explorer reads it)
+            parts["ls_outlays"], parts["ls_ss"] = _ai_ls_outlays(wg, ec["dGDP"], gm)
+        for y in yrs:
+            dOut[y] += (parts["unemp_outlays"][y] + parts["ls_outlays"][y]) / 100 * gm[y]
+            dRev[y] += parts["ls_revenue"][y] / 100 * gm[y]
+    tight = float(spec.get("tight") or 0.0)
+    if tight:
+        dOut = {y: dOut[y] - (tight / 100.0 * (G[str(y)] + ec["dGDP"][y]) if y >= GAP_START else 0.0)
+                for y in yrs}
+    dr = _rate_path(spec.get("rate_scenario"))
+    eff = _close_combined({}, {}, dRev, dOut, ec["dNIdirect"], ec["dGDP"],
+                          float(spec.get("endog_bp", 2.0) or 0.0), dr)
+    out = {"debt": {}, "deficit": {}, "primary": {}, "net_interest": {}}
+    for y in (yrs[0] - 2, yrs[0] - 1):
+        g = G[str(y)]
+        out["debt"][y] = S["debt_held_public"][str(y)] / g * 100
+        out["deficit"][y] = S["deficit"][str(y)] / g * 100
+        out["primary"][y] = S["primary_deficit"][str(y)] / g * 100
+        out["net_interest"][y] = S["net_interest"][str(y)] / g * 100
+    for y in yrs:
+        out["debt"][y] = (S["debt_held_public"][str(y)] + eff["dDebt"][y]) / gm[y] * 100
+        out["deficit"][y] = (S["deficit"][str(y)] + eff["dDef"][y]) / gm[y] * 100
+        out["primary"][y] = (S["primary_deficit"][str(y)] + eff["dPrim"][y]) / gm[y] * 100
+        out["net_interest"][y] = (S["net_interest"][str(y)] + eff["dNI"][y]) / gm[y] * 100
+    out.update(gdp=gm, disc={y: T[y] / gm[y] * 100 for y in yrs}, parts=parts, eff=eff)
+    return out
+
+def _ai_root(r, n):
+    """The n-th root of r by Newton's method on multiplication alone — the same operations in
+    the same order as engine.js, so both engines give the same last digit (a library power
+    function need not)."""
+    x = 1.0 + (r - 1.0) / n
+    for _ in range(12):
+        p = 1.0
+        for _i in range(n - 1): p *= x
+        x = x - (p * x - r) / (n * p)
+    return x
+
+def ai_gdp_gain(tfp):
+    """Average extra real GDP growth a year over the projection, points, from a TFP shock."""
+    yrs = _sim_years(); G = bundle()["gdp"]; end = yrs[-1]
+    b = (econ_basis("productivity", "annual_full") or {}).get("d_nominal_gdp_fy", {})
+    d = (tfp * b.get(end - 1, 0.0)) / G[str(end - 1)] * G[str(end)]
+    return (_ai_root((G[str(end)] + d) / G[str(end)], end - yrs[0]) - 1) * 100
+
+def ai_tfp_for_gdp(g):
+    """The TFP shock that adds `g` points a year to real GDP growth (bisection; four decimals)."""
+    if not g: return 0.0
+    lo, hi = 0.0, 3.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if ai_gdp_gain(m) < g: lo = m
+        else: hi = m
+    return math.floor((lo + hi) / 2 * 1e4 + 0.5) / 1e4
+
+def ai_target(spec=None):
+    """Sustainability target: the starting point's debt in the first projection year (FY2026),
+    percent of GDP. A line is sustainable when its debt is back there in the last year."""
+    return ai_case(ai_case_spec("none", common=spec))["debt"][_proj()]
+
+def ai_gap(spec, target=None):
+    """The fiscal gap of a line: the permanent increase in the primary balance from GAP_START,
+    percent of the line's GDP, that brings its debt in the last year back to `target`."""
+    if target is None: target = ai_target(spec)
+    end = _sim_years()[-1]; lo, hi = -10.0, 15.0
+    for _ in range(50):
+        m = (lo + hi) / 2
+        if ai_case(dict(spec, tight=m))["debt"][end] > target: lo = m
+        else: hi = m
+    return (lo + hi) / 2
+
+def ai_needed(spec, target=None):
+    """The TFP shock at which the line's own assumptions bring debt back to `target` by the last
+    year with no policy change: None if more than 5 points, 0.0 if none is needed."""
+    if target is None: target = ai_target(spec)
+    end = _sim_years()[-1]
+    f = lambda t: ai_case(dict(spec, tfp=t))["debt"][end]
+    lo, hi = 0.0, 5.0
+    if f(hi) > target: return None
+    if f(lo) <= target: return 0.0
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if f(m) > target: lo = m
+        else: hi = m
+    return (lo + hi) / 2
+
+def ai_panel(spec=None):
+    """Everything the Productivity scenarios tab shows. spec = {gdp_pp, start, pb, endog_bp,
+    yours: {rate_pct | rate_flat, disc, labor, u_end, u_year, ls_end, ls_year} or None}. Lines: No AI, Good, Base, Bad and,
+    when `yours` is given, the reader's own case. Each carries its paths, its fiscal gap and the
+    extra GDP growth from productivity that would close the gap with no policy change."""
+    spec = spec or {}
+    g = float(spec.get("gdp_pp", 0.5) or 0.0)
+    tfp = ai_tfp_for_gdp(g)
+    target = ai_target(spec)
+    lines = []
+    def add(key, s, with_needed=True):
+        r = ai_case(s)
+        rec = {"key": key, "spec": s, "gap": ai_gap(s, target)}
+        for k in ("debt", "deficit", "primary", "net_interest", "gdp", "disc"): rec[k] = r[k]
+        if with_needed:
+            t = ai_needed(s, target)
+            rec["needed_tfp"] = t
+            rec["needed"] = None if t is None else (0.0 if t == 0 else ai_gdp_gain(t))
+        lines.append(rec)
+    add("none", ai_case_spec("none", common=spec), with_needed=False)
+    for c in ("good", "base", "bad"):
+        add(c, ai_case_spec(c, tfp, spec))
+    y = spec.get("yours")
+    if y:
+        s = ai_case_spec("none", common=spec)
+        s.update(tfp=tfp, rate_pct=float(y.get("rate_pct", 0.0) or 0.0), rate_flat=float(y.get("rate_flat", 0.0) or 0.0),
+                 disc=y.get("disc", "real"), labor=float(y.get("labor", 0.0) or 0.0))
+        for k in ("u_end", "ls_end"):
+            if y.get(k) is not None: s[k] = float(y[k])
+        for k in ("u_year", "ls_year"):
+            if y.get(k) is not None: s[k] = int(y[k])
+        add("yours", s)
+    return {"gdp_pp": g, "tfp": tfp, "target": target, "years": [_proj() - 2, _proj() - 1] + _sim_years(),
+            "lines": lines}

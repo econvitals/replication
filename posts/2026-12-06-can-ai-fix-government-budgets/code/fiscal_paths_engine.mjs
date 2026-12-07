@@ -1,9 +1,11 @@
-/* Fiscal Paths — the engine. Pure arithmetic on data/fiscal.json; no DOM. The comment here defines every number.
+/* Global Fiscal Explorer (formerly Fiscal Paths) — the engine. Pure arithmetic on data/fiscal.json; no DOM. The comment here defines every number.
 
    One run = country × baseline × growth rule × assumption × settings.
      assumption A = { mode: 'delta' | 'level', g, rho }  — productivity-driven change in real GDP growth every year from
                     2027 (or a level of real growth, the gap to the baseline treated as productivity), and rho = the rise
-                    in the market interest rate on new debt per point of extra growth (0 … 1).
+                    in the market interest rate on new debt per point of extra growth (0 … 1). Optional A.dr = a
+                    direct change in the market rate on new debt, in points, that REPLACES rho × Δg (so rates can move
+                    with growth unchanged); it follows the same start year and phase-in as the growth change.
      settings S   = { cons, lr, fb, fbRef, health, sfa, start, phase } — start = first year of the growth change (2027
                     or 2031), phase = years over which it phases in (0 = at once, 5, 10); central-bank holdings counted as short-term debt; market rates
                     after a baseline ends ('today' | 'converge'); debt-to-rate feedback (bp per point of debt, or 'ec');
@@ -40,7 +42,7 @@
    central-bank holdings counted as short-term debt); φ = net ÷ gross debt for the
    IMF gross-debt line, whose interest is net interest (1 for every other baseline). The change in the market
    rate on new debt is
-       Δm_t = ρ Δg_t                                        the rate response to growth
+       Δm_t = ρ Δg_t   (or ramp_t × A.dr when A.dr is set)  the rate response to growth, or a direct rate change
             + β (d_{t-1} − ref_{t-1}) / 100                 debt feedback, β in basis points per point of debt
    or, for 'ec', 0.06 × max(0, D − 90) − 0.06 × max(0, D_ref − 90) points (the Commission's high-debt risk premium),
    where D is debt shifted to the gross general-government level for baselines that measure net or federal debt
@@ -70,6 +72,25 @@
 
    The fiscal gap is the permanent change in the primary balance from 2027 that brings debt in 2056 back to its 2026
    level; with debt feedback the dynamics are not linear, so it is solved by bisection.
+
+   AI CASES (added 2026-11-30 for Jason's Occasional Post "AI Will Help Budgets, Unlikely to Save Them", 2026-12-06):
+     S.fixedH  — overrides params.fixed_h, the years near-term fixed spending stays fixed under the indexation rules
+                 (null = each country's own; the good case 30 = through 2056; the base and bad cases 5 = a constant
+                 share of GDP after 2031).
+     S.shock   — the labor-market shock: S.shock × data/ai_cases.json `hit` added to the primary balance every year
+                 2027–2056 (% of GDP; the U.S. bad case's extra primary deficit relative to its base case, from
+                 unemployment rising to 15% by 2036 and the labor share falling to 50% by 2056), with its U.S. Social
+                 Security piece (`hit_pension`) replaced by the country's own pension response to the lower wages
+                 (`wage_gap`; pensionShock, below — since 2026-12-06). S.extra, a per-year path, does the same directly
+                 (the post's own script).
+     Baseline 'preferred' = 'national' for every country except Germany, which takes 'imf_net' (PREFERRED).
+     The cases: rule 'drag', baseline 'preferred', S = { cons: true, lr: 'hold', fb: 2, fbRef: 'base', health: 'gdp',
+     sfa: 'carry', start: 2027, phase: 0, defense: 'none', nfhold: false } plus
+         no AI  growth unchanged;   good  rho 0, fixedH 30;   base  rho 1, fixedH 5;   bad  base + shock 1.
+     needed() = the extra productivity growth (pp a year from 2027) that brings 2056 debt back to its 2026 level, with
+     the rate response rho or, if dr is given, a fixed direct rate change of dr points, bisected on 0…5 (0 = the path already gets there; Infinity = not within 5 points).
+     The UNITED STATES under a case is not run here: usCase() packs the precomputed runs of the U.S. Fiscal
+     Explorer's engine (CBO's rules) from data/ai_cases.json (build/build_us_ai_cases.py).
 */
 
 export const BASELINES = [
@@ -80,17 +101,21 @@ export const BASELINES = [
   { id: 'national', label: 'National official', short: 'National' },
   { id: 'national_alt', label: 'National, alternative case', short: 'National alt.' },
   { id: 'national_alt2', label: 'National, second alternative', short: 'National alt. 2' },
+  { id: 'preferred', label: 'Preferred: national (IMF net debt for Germany)', short: 'Preferred' },
 ];
+export const PREFERRED = { DEU: 'imf_net' };            // 'preferred' = national everywhere else
+const resolveBase = (iso, base) => base === 'preferred' ? (PREFERRED[iso] || 'national') : base;
 export const RULES = [
   { id: 'flat', label: 'Primary balance flat', short: 'Flat' },
-  { id: 'ageing', label: 'Flat + ageing costs', short: 'Ageing' },
+  { id: 'ageing', label: 'Flat + aging costs', short: 'Aging' },
   { id: 'index', label: 'Indexation rules', short: 'Indexation' },
   { id: 'drag', label: 'Indexation + bracket creep', short: 'Index + drag' },
   { id: 'upper', label: 'Upper bound (other spending fixed real)', short: 'Upper bound' },
 ];
-export const DELTAS = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+export const DELTAS = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.7, 0.75, 1, 1.25, 1.5, 1.75, 2];   // 0.7 = the AI cases' first default (2026-11-30; 0.5 since), kept so old links still open
 export const LEVELS = [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, 3];
 export const RHOS = [0, 0.25, 0.5, 0.75, 1];
+export const DRS = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];   // a direct change in the rate on new debt, points
 export const FBS = [
   { id: 0, label: 'None' }, { id: 1, label: '1 bp' }, { id: 2, label: '2 bp' }, { id: 2.5, label: '2.5 bp' }, { id: 4, label: '4 bp' },
   { id: 'ec', label: '6 bp above 90% (EC stress test)' },
@@ -103,6 +128,22 @@ export const PHASES = [{ id: 0, label: 'At once' }, { id: 5, label: 'Over 5 year
 export const DEFENSES = [
   { id: 'none', label: 'As in the baseline' }, { id: 'core', label: 'NATO core 3.5% by 2035' }, { id: 'all', label: 'NATO 5% by 2035 (all new)' },
 ];
+export const FIXEDHS = [
+  { id: null, label: 'Each country’s own period' }, { id: 5, label: 'Five years, then a constant share of GDP' }, { id: 30, label: 'Fixed through 2056' },
+];
+export const SHOCKS = [
+  { id: 0, label: 'Off' }, { id: 0.5, label: 'Half' }, { id: 1, label: 'As in the bad case' }, { id: 2, label: 'Double' },
+];
+export const CASES = [
+  { id: 'none', label: 'No AI' }, { id: 'good', label: 'Good case' }, { id: 'base', label: 'Base case' }, { id: 'bad', label: 'Bad case' },
+];
+const CASE_S = { cons: true, lr: 'hold', fb: 2, fbRef: 'base', health: 'gdp', sfa: 'carry', start: 2027, phase: 0, defense: 'none', nfhold: false };
+/* a case's engine settings: { base, rule, rho, S }; growth g is the caller's (0 under No AI) */
+export function caseSpec(cs) {
+  const rho = cs === 'good' ? 0 : cs === 'none' ? 0 : 1;
+  const fixedH = cs === 'good' ? 30 : 5;
+  return { base: 'preferred', rule: 'drag', rho, S: { ...CASE_S, fixedH, shock: cs === 'bad' ? 1 : 0 } };
+}
 export const HEALTHS = [
   { id: 'gdp', label: 'Grows with GDP' }, { id: 'half', label: 'Half does not' }, { id: 'none', label: 'Does not rise with productivity' },
 ];
@@ -110,19 +151,23 @@ export const HEALTHS = [
 const Y0 = 2026, YEND = 2056, HIST0 = 2020;
 export const YEARS = Array.from({ length: YEND - HIST0 + 1 }, (_, k) => HIST0 + k);
 
-let DATA = null;
+let DATA = null, AI = null;
 export function setData(d) { DATA = d; CACHE.clear(); }
+export function setAiCases(d) { AI = d; CACHE.clear(); }      // data/ai_cases.json: the shock path and the U.S. runs
+export const aiCases = () => AI;
 export const country = iso => DATA.countries.find(c => c.iso === iso);
 const source = (iso, base, S) => {
   const all = country(iso).sources || [];
-  if (S && S.nfhold) { const h = all.find(s => s.id === base + '__nfhold'); if (h) return h; }   // U.S. option
-  return all.find(s => s.id === base);
+  const id = resolveBase(iso, base);
+  if (S && S.nfhold) { const h = all.find(s => s.id === id + '__nfhold'); if (h) return h; }   // U.S. option
+  return all.find(s => s.id === id);
 };
 
 export const concept = (iso, base) => { const s = source(iso, base); return s ? s.concept : ''; };
 export const sourceInfo = (iso, base) => source(iso, base) || null;
 export const available = (iso, base) => !!source(iso, base);
 export function unavailableWhy(iso, base) {
+  base = resolveBase(iso, base);
   if (base === 'imf_net') return 'Net debt is near zero here (large public pension and other fund assets), so a net-debt interest rate means nothing: use IMF, gross debt';
   if (base === 'ec_dsm' || base === 'bruegel_rules') return 'European Commission projections cover EU members only';
   if (base === 'national_alt' || base === 'national_alt2') return 'No alternative national case loaded';
@@ -202,7 +247,7 @@ function core(c, src, B, rule, A, S, ref, extraPb) {
     const dg = ramp * (A.mode === 'level' ? A.g - gb : A.g);
     W.push(W[t - 1] * (1 + (gb + dg) / 100) / (1 + gb / 100));
     const n = (1 + (gb + dg) / 100) * (1 + pi / 100) - 1;
-    const dm = A.rho * dg / 100;                                 // decimal: the growth-driven change in rates
+    const dm = (A.dr != null ? ramp * A.dr : A.rho * dg) / 100;  // decimal: the growth-driven (or a direct) change in rates
     let dmf = 0;                                                  // the debt-driven premium on new market debt
     if (fb && ref) {
       const r = ref[t - 1];
@@ -211,7 +256,10 @@ function core(c, src, B, rule, A, S, ref, extraPb) {
     di = (1 - B.alpha) * di + B.alpha * B.phiShock * dm;          // reprices with policy rates too (consolidated α)
     dif = (1 - B.alphaHead) * dif + B.alphaHead * B.phiShock * dmf;  // a risk premium reaches only new market debt
     const i = B.i[t - 1] + di + dif;
-    let dpb = Array.isArray(extraPb) ? (extraPb[t-1]||0) : (extraPb || 0); if (S.extra) dpb += S.extra[t-1]||0;
+    let dpb = extraPb || 0;
+    if (S.extra) dpb += S.extra[t - 1] || 0;                          // a per-year addition to the primary balance
+    else if (S.shock && AI) dpb += S.shock * ((AI.hit[t - 1] || 0) - (AI.hit_pension ? AI.hit_pension[t - 1] || 0 : 0)
+                                     + (AI.wage_gap ? pensionShock(c, src, p, at, P, t) : 0));   // the labor-market shock, scaled
     if (rule === 'index' || rule === 'drag' || rule === 'upper') {
       const Wt = W[t];
       const priceK = K => { let s = 0; for (let k = 0; k <= K; k++) s += (t - k >= 0 ? W[t - k] : 1); return s / (K + 1) / Wt; };
@@ -221,8 +269,9 @@ function core(c, src, B, rule, A, S, ref, extraPb) {
       else if (ptype === 'price_full') Rp = 1 / Wt;
       else if (ptype === 'mixed_can') Rp = fullShare / Wt + (1 - fullShare) * priceK(p.K);
       dpb += at(P, t) * (1 - Rp);
-      if (rule === 'upper') dpb += p.other_o * (1 - 1 / Wt) + Math.max(0, at(Q, t) - p.other_o) * (1 - 1 / W[Math.min(t, S.fixedH ?? p.fixed_h)]);
-      else dpb += at(Q, t) * (1 - 1 / W[Math.min(t, S.fixedH ?? p.fixed_h)]);
+      const fh = S.fixedH ?? p.fixed_h;                          // the AI cases override the near-term window
+      if (rule === 'upper') dpb += p.other_o * (1 - 1 / Wt) + Math.max(0, at(Q, t) - p.other_o) * (1 - 1 / W[Math.min(t, fh)]);
+      else dpb += at(Q, t) * (1 - 1 / W[Math.min(t, fh)]);
       dpb += at(H, t) * hShare * (1 - 1 / Wt);
       if (rule === 'drag') dpb += rev * (Math.pow(Wt, p.drag) - 1);
     }
@@ -241,6 +290,22 @@ function core(c, src, B, rule, A, S, ref, extraPb) {
   return out;
 }
 
+/* PENSION SHOCK (2026-12-06): the bad case's lower wages lower each country's pensions by its own rules, in place of the
+   U.S. Social Security piece of `hit`. w_t = AI.wage_gap (wages against baseline, a fraction, t = 1 = 2027); a pension
+   wage-linked at award and price-indexed after it ('price', 'mixed_can' for its wage-linked part) follows the average
+   wage of the last K + 1 years, one following earnings ('wage') follows this year's, one price-indexed throughout
+   ('price_full') does not move. Returns the change in the primary balance, % of GDP (positive when wages fall). */
+function pensionShock(c, src, p, at, P, t) {
+  const w = AI.wage_gap, wAt = k => (k >= 1 ? w[k - 1] || 0 : 0);
+  const ptype = src.ptype || p.ptype, fullShare = src.full_share ?? p.full_share;
+  const win = K => { let s = 0; for (let k = 0; k <= K; k++) s += wAt(t - k); return s / (K + 1); };
+  let resp = 0;
+  if (ptype === 'price') resp = win(p.K);
+  else if (ptype === 'wage') resp = wAt(t);
+  else if (ptype === 'mixed_can') resp = (1 - fullShare) * win(p.K);
+  return -at(P, t) * resp;
+}
+
 /* ------------------------------------------------------------------ one run, with a small cache */
 const CACHE = new Map();
 export function run(iso, base, rule, A, S) {
@@ -252,15 +317,58 @@ export function run(iso, base, rule, A, S) {
   return r;
 }
 
-function runUncached(iso, base, rule, A, S) {
-  const c = country(iso), src = source(iso, base, S);
-  if (!src) return { ok: false, why: unavailableWhy(iso, base), iso, base, rule, A };
+function prep(c, src, rule, S) {             // the extended baseline, and the path debt feedback is measured against
   const B = baseline(c, src, rule, S);
   let ref = null;
   if (S.fb) {
     if (S.fbRef === 'level') ref = Array(YEND - Y0).fill(B.d0);
     else ref = core(c, src, B, rule, { mode: 'delta', g: 0, rho: 0 }, { ...S, fb: 0 }, null, 0).debt.slice(0, YEND - Y0);
   }
+  return { B, ref };
+}
+
+/* the extra productivity growth (pp a year, a change from the baseline from S.start) that brings 2056 debt back to its
+   2026 level, with rate response rho: 0 = the no-change path already gets there; Infinity = not within 5 points */
+export function needed(iso, base, rule, rho, S, dr = null) {
+  const key = JSON.stringify(['need', iso, base, rule, rho, S, dr]);
+  if (CACHE.has(key)) return CACHE.get(key);
+  const c = country(iso), src = source(iso, base, S);
+  let v = null;
+  if (src) {
+    const { B, ref } = prep(c, src, rule, S);
+    const end = g => core(c, src, B, rule, dr == null ? { mode: 'delta', g, rho } : { mode: 'delta', g, rho: 0, dr }, S, ref, 0).debt[YEND - Y0];
+    let lo = 0, hi = 5;
+    if (end(hi) > B.d0) v = Infinity;
+    else if (end(lo) <= B.d0) v = 0;
+    else { for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (end(m) > B.d0) lo = m; else hi = m; } v = (lo + hi) / 2; }
+  }
+  CACHE.set(key, v);
+  return v;
+}
+
+/* the United States under an AI case: the precomputed runs of the U.S. Fiscal Explorer's engine, packed like run() */
+export function usCase(cs, g) {
+  if (!AI) return { ok: false, why: 'The U.S. case runs did not load', iso: 'USA', base: 'preferred', rule: 'drag', A: { mode: 'delta', g, rho: 0 } };
+  const U = AI.us, gk = cs === 'none' ? '0' : String(g);
+  const R = U.runs[cs] && U.runs[cs][gk];
+  const spec = caseSpec(cs);
+  if (!R) return { ok: false, why: 'No U.S. run for this productivity change', iso: 'USA', base: 'preferred', rule: 'drag', A: { mode: 'delta', g, rho: spec.rho } };
+  const out = { ok: true, fixed: true, iso: 'USA', base: 'preferred', rule: 'drag', A: { mode: 'delta', g: cs === 'none' ? 0 : g, rho: spec.rho },
+    concept: U.concept, label: U.label, years: AI.meta.years.slice(), srcEnd: 2056, gap: U.gap[cs][gk],
+    need: cs === 'none' ? null : U.needed[cs] ?? Infinity };
+  for (const k of ['debt', 'deficit', 'pd', 'ni', 'rni', 'rg']) out[k] = R[k].slice();
+  out.g = out.years.map(() => null); out.i = out.years.map(() => null);
+  out.metrics = metrics(out);
+  const nc = U.runs.none['0'].debt, yi = y => out.years.indexOf(y);
+  out.metrics.vsbase10 = out.debt[yi(2036)] - nc[yi(2036)];
+  out.metrics.vsbase30 = out.debt[yi(2056)] - nc[yi(2056)];
+  return out;
+}
+
+function runUncached(iso, base, rule, A, S) {
+  const c = country(iso), src = source(iso, base, S);
+  if (!src) return { ok: false, why: unavailableWhy(iso, base), iso, base, rule, A };
+  const { B, ref } = prep(c, src, rule, S);
   const o = core(c, src, B, rule, A, S, ref, 0);
   // the fiscal gap: bisection on a permanent change in the primary balance
   let lo = -15, hi = 15;
@@ -329,10 +437,13 @@ export const METRICS = [
   { id: 'rg30', label: 'Interest rate minus growth in 2056', unit: 'points' },
 ];
 
-export function metricValue(o, id, S) {
+/* ncS: the settings of the no-change run a "vs. no change" metric compares with (default: the run's own; the
+   productivity cases pass the No AI case's, as the precomputed U.S. runs do) */
+export function metricValue(o, id, S, ncS = S) {
   if (!o.ok) return null;
+  if (o.fixed) return o.metrics[id];                              // a precomputed U.S. case run
   if (id === 'vsbase30' || id === 'vsbase10') {
-    const b = run(o.iso, o.base, o.rule, { mode: 'delta', g: 0, rho: 0 }, S);
+    const b = run(o.iso, o.base, o.rule, { mode: 'delta', g: 0, rho: 0 }, ncS);
     return id === 'vsbase30' ? o.metrics.debt30 - b.metrics.debt30 : o.metrics.debt10 - b.metrics.debt10;
   }
   return o.metrics[id];

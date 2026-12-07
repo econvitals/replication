@@ -29,6 +29,8 @@ nums["usa_bad_minus_base"] = round(nums["us_need_bad"] - nums["us_need_base"], 4
 nums["max_good_need_excluding_kor"] = round(max([nums["us_need_good"]] + [r["need_good"] for i, r in C.items() if i != "KOR"]), 4)
 nums["min_bad_minus_base"] = round(min([nums["usa_bad_minus_base"]] + [r["need_bad"] - r["need_base"] for i, r in C.items() if r["need_base"] > 0]), 4)
 nums["max_bad_minus_base"] = round(max([nums["usa_bad_minus_base"]] + [r["need_bad"] - r["need_base"] for r in C.values()]), 4)
+# revised text (2026-12-06): "rise by up to about 0.6 ... except in Germany and the Netherlands" (the Netherlands about the same, Germany less)
+nums["max_bad_minus_base_excl_deu_nld"] = round(max([nums["usa_bad_minus_base"]] + [r["need_bad"] - r["need_base"] for i, r in C.items() if i not in ("DEU", "NLD")]), 4)
 
 names = {"AUS": "Australia (federal)", "CAN": "Canada (federal)", "FRA": "France", "DEU": "Germany", "ITA": "Italy", "JPN": "Japan",
          "KOR": "Korea", "NLD": "Netherlands", "ESP": "Spain", "GBR": "United Kingdom"}

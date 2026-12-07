@@ -43,12 +43,18 @@ Both are superposed from the levers' one-time (level) responses, shifted to each
 
 FY2026 is closed (Treasury actuals), so the productivity response is moved one year later (it
 starts in FY2027) and both bad-case ramps take their first step in FY2027.
+
+THE ARITHMETIC IS THE ENGINE'S (2026-12-04): engine.py `ai_case` (twin: engine.js `aiCase`), which the
+Explorer's Productivity scenarios tab runs live; the fixed inputs (the four dials, the labor-share
+and unemployment assumptions, CBO's unemployment path) are the bundle's `ai` block
+(build_lr_data.attach_ai). This file is the chart's recipe: which cases, which shock, where the
+numbers are written. `run()` keeps its old arguments because the Global Fiscal Explorer's
+build/build_us_ai_cases.py calls it.
 """
 from __future__ import annotations
 
 import csv
 import io
-import json
 import re
 import sys
 from pathlib import Path
@@ -56,100 +62,42 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
-import scenario_charts as SC   # noqa: E402  (injects half_dials + productivity_norate)
+import scenario_charts as SC   # noqa: E402  (the market-rate path, for --market)
 E = SC.E
-# Replication package: CBO's February 2026 fiscal-year unemployment rate, frozen (was macrolib cbo_econ).
-_UFILE = HERE.parent / "data" / "cbo_unemployment_rate_fy_feb2026.json"
 
 SLUG = "debt-gdp-ai-scenarios"
 AI_GDP_PP = 0.5      # the post's and the handout's shock: extra REAL GDP GROWTH a year from productivity
 AI_PP = None         # the CBO productivity (TFP) shock that delivers it; set by tfp_for_gdp() below
-U_END, U_FULL_FROM = 15.0, 2036
-LS_NOW, LS_END = 60.8, 50.0          # compensation / national income: BEA NIPA T11200, 2025 -> 2056
-NI_GDP, WS_COMP = 0.837, 0.82        # BEA 2025; CBO's 2026-2036 wages / compensation
 
 B = E.bundle(); S = B["series"]; G = B["gdp"]; P = B["indexes"]["gdp_price"]
 YRS = E._sim_years()
-CBO_U = {int(y): v for y, v in json.loads(_UFILE.read_text()).items() if int(y) in YRS}
-
-
-def _shift1(ec):
-    out = dict(ec)
-    for k in ("dRev", "dMand", "dDisc", "dNIdirect", "dGDP"):
-        out[k] = {y: (ec[k][y - 1] / G[str(y - 1)] * G[str(y)] if y > YRS[0] else 0.0) for y in YRS}
-    return out
-
-
-def _superpose(lever, row, level):
-    """%GDP response to a level path, from the lever's one-time response by lag."""
-    b = E.econ_basis(lever, "one_time")[row]
-    R = {y - YRS[0]: b[y] / G[str(y)] * 100 for y in YRS}
-    prev, out, inc = 0.0, {}, {}
-    for y in YRS:
-        inc[y] = level[y] - prev; prev = level[y]
-    for y in YRS:
-        out[y] = sum(inc[s] * R[y - s] for s in YRS if s <= y)
-    return out
-
-
-def u_gap():
-    return {y: min(1.0, max(0.0, (y - 2026) / (U_FULL_FROM - 2026))) * (U_END - CBO_U.get(y, CBO_U[2036]))
-            for y in YRS}
-
-
-def ws_gap():
-    drop = (LS_NOW - LS_END) * NI_GDP * WS_COMP
-    return {y: -drop * max(0, y - 2026) / (2056 - 2026) for y in YRS}
+_AI = B["ai"]
+U_END, U_FULL_FROM = _AI["u_end"], _AI["u_full_from"]
+LS_NOW, LS_END = _AI["labor_share_now"], _AI["labor_share_end"]
+NI_GDP, WS_COMP = _AI["ni_gdp"], _AI["ws_comp"]
+CBO_U = {int(y): v for y, v in _AI["cbo_unemployment"].items()}
+DISC = {"cbo": "cbo", "real": "real", "share2031": _AI["base_disc_from"]}
 
 
 def run(ai_pp=0.0, rates_coupled=True, disc="cbo", bad=False, market=False):
-    lev = ([{"lever": "productivity" if rates_coupled else "productivity_norate",
-             "shape": "annual_full", "pp": ai_pp}] if ai_pp else [])
-    ec = _shift1(E.econ_effect(lev))
-    fe = E.effect_of(SC.POL)[0]
-    gm = {y: G[str(y)] + ec["dGDP"][y] for y in YRS}
-    D = {y: S["discretionary"][str(y)] for y in YRS}
-    if disc == "cbo":
-        T = {y: D[y] + ec["dDisc"][y] for y in YRS}
-    elif disc == "real":
-        T = {y: (D[y] if y <= 2040 else D[2040] * P[str(y)] / P["2040"]) for y in YRS}
-    elif disc == "share2031":
-        T = {y: (D[y] if y < 2031 else D[2031] / gm[2031] * gm[y]) for y in YRS}
-    else:
-        raise ValueError(disc)
-    dRev = {y: fe["dRevTot"][y] + ec["dRev"][y] for y in YRS}
-    dOut = {y: fe["dOutTot"][y] + ec["dMand"][y] + (T[y] - D[y]) for y in YRS}
-    parts = {}
-    if bad:
-        parts = dict(unemp_outlays=_superpose("unemployment", "d_mandatory", u_gap()),
-                     ls_revenue=_superpose("laborshare", "d_revenues", ws_gap()),
-                     ls_outlays=_superpose("laborshare", "d_mandatory", ws_gap()))
-        for y in YRS:
-            dOut[y] += (parts["unemp_outlays"][y] + parts["ls_outlays"][y]) / 100 * gm[y]
-            dRev[y] += parts["ls_revenue"][y] / 100 * gm[y]
-    dr = E._rate_path({"path": SC.market_rate_path()}) if market else None
-    eff = E._close_combined({}, {}, dRev, dOut, ec["dNIdirect"], ec["dGDP"], SC.ENDOG_BP, dr)
-    debt = {y: (S["debt_held_public"][str(y)] + eff["dDebt"][y]) / gm[y] * 100 for y in YRS}
-    for y in (2024, 2025):
-        debt[y] = S["debt_held_public"][str(y)] / G[str(y)] * 100
-    return dict(debt=debt, gdp=gm, disc={y: T[y] / gm[y] * 100 for y in YRS}, parts=parts)
+    """One line, on the engine: `ai_pp` is CBO's TFP shock; `rates_coupled` keeps CBO's
+    productivity-to-interest-rate link; `disc` is "cbo" | "real" | "share2031"; `bad` adds the
+    labor-market shock; `market` adds market interest rates (scenario_charts' path)."""
+    r = E.ai_case({"start": "realistic", "endog_bp": SC.ENDOG_BP, "tfp": ai_pp,
+                   "rate_pct": 100.0 if rates_coupled else 0.0, "disc": DISC[disc],
+                   "labor": 1.0 if bad else 0.0,
+                   "rate_scenario": {"path": SC.market_rate_path()} if market else None})
+    return dict(debt=r["debt"], gdp=r["gdp"], disc=r["disc"], parts=r["parts"])
 
 
 def gdp_gain(tfp):
-    """Average extra real GDP growth a year, FY2026-2056 (pp), from a TFP shock of `tfp` (the base-case run)."""
-    n, b = run(), run(tfp, rates_coupled=True, disc="share2031")
-    return ((b["gdp"][2056] / n["gdp"][2056]) ** (1 / 30) - 1) * 100
+    """Average extra real GDP growth a year, FY2026-2056 (pp), from a TFP shock of `tfp`."""
+    return E.ai_gdp_gain(tfp)
 
 
 def tfp_for_gdp(g):
-    """The TFP shock that adds `g` points a year to real GDP growth, FY2026-2056 (bisection; the response is close
-    to, but not exactly, proportional to the shock)."""
-    lo, hi = 0.0, 3.0
-    for _ in range(40):
-        m = (lo + hi) / 2
-        if gdp_gain(m) < g: lo = m
-        else: hi = m
-    return round((lo + hi) / 2, 4)
+    """The TFP shock that adds `g` points a year to real GDP growth, FY2026-2056."""
+    return E.ai_tfp_for_gdp(g)
 
 
 AI_PP = tfp_for_gdp(AI_GDP_PP)
