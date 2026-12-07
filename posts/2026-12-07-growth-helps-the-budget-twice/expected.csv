@@ -110,3 +110,7 @@ X13,text,compared with 219 percent in the realistic baseline with no added growt
 X14,text,In the revenue-only approach it reaches 219 percent,apx_bad_debt_2056_revonly,219,0.5,,,,online appendix
 X15,text,would take 2.0 percentage points of extra growth a year,apx_bad_need_revonly,2.0,0.05,,,,online appendix
 X16,text,rather than 1.8,apx_bad_need_econvitals,1.8,0.05,,,,online appendix
+X17,text,"so the primary deficit eventually falls below baseline",apx_imm_primary_delta_2056,,,,0,,"online appendix; immediate fall to 50 percent in 2027: the 2056 primary deficit is below CBO's"
+X18,text,"This does not happen fast enough to reduce the debt in the thirty-year window",apx_imm_debt_delta_2056,,,0,,,"online appendix; immediate fall: 2056 debt still above CBO's"
+X19,text,"even if the labor share falls to 50 percent as late as 2050 and then stays there that would be enough to more than offset the loss in revenue",apx_ls2050_primary_delta_2056,,,,0,,"online appendix; 2056 primary deficit below CBO's with the labor share reaching 50 percent in 2050"
+X20,text,"as late as 2050 (and not later)",apx_ls2051_primary_delta_2056,,,0,,,"online appendix; reaching 50 percent in 2051 leaves the 2056 primary deficit above CBO's"
