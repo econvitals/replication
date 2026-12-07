@@ -178,7 +178,25 @@ print("Debt in 2056 with rates 1 point higher from 2027: "
 # tables (inputs/explorer_rules_of_thumb_2026-02.csv): CBO's rules of thumb for 2026-2036 extended
 # to 2056, and CBO's Budgetary Feedback Model through Econvitals' mapping. They are taken as the
 # Explorer carries them; everything done WITH them is below.
+#
+# Wage-linked programs follow COMPENSATION (since 2026-12-06). A program indexed to wages follows
+# the wage LEVEL with a lag: a new retiree's benefit is set by the average wage at 60 and then rises
+# only with prices. The Explorer's lag weights (inputs/explorer_compensation_weights_2026-02.csv,
+# built from Census's population by age and calibrated to CBO's long-term scenario of faster
+# productivity) turn compensation above baseline into each program's change:
+#     change in a program, share of its baseline, year t = sum over lags a of W[t][a] x c[t - a]
+# Faster productivity: c = the GDP gain (the labor share is unchanged); Social Security, Medicare,
+# Medicaid and other mandatory spending keep CBO's ten-year rule through 2036 and follow the
+# weights after it, the gap between the two at 2036 fading out over five years. A lower labor
+# share: c = the change in wages and salaries over their baseline share of GDP (41.7%), and Social
+# Security follows the weights in every year. Both at once: Social Security also responds to the
+# product of the two.
 rot = read_input(HERE, "explorer_rules_of_thumb_2026-02.csv")        # $ billions per unit, by fiscal year
+comp = read_input(HERE, "explorer_compensation_2026-02.csv")         # $ billions, by fiscal year
+_w = pd.read_csv(HERE / "inputs" / "explorer_compensation_weights_2026-02.csv")
+WEIGHTS = {(r.program, int(r.fiscal_year)): [getattr(r, f"lag_{a}") for a in range(31)] for r in _w.itertuples()}
+PROGRAMS = ["social_security", "medicare", "medicaid", "other"]
+SEAM, FADE = 2036, 5
 alts = read_input(HERE, "explorer_policy_alternatives_2026-02.csv")  # $ billions, change from baseline
 cbo_u = read_input(HERE, "cbo_unemployment_rate_2026-02.csv")["unemployment_rate_pct"]
 SIM = list(range(2026, 2057))                 # fiscal 2026 is closed: every change starts in 2027
@@ -202,14 +220,31 @@ policy_rev = {y: POLICY_SHARE * alts.loc[y, [c for c in alts if c.endswith("_rev
 policy_out = {y: POLICY_SHARE * alts.loc[y, [c for c in alts if c.endswith("_outlays")]].sum() for y in SIM}
 
 
+def follow(program, c, y):
+    """A program's change in year y, as a share of its baseline, from a compensation path c."""
+    return sum(w * c.get(y - a, 0.0) for a, w in enumerate(WEIGHTS[(program, y)]))
+
+
+# Faster productivity: replace the four programs' rows after 2036 (per point, before the shift below).
+c_prod = {y: rot.loc[y, "productivity_gdp"] / G[y] for y in SIM}
+for p in PROGRAMS:
+    base, row = comp[f"baseline_{p}"], comp[f"productivity_{p}"]
+    seam_gap = row[SEAM] / base[SEAM] - follow(p, c_prod, SEAM)
+    for y in range(SEAM + 1, END + 1):
+        new = (follow(p, c_prod, y) + seam_gap * max(0.0, 1 - (y - SEAM) / FADE)) * base[y]
+        rot.loc[y, "productivity_mandatory"] += new - row[y]
+WAGES_PCT_GDP = LS_NOW * NI_GDP * WAGE_SHARE    # baseline wages and salaries, percent of GDP
+
+
 def one_year_later(col, scale):
     """A rule-of-thumb response, scaled, starting a year later and kept at its share of GDP."""
     return {y: (scale * rot.loc[y - 1, col] / G[y - 1] * G[y] if y > SIM[0] else 0.0) for y in SIM}
 
 
-def path_response(col, level):
-    """Percent-of-GDP response to a path of levels, adding up the response to each year's step."""
-    lagged = {y - SIM[0]: rot.loc[y, col] / G[y] * 100 for y in SIM}
+def path_response(col, level, less=None):
+    """Percent-of-GDP response to a path of levels, adding up the response to each year's step
+    (less the `less` column of the compensation table, when given)."""
+    lagged = {y - SIM[0]: (rot.loc[y, col] - (comp.loc[y, less] if less else 0.0)) / G[y] * 100 for y in SIM}
     step = {y: level[y] - (level[y - 1] if y > SIM[0] else 0.0) for y in SIM}
     return {y: sum(step[s] * lagged[y - s] for s in SIM if s <= y) for y in SIM}
 
@@ -243,9 +278,13 @@ def line(tfp=0.0, rate_share=1.0, disc_from=None, real_disc=False, labor=False, 
         u_gap = {y: ramp(y, U_YEAR) * (U_END - cbo_u.get(y, cbo_u.iloc[-1])) for y in SIM}
         wages = {y: -(LS_NOW - LS_END) * NI_GDP * WAGE_SHARE * ramp(y, LS_YEAR) for y in SIM}   # % of GDP
         u_out = path_response("unemployment_mandatory", u_gap)       # outlays only: GDP is unchanged
-        w_rev, w_out = path_response("labor_share_revenues", wages), path_response("labor_share_mandatory", wages)
+        w_rev = path_response("labor_share_revenues", wages)
+        w_out = path_response("labor_share_mandatory", wages, less="labor_share_social_security")
+        c_wage = {y: wages[y] / WAGES_PCT_GDP for y in SIM}           # Social Security: through the weights
+        c_both = {y: c_wage[y] * d_gdp[y] / G[y] for y in SIM}       # ... and the product with faster growth
         for y in SIM:
-            out[y] += (u_out[y] + w_out[y]) / 100 * gm[y]
+            ss = (follow("social_security", c_wage, y) + follow("social_security", c_both, y)) * comp.loc[y, "baseline_social_security"]
+            out[y] += (u_out[y] + w_out[y]) / 100 * gm[y] + ss
             rev[y] += w_rev[y] / 100 * gm[y]
     extra, premium, gap_prev, debt_pct = 0.0, 0.0, 0.0, {}
     for y in SIM:

@@ -16,10 +16,10 @@ The folder must hold, under these names (download them by hand; CBO refuses scri
                                                OMB Historical Tables, FY2027 Budget
 The Census figures (Series F 1) are typed from the printed table; see the README.
 
-The two explorer_*.csv files are not cut from a government file: they are tables the U.S. Fiscal
+The explorer_*.csv files are not cut from a government file: they are tables the U.S. Fiscal
 Explorer carries inside its public page (the responses of the budget to faster productivity
 growth, higher unemployment and a lower labor share, and four current-policy alternatives), read
-straight from that page. `python cut_inputs.py --explorer-tables` rewrites just those two.
+straight from that page. `python cut_inputs.py --explorer-tables [--page FILE]` rewrites just those (FILE: a built page on disk).
 """
 import json
 import re
@@ -30,7 +30,7 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
-PAGE = "https://econvitals.org/tools/fiscal-explorer/"
+PAGE = "https://econvitals.org/tools/fiscal-explorer/"   # or a built page on disk: --page FILE
 
 HERE = Path(__file__).resolve().parent
 
@@ -161,8 +161,11 @@ def explorer_tables():
       cuts and extending the enhanced health insurance credits, letting the new tariffs expire,
       and holding defense at a constant share of GDP.
     """
-    req = urllib.request.Request(PAGE, headers={"User-Agent": "econvitals-replication"})
-    html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
+    if Path(PAGE).exists():
+        html = Path(PAGE).read_text()
+    else:
+        req = urllib.request.Request(PAGE, headers={"User-Agent": "econvitals-replication"})
+        html = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
     page, _ = json.JSONDecoder().raw_decode(html[re.search(r"const FISCAL_DATA\s*=\s*", html).end():])
     years = page["econ"]["meta"]["years"]
     lev = page["econ"]["levers"]
@@ -177,6 +180,20 @@ def explorer_tables():
                   "labor_share_revenues": share["d_revenues"],
                   "labor_share_mandatory": share["d_mandatory"]},
                  index=pd.Index(years, name="fiscal_year")).to_csv(HERE / "explorer_rules_of_thumb_2026-02.csv")
+    # explorer_compensation_2026-02.csv / _weights_: how Social Security, Medicare, Medicaid and the
+    # other mandatory programs follow compensation (the page's econ.comp block, 2026-12-06): each
+    # program's baseline dollars, the productivity and labor-share rows for it before the weights
+    # apply, and the lag weights by program, fiscal year and lag.
+    comp = page["econ"]["comp"]
+    cols = {}
+    for g in comp["groups"]:
+        cols[f"baseline_{g['key']}"] = [page["series"][g["base"]][str(y)] for y in years]
+        cols[f"productivity_{g['key']}"] = [sum(prod["bd_" + r][i] for r in g["rows"]) for i in range(len(years))]
+    cols["labor_share_social_security"] = share["bd_social_security"]
+    pd.DataFrame(cols, index=pd.Index(years, name="fiscal_year")).to_csv(HERE / "explorer_compensation_2026-02.csv")
+    wrows = [{"program": k, "fiscal_year": int(y), **{f"lag_{a}": v for a, v in enumerate(w)}}
+             for k, by_year in comp["weights"].items() for y, w in by_year.items()]
+    pd.DataFrame(wrows).to_csv(HERE / "explorer_compensation_weights_2026-02.csv", index=False)
     alts = {}
     for name in page["ai"]["dials"]:
         for kind, col in (("revenue", "revenues"), ("outlay", "outlays")):
@@ -187,10 +204,12 @@ def explorer_tables():
                         total[int(y)] += v
             alts[f"{name}_{col}"] = total
     pd.DataFrame(alts).rename_axis("fiscal_year").to_csv(HERE / "explorer_policy_alternatives_2026-02.csv")
-    print("wrote the two explorer_*.csv files from", PAGE, "(built", page["meta"].get("built"), ")")
+    print("wrote the explorer_*.csv files from", PAGE, "(built", page["meta"].get("built"), ")")
 
 
 if __name__ == "__main__":
+    if "--page" in sys.argv:
+        PAGE = sys.argv.pop(sys.argv.index("--page") + 1); sys.argv.remove("--page")
     if sys.argv[1] != "--explorer-tables":
         main(Path(sys.argv[1]))
     explorer_tables()
