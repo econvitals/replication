@@ -4,7 +4,7 @@ This package reproduces every computed number, table and figure in “Growth Hel
 
 **On econvitals.org:** [“Growth Helps the Budget Twice”](https://econvitals.org/posts/2026-12-07-growth-helps-the-budget-twice/), a follow-up to [“AI Will Help Budgets, Unlikely to Save Them”](https://econvitals.org/posts/2026-12-06-can-ai-fix-government-budgets/). Readers can change the assumptions on the [Productivity scenarios tab](https://econvitals.org/tools/fiscal-explorer/?p=productivity) of the U.S. Fiscal Explorer, which runs the same engine; its own replication is in [`measures/fiscal-explorer`](https://github.com/econvitals/replication/tree/main/measures/fiscal-explorer).
 
-**How close.** Exact. `python run_all.py` rebuilds every number from the frozen inputs and ends `verify: 95 PASS, 0 FAIL`.
+**How close.** Exact. `python run_all.py` rebuilds every number from the frozen inputs and ends `verify: 111 PASS, 0 FAIL`.
 
 **Keys and network.** None. Nothing here uses the network.
 
