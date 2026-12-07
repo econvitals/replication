@@ -53,7 +53,8 @@ country's path with no change in growth (with the bad case's shock, for the bad 
 THE CASES. Baseline "preferred" (the national official projection; the IMF's net-debt line for
 Germany); rule "drag"; good: rho = 0 and fixed spending held fixed through 2056 (h = 30); base: rho = 1
 and h = 5; bad: the base case plus, each year 2027-2056, the labor-market shock of `data/ai_cases.json`
-(`hit`, percent of GDP) added to the primary balance. The growth needed is found by bisection on 0-5
+(`hit`, percent of GDP) added to the primary balance, with its U.S. Social Security piece (`hit_pension`)
+replaced by the country's own pension response to the lower wages (`wage_gap`; pension_shock, Jason 2026-12-06). The growth needed is found by bisection on 0-5
 points (40 halvings; 0 when the path already ends at or below its 2026 level); the fiscal gap by
 bisection on -15 to +15 percent of GDP (50 halvings).
 
@@ -163,6 +164,30 @@ def ec_prem(d: float) -> float:
     return 0.06 * max(0, d - 90)
 
 
+def pension_shock(c, src, p, at, P, t, w):
+    """The bad case's lower wages lower each country's pensions by its own rules (2026-12-06): w = wages against
+    baseline (a fraction, t = 1 is 2027). Wage-linked at award and price-indexed after ('price', and 'mixed_can' for
+    its wage-linked part) follows the average wage of the last K + 1 years; earnings-linked ('wage') follows this
+    year's; price-indexed throughout ('price_full') does not move. Returns the change in the primary balance."""
+    w_at = lambda k: (w[k - 1] or 0) if k >= 1 else 0  # noqa: E731
+    ptype = src.get("ptype") or p.get("ptype")
+    full = nn(src.get("full_share"), p.get("full_share"))
+
+    def win(K):
+        s = 0
+        for k in range(K + 1):
+            s += w_at(t - k)
+        return s / (K + 1)
+    resp = 0
+    if ptype == "price":
+        resp = win(p["K"])
+    elif ptype == "wage":
+        resp = w_at(t)
+    elif ptype == "mixed_can":
+        resp = (1 - full) * win(p["K"])
+    return -at(P, t) * resp
+
+
 def core(c, src, B, rule, A, S, ref, extra_pb, hit):
     p = c["params"]
     paths = c.get("paths") or {}
@@ -194,7 +219,9 @@ def core(c, src, B, rule, A, S, ref, extra_pb, hit):
         i = B["i"][t - 1] + di + dif
         dpb = extra_pb or 0
         if S.get("shock") and hit:
-            dpb += S["shock"] * (hit[t - 1] or 0)
+            h, hp, w = hit["hit"], hit.get("hit_pension"), hit.get("wage_gap")
+            dpb += S["shock"] * ((h[t - 1] or 0) - ((hp[t - 1] or 0) if hp else 0)
+                                 + (pension_shock(c, src, p, at, P, t, w) if w else 0))
         if rule in ("index", "drag", "upper"):
             Wt = W[t]
 
@@ -273,7 +300,7 @@ def fiscal_gap(c, src, rule, A, S, hit):
 
 def main() -> None:
     D, AI = published(DATA), published(CASES)
-    hit = AI["hit"]
+    hit = AI   # the shock (`hit`), its U.S. Social Security piece (`hit_pension`) and the wage path (`wage_gap`)
 
     # 1. the reproduction: every baseline, no change, the source's own rule ("flat" = as published)
     S0 = dict(cons=True, lr="hold", fb=0, fbRef="base", health="gdp", sfa="carry", start=2027, phase=0,
