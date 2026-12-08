@@ -1,7 +1,7 @@
 """Trade Balance Excluding Data-Center Goods — rebuilds the charts on
 econvitals.org/other/tradedetail/ (both views of its Percent of GDP | Dollars switch).
 
-    python replicate.py     # needs FRED_API_KEY and BEA_API_KEY; CENSUS_API_KEY for the gold bar
+    python replicate.py     # needs FRED_API_KEY and BEA_API_KEY; CENSUS_API_KEY for the gold bar and the monthly imports
                             # writes output/ytd.csv, output/imports_index.csv, output/change_since_2024.csv
 
 Data-center goods are four Census end-use categories: computers, computer accessories and parts,
@@ -227,3 +227,28 @@ print(f"FT-900 through {MONTHS[through - 1]} {latest.year}. Year to date ($ bill
 print(ytd.tail(3).round(2).to_string())
 print("\nGoods imports, 2024 Q4 = 100:")
 print(index.tail(3).round(2).to_string())
+
+# ---------------------------------------------------------------- 4. imports, monthly, not adjusted
+# The page's first chart (Jason, 2026-12-07): imports of the same four categories, monthly, NOT
+# seasonally adjusted (Census publishes no adjusted monthly history at this detail), general
+# imports, Census basis, from the Census international trade API, with a 12-month average.
+def census_enduse_imports(code: str) -> pd.Series:
+    rows = json.loads(get("https://api.census.gov/data/timeseries/intltrade/imports/enduse",
+                          {"get": "GEN_VAL_MO", "I_ENDUSE": code, "time": "from 2010-01",
+                           "key": key("CENSUS_API_KEY")}, timeout=120))
+    head = rows[0]
+    return pd.Series({pd.Period(dict(zip(head, r))["time"], "M"):
+                      float(dict(zip(head, r))["GEN_VAL_MO"]) / 1e9 for r in rows[1:]}).sort_index()
+
+
+try:
+    im = pd.concat([census_enduse_imports(c) for c in ("21300", "21301", "21320", "21400")],
+                   axis=1).dropna().sum(axis=1)
+    monthly_imports = pd.DataFrame({"value": im, "ma": im.rolling(12).mean()})
+    monthly_imports.index = monthly_imports.index.to_timestamp()
+    monthly_imports.index.name = "date"
+    save(monthly_imports, HERE, "imports_monthly")
+    print("\nImports of data-center goods, monthly, $ billions, not seasonally adjusted:")
+    print(monthly_imports.tail(3).round(1).to_string())
+except Exception as e:                                           # noqa: BLE001
+    print(f"(monthly imports skipped: {e})")

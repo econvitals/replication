@@ -18,6 +18,8 @@
   {"output": "output/imports_index.csv","output_column": "dc","published": "data/imports-data-centers-vs-other.json","published_column": "dc","last_n": 40,"tolerance": 0.0051},
   {"output": "output/imports_index.csv","output_column": "other","published": "data/imports-data-centers-vs-other.json","published_column": "other","last_n": 40,"tolerance": 0.0051},
   {"output": "output/change_since_2024.csv","output_column": "value","published": "data/trade-balance-change-since-2024.json","published_column": "value","last_n": 40,"tolerance": 0.051,"published_index": "label"},
-  {"output": "output/change_since_2024.csv","output_column": "value_pct_gdp","published": "data/trade-balance-change-since-2024-pct-gdp.json","published_column": "value","last_n": 40,"tolerance": 0.0051,"published_index": "label"}
+  {"output": "output/change_since_2024.csv","output_column": "value_pct_gdp","published": "data/trade-balance-change-since-2024-pct-gdp.json","published_column": "value","last_n": 40,"tolerance": 0.0051,"published_index": "label"},
+  {"output": "output/imports_monthly.csv","output_column": "value","published": "data/data-center-imports-monthly.json","published_column": "value","last_n": 40,"tolerance": 0.0051},
+  {"output": "output/imports_monthly.csv","output_column": "ma","published": "data/data-center-imports-monthly.json","published_column": "ma","last_n": 40,"tolerance": 0.0051}
  ]
 }
