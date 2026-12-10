@@ -1,0 +1,459 @@
+occ2010,title,eloundou
+10,Chief Executives,0.438611
+20,General and Operations Managers,0.432692
+30,Legislators,0.458333
+40,Advertising and Promotions Managers,0.511628
+50,Marketing and Sales Managers,0.502865
+60,Public Relations and Fundraising Managers,0.546875
+100,Administrative Services Managers,0.423922
+110,Computer and Information Systems Managers,0.545455
+120,Financial Managers,0.469593
+135,Compensation and Benefits Managers,0.486842
+136,Human Resources Managers,0.465
+137,Training and Development Managers,0.488636
+140,Industrial Production Managers,0.367661
+150,Purchasing Managers,0.528571
+160,"Transportation, Storage, and Distribution Managers",0.479748
+205,"Farmers, Ranchers, and Other Agricultural Managers",0.306122
+220,Construction Managers,0.422222
+230,Education Administrators,0.461956
+300,Architectural and Engineering Managers,0.3867
+310,Food Service Managers,0.40625
+325,Funeral Service Managers,0.482143
+330,Gaming Managers,0.448529
+340,Lodging Managers,0.418478
+350,Medical and Health Services Managers,0.4
+360,Natural Sciences Managers,0.508615
+400,Postmasters and Mail Superintendents,0.488095
+410,"Property, Real Estate, and Community Association Managers",0.4375
+420,Social and Community Service Managers,0.419643
+425,Emergency Management Directors,0.449914
+430,"Managers, All Other",0.478379
+500,"Agents and Business Managers of Artists, Performers, and Athletes",0.456522
+510,"Buyers and Purchasing Agents, Farm Products",0.388889
+520,"Wholesale and Retail Buyers, Except Farm Products",0.433333
+530,"Purchasing Agents, Except Wholesale, Retail, and Farm Products",0.421053
+540,"Claims Adjusters, Appraisers, Examiners, and Investigators",0.5025
+565,Compliance Officers,0.526421
+600,Cost Estimators,0.490385
+630,Human Resources Workers,0.394459
+640,"Compensation, Benefits, and Job Analysis Specialists",0.473684
+650,Training and Development Specialists,0.572368
+700,Logisticians,0.518607
+710,Management Analysts,0.452381
+725,"Meeting, Convention, and Event Planners",0.425676
+726,Fundraisers,0.504808
+735,Market Research Analysts and Marketing Specialists,0.533575
+740,"Business Operations Specialists, All Other",0.560415
+800,Accountants and Auditors,0.54
+810,Appraisers and Assessors of Real Estate,0.524554
+820,Budget Analysts,0.58
+830,Credit Analysts,0.555556
+840,Financial Analysts,0.480769
+850,Personal Financial Advisors,0.585526
+860,Insurance Underwriters,0.535714
+900,Financial Examiners,0.537879
+910,Credit Counselors and Loan Officers,0.639205
+930,"Tax Examiners and Collectors, and Revenue Agents",0.629032
+940,Tax Preparers,0.625
+1005,Computer and Information Research Scientists,0.567308
+1006,Computer Systems Analysts,0.58545
+1007,Information Security Analysts,0.597826
+1010,Computer Programmers,0.816667
+1020,"Software Developers, Applications and Systems Software",0.701754
+1030,Web Developers,0.73766
+1050,Computer Support Specialists,0.612714
+1060,Database Administrators,0.688909
+1105,Network and Computer Systems Administrators,0.621622
+1106,Computer Network Architects,0.589262
+1107,"Computer Occupations, All Other",0.666375
+1200,Actuaries,0.518519
+1210,Mathematicians,0.845238
+1220,Operations Research Analysts,0.629032
+1230,Statisticians,0.725
+1300,"Architects, except naval",0.42702
+1310,"Surveyors, Cartographers, and Photogrammetrists",0.477465
+1320,Aerospace Engineers,0.544643
+1330,Agricultural Engineers,0.37963
+1340,Biomedical Engineers,0.564103
+1350,Chemical Engineers,0.403846
+1360,Civil Engineers,0.468344
+1400,Computer Hardware Engineers,0.522727
+1410,Electrical and Electronics Engineers,0.509169
+1420,Environmental Engineers,0.527778
+1430,"Industrial Engineers, including Health and Safety",0.536581
+1440,Marine Engineers and Naval Architects,0.412281
+1450,Materials Engineers,0.402439
+1460,Mechanical Engineers,0.516028
+1500,"Mining and Geological Engineers, Including Mining Safety Engineers",0.490741
+1510,Nuclear Engineers,0.5125
+1520,Petroleum Engineers,0.479167
+1530,"Engineers, All Other",0.484411
+1540,Drafters,0.522446
+1550,"Engineering Technicians, Except Drafters",0.364003
+1560,Surveying and Mapping Technicians,0.505319
+1600,Agricultural and Food Scientists,0.556787
+1610,Biological Scientists,0.449045
+1640,Conservation Scientists and Foresters,0.413594
+1650,Medical Scientists,0.522727
+1700,Astronomers and Physicists,0.561435
+1710,Atmospheric and Space Scientists,0.586957
+1720,Chemists and Materials Scientists,0.445
+1740,Environmental Scientists and Geoscientists,0.575315
+1760,"Physical Scientists, All Other",0.451087
+1800,Economists,0.584978
+1815,Survey Researchers,0.734375
+1820,Psychologists,0.461538
+1830,Sociologists,0.576923
+1840,Urban and Regional Planners,0.528409
+1860,Miscellaneous Social Scientists and Related Workers,0.501246
+1900,Agricultural and Food Science Technicians,0.346478
+1910,Biological Technicians,0.341667
+1920,Chemical Technicians,0.392857
+1930,Geological and Petroleum Technicians,0.434025
+1940,Nuclear Technicians,0.234578
+1950,Social Science Research Assistants,0.643939
+2000,Counselors,0.2834
+2010,Social Workers,0.322247
+2015,Probation officers and correctional treatment specialists,0.421053
+2016,Social and human service assistants,0.383929
+2025,"Miscellaneous Community and Social Service Specialists, including health educators and community health workers",0.413611
+2040,Clergy,0.285714
+2050,"Directors, Religious Activities and Education",0.44697
+2100,Lawyers,0.45
+2105,Judicial Law Clerks,0.482759
+2110,"Judges, Magistrates, and Other Judicial Workers",0.397298
+2145,Paralegals and Legal Assistants,0.4875
+2160,Miscellaneous Legal Support Workers,0.621528
+2300,Preschool and Kindergarten Teachers,0.266319
+2310,Elementary and Middle School Teachers,0.328553
+2320,Secondary School Teachers,0.335317
+2330,Special Education Teachers,0.308779
+2340,Other Teachers and Instructors,0.457143
+2400,"Archivists, Curators, and Museum Technicians",0.415367
+2430,Librarians,0.517544
+2440,Library Technicians,0.548077
+2540,Teacher Assistants,0.343434
+2600,Artists and Related Workers,0.393912
+2630,Designers,0.371535
+2700,Actors,0.171875
+2710,Producers and Directors,0.453287
+2720,"Athletes, Coaches, Umpires, and Related Workers",0.153935
+2740,Dancers and Choreographers,0.126339
+2750,"Musicians, Singers, and Related Workers",0.404464
+2760,"Entertainers and Performers, Sports and Related Workers, All Other",0.447368
+2800,Announcers,0.59375
+2810,"News Analysts, Reporters and Correspondents",0.641667
+2825,Public Relations Specialists,0.689394
+2830,Editors,0.647059
+2840,Technical Writers,0.666667
+2850,Writers and Authors,0.825677
+2860,Miscellaneous Media and Communication Workers,0.829896
+2900,Broadcast and Sound Engineering Technicians and Radio Operators,0.303662
+2910,Photographers,0.302083
+2920,"Television, Video, and Motion Picture Camera Operators and Editors",0.401515
+3000,Chiropractors,0.386364
+3010,Dentists,0.15392
+3030,Dietitians and Nutritionists,0.506098
+3040,Optometrists,0.175
+3050,Pharmacists,0.414286
+3060,Physicians and Surgeons,0.405392
+3110,Physician Assistants,0.190476
+3120,Podiatrists,0.285714
+3140,Audiologists,0.454545
+3150,Occupational Therapists,0.314867
+3160,Physical Therapists,0.265957
+3200,Radiation Therapists,0.22561
+3210,Recreational Therapists,0.340909
+3220,Respiratory Therapists,0.196429
+3230,Speech-Language Pathologists,0.420732
+3235,Exercise Physiologists,0.3
+3245,"Therapists, All Other",0.387589
+3250,Veterinarians,0.25
+3255,Registered Nurses,0.357587
+3256,Nurse Anesthetists,0.145833
+3257,Nurse Midwives,0.341463
+3258,Nurse Practitioners,0.398148
+3260,"Health Diagnosing and Treating Practitioners, All Other",0.32108
+3300,Clinical Laboratory Technologists and Technicians,0.188482
+3310,Dental Hygienists,0.140625
+3320,Diagnostic Related Technologists and Technicians,0.292658
+3400,Emergency Medical Technicians and Paramedics,0.190705
+3420,Health Practitioner Support Technologists and  Technicians,0.222416
+3500,Licensed Practical and Licensed Vocational Nurses,0.25
+3510,Medical Records and Health Information Technicians,0.588235
+3520,"Opticians, Dispensing",0.261905
+3535,Miscellaneous Health Technologists and Technicians,0.233687
+3540,Other Healthcare Practitioners and Technical Occupations,0.375744
+3600,"Nursing, Psychiatric, and Home Health Aides",0.088455
+3610,Occupational Therapy Assistants and Aides,0.203704
+3620,Physical Therapist Assistants and Aides,0.147436
+3630,Massage Therapists,0.12963
+3640,Dental Assistants,0.183333
+3645,Medical Assistants,0.25
+3646,Medical Transcriptionists,0.553571
+3647,Pharmacy Aides,0.26
+3648,Veterinary Assistants and Laboratory Animal Caretakers,0.185185
+3649,Phlebotomists,0.146341
+3655,"Healthcare support workers, all other, including medical equipment preparers",0.235963
+3700,First-Line Supervisors of Correctional Officers,0.282609
+3710,First-Line Supervisors of Police and Detectives,0.342105
+3720,First-Line Supervisors of Fire Fighting and Prevention Workers,0.410377
+3730,"First-Line Supervisors of Protective Service Workers, All Other",0.333333
+3740,Firefighters,0.114035
+3750,Fire Inspectors,0.316707
+3800,"Bailiffs, Correctional Officers, and Jailers",0.174107
+3820,Detectives and Criminal Investigators,0.372574
+3830,Fish and Game Wardens,0.221591
+3840,Parking Enforcement Workers,0.321009
+3900,Animal Control Workers,0.241667
+3910,Private Detectives and Investigators,0.388889
+3930,Security Guards and Gaming Surveillance Officers,0.291667
+3940,Crossing Guards,0.184211
+3945,Transportation Security Screeners,0.245
+3955,"Lifeguards and Other Recreational, and All Other Protective Service Workers",0.19923
+4000,Chefs and Head Cooks,0.261905
+4010,First-Line Supervisors of Food Preparation and Serving Workers,0.383333
+4020,Cooks,0.096943
+4030,Food Preparation Workers,0.041667
+4040,Bartenders,0.136445
+4110,Waiters and Waitresses,0.204082
+4120,"Food Servers, Nonrestaurant",0.12037
+4130,Dining Room and Cafeteria Attendants and Bartender Helpers,0.0
+4140,Dishwashers,0.0
+4150,"Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",0.278571
+4200,First-Line Supervisors of Housekeeping and Janitorial Workers,0.260204
+4210,"First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",0.3
+4220,Janitors and Building Cleaners,0.02165
+4230,Maids and housekeeping cleaners,0.029412
+4240,Pest Control Workers,0.239583
+4250,Grounds Maintenance Workers,0.044113
+4340,Animal Trainers,0.12069
+4350,Nonfarm Animal Caretakers,0.227273
+4400,Gaming Services Workers,0.195946
+4420,"Ushers, Lobby Attendants, and Ticket Takers",0.171429
+4465,"Morticians, Undertakers, and Funeral Directors",0.127907
+4500,Barbers,0.117647
+4510,"Hairdressers, Hairstylists, and Cosmetologists",0.065789
+4520,Miscellaneous Personal Appearance Workers,0.125385
+4530,"Baggage Porters, Bellhops, and Concierges",0.398148
+4540,Tour and Travel Guides,0.348846
+4600,Childcare Workers,0.24094
+4610,Personal Care Aides,0.277778
+4620,Recreation and Fitness Workers,0.184524
+4640,Residential Advisors,0.26
+4700,First-Line Supervisors of Retail Sales Workers,0.445946
+4710,First-Line Supervisors of Non-Retail Sales Workers,0.490741
+4720,Cashiers,0.285299
+4740,Counter and Rental Clerks,0.604839
+4750,Parts Salespersons,0.342857
+4760,Retail Salespersons,0.348684
+4800,Advertising Sales Agents,0.615385
+4810,Insurance Sales Agents,0.55303
+4820,"Securities, Commodities, and Financial Services Sales Agents",0.5625
+4830,Travel Agents,0.5625
+4840,"Sales Representatives, Services, All Other",0.6
+4850,"Sales Representatives, Wholesale and Manufacturing",0.599862
+4900,"Models, Demonstrators, and Product Promoters",0.289744
+4920,Real Estate Brokers and Sales Agents,0.442522
+4930,Sales Engineers,0.522727
+4940,Telemarketers,0.666667
+4950,"Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",0.391304
+4965,"Sales and Related Workers, All Other",0.391304
+5000,First-Line Supervisors of Office and Administrative Support Workers,0.510417
+5010,"Switchboard Operators, Including Answering Service",0.556452
+5020,Telephone Operators,0.723684
+5100,Bill and Account Collectors,0.5625
+5110,Billing and Posting Clerks,0.595238
+5120,"Bookkeeping, Accounting, and Auditing Clerks",0.55814
+5130,Gaming Cage Workers,0.419355
+5140,Payroll and Timekeeping Clerks,0.662162
+5150,Procurement Clerks,0.535714
+5160,Tellers,0.4375
+5200,Brokerage Clerks,0.783333
+5210,Correspondence Clerks,0.848214
+5220,"Court, Municipal, and License Clerks",0.645455
+5230,"Credit Authorizers, Checkers, and Clerks",0.6125
+5240,Customer Service Representatives,0.636364
+5250,"Eligibility Interviewers, Government Programs",0.65
+5260,File Clerks,0.632353
+5300,"Hotel, Motel, and Resort Desk Clerks",0.448718
+5310,"Interviewers, Except Eligibility and Loan",0.551724
+5320,"Library Assistants, Clerical",0.487069
+5330,Loan Interviewers and Clerks,0.546875
+5340,New Accounts Clerks,0.58
+5350,Order Clerks,0.657143
+5360,"Human Resources Assistants, Except Payroll and Timekeeping",0.543103
+5400,Receptionists and Information Clerks,0.558333
+5410,Reservation and Transportation Ticket Agents and Travel Clerks,0.492857
+5500,Cargo and Freight Agents,0.478059
+5510,Couriers and Messengers,0.232759
+5520,Dispatchers,0.644022
+5530,"Meter Readers, Utilities",0.395833
+5540,Postal Service Clerks,0.296296
+5550,Postal Service Mail Carriers,0.288462
+5560,"Postal Service Mail Sorters, Processors, and Processing Machine Operators",0.1125
+5600,"Production, Planning, and Expediting Clerks",0.557692
+5610,"Shipping, Receiving, and Traffic Clerks",0.428571
+5620,Stock Clerks and Order Fillers,0.186364
+5630,"Weighers, Measurers, Checkers, and Samplers, Recordkeeping",0.284483
+5700,Secretaries and Administrative Assistants,0.667216
+5810,Data Entry Keyers,0.696429
+5820,Word Processors and Typists,0.614865
+5830,Desktop Publishers,0.564516
+5840,Insurance Claims and Policy Processing Clerks,0.672619
+5850,"Mail Clerks and Mail Machine Operators, Except Postal Service",0.168919
+5860,"Office Clerks, General",0.537879
+5900,"Office Machine Operators, Except Computer",0.286765
+5910,Proofreaders and Copy Markers,0.7875
+5920,Statistical Assistants,0.782609
+6005,"First-Line Supervisors of Farming, Fishing, and Forestry Workers",0.219298
+6010,Agricultural Inspectors,0.291667
+6020,Animal Breeders,0.121212
+6040,"Graders and Sorters, Agricultural Products",0.075
+6050,Miscellaneous Agricultural Workers,0.042734
+6120,Forest and Conservation Workers,0.054348
+6130,Logging Workers,0.129112
+6200,First-Line Supervisors of Construction Trades and Extraction Workers,0.325
+6210,Boilermakers,0.015152
+6220,"Brickmasons, Blockmasons, and Stonemasons",0.009615
+6230,Carpenters,0.116667
+6240,"Carpet, Floor, and Tile Installers and Finishers",0.036272
+6250,"Cement Masons, Concrete Finishers, and Terrazzo Workers",0.005682
+6260,Construction Laborers,0.030525
+6330,"Drywall Installers, Ceiling Tile Installers, and Tapers",0.015625
+6355,Electricians,0.146341
+6360,Glaziers,0.057292
+6400,Insulation Workers,0.044206
+6440,"Pipelayers, Plumbers, Pipefitters, and Steamfitters",0.043848
+6460,Plasterers and Stucco Masons,0.057692
+6500,Reinforcing Iron and Rebar Workers,0.035714
+6515,Roofers,0.02
+6520,Sheet Metal Workers,0.052632
+6530,Structural Iron and Steel Workers,0.014286
+6540,Solar Photovoltaic Installers,0.11
+6600,"Helpers, Construction Trades",0.002033
+6660,Construction and Building Inspectors,0.308242
+6700,Elevator Installers and Repairers,0.131579
+6710,Fence Erectors,0.038462
+6720,Hazardous Materials Removal Workers,0.056452
+6730,Highway Maintenance Workers,0.008065
+6740,Rail-Track Laying and Maintenance Equipment Operators,0.0
+6750,Septic Tank Servicers and Sewer Pipe Cleaners,0.085938
+6765,Miscellaneous Construction and Related Workers,0.13125
+6800,"Derrick, Rotary Drill, and Service Unit Operators, Oil, Gas, and Mining",0.048104
+6820,"Earth Drillers, Except Oil and Gas",0.125
+6830,"Explosives Workers, Ordnance Handling Experts, and Blasters",0.076221
+6920,"Roustabouts, Oil and Gas",0.0
+7000,"First-Line Supervisors of Mechanics, Installers, and Repairers",0.339744
+7010,"Computer, Automated Teller, and Office Machine Repairers",0.285714
+7020,Radio and Telecommunications Equipment Installers and Repairers,0.168713
+7030,Avionics Technicians,0.19
+7040,"Electric Motor, Power Tool, and Related Repairers",0.0625
+7050,"Electrical and Electronics Installers and Repairers, Transportation Equipment",0.2
+7100,"Electrical and Electronics Repairers, Industrial and Utility",0.185609
+7110,"Electronic Equipment Installers and Repairers, Motor Vehicles",0.145833
+7120,Electronic Home Entertainment Equipment Installers and Repairers,0.166667
+7130,Security and Fire Alarm Systems Installers,0.175
+7140,Aircraft Mechanics and Service Technicians,0.097015
+7150,Automotive Body and Related Repairers,0.042553
+7160,Automotive Glass Installers and Repairers,0.0
+7200,Automotive Service Technicians and Mechanics,0.077273
+7210,Bus and Truck Mechanics and Diesel Engine Specialists,0.0
+7220,Heavy Vehicle and Mobile Equipment Service Technicians and Mechanics,0.112459
+7240,Small Engine Mechanics,0.06685
+7260,"Miscellaneous Vehicle and Mobile Equipment Mechanics, Installers, and Repairers",0.053988
+7300,Control and Valve Installers and Repairers,0.101732
+7315,"Heating, Air Conditioning, and Refrigeration Mechanics and Installers",0.122807
+7320,Home Appliance Repairers,0.127273
+7330,Industrial and Refractory Machinery Mechanics,0.092714
+7340,"Maintenance and Repair Workers, General",0.107843
+7350,"Maintenance Workers, Machinery",0.128571
+7360,Millwrights,0.032609
+7410,Electrical Power-Line Installers and Repairers,0.0
+7420,Telecommunications Line Installers and Repairers,0.03125
+7430,Precision Instrument and Equipment Repairers,0.155254
+7440,Wind Turbine Service Technicians,0.043478
+7510,"Coin, Vending, and Amusement Machine Servicers and Repairers",0.258929
+7520,Commercial Divers,0.077778
+7540,Locksmiths and Safe Repairers,0.08
+7550,Manufactured Building and Mobile Home Installers,0.096154
+7560,Riggers,0.018519
+7610,"Helpers--Installation, Maintenance, and Repair Workers",0.062321
+7700,First-Line Supervisors of Production and Operating Workers,0.3125
+7710,"Aircraft Structure, Surfaces, Rigging, and Systems Assemblers",0.025
+7720,"Electrical, Electronics, and Electromechanical Assemblers",0.093402
+7730,Engine and Other Machine Assemblers,0.047619
+7740,Structural Metal Fabricators and Fitters,0.022727
+7800,Bakers,0.191176
+7810,"Butchers and Other Meat, Poultry, and Fish Processing Workers",0.026316
+7830,"Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",0.066667
+7840,Food Batchmakers,0.134615
+7850,Food Cooking Machine Operators and Tenders,0.080645
+7855,"Food Processing Workers, All Other",0.093976
+7900,Computer Control Programmers and Operators,0.235298
+7950,"Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",0.015
+8000,"Grinding, Lapping, Polishing, and Buffing Machine Tool Setters, Operators, and Tenders, Metal and Plastic",0.066919
+8030,Machinists,0.183673
+8040,"Metal Furnace Operators, Tenders, Pourers, and Casters",0.036458
+8060,"Model Makers and Patternmakers, Metal and Plastic",0.135168
+8100,"Molders and Molding Machine Setters, Operators, and Tenders, Metal and Plastic",0.02907
+8130,Tool and Die Makers,0.148438
+8140,"Welding, Soldering, and Brazing Workers",0.063113
+8250,Prepress Technicians and Workers,0.273438
+8255,Printing Press Operators,0.20625
+8256,Print Binding and Finishing Workers,0.076923
+8300,Laundry and Dry-Cleaning Workers,0.05
+8310,"Pressers, Textile, Garment, and Related Materials",0.015625
+8320,Sewing Machine Operators,0.054456
+8350,"Tailors, Dressmakers, and Sewers",0.093946
+8450,Upholsterers,0.160756
+8500,Cabinetmakers and Bench Carpenters,0.080882
+8510,Furniture Finishers,0.05
+8530,"Sawing Machine Setters, Operators, and Tenders, Wood",0.036765
+8540,"Woodworking Machine Setters, Operators, and Tenders, Except Sawing",0.048913
+8600,"Power Plant Operators, Distributors, and Dispatchers",0.218512
+8610,Stationary Engineers and Boiler Operators,0.133721
+8620,Water and Wastewater Treatment Plant and System Operators,0.125
+8630,Miscellaneous Plant and System Operators,0.127054
+8640,"Chemical Processing Machine Setters, Operators, and Tenders",0.111491
+8650,"Crushing, Grinding, Polishing, Mixing, and Blending Workers",0.075844
+8710,Cutting Workers,0.03125
+8720,"Extruding, Forming, Pressing, and Compacting Machine Setters, Operators, and Tenders",0.075
+8730,"Furnace, Kiln, Oven, Drier, and Kettle Operators and Tenders",0.1
+8740,"Inspectors, Testers, Sorters, Samplers, and Weighers",0.296875
+8750,Jewelers and Precious Stone and Metal Workers,0.169643
+8760,"Medical, Dental, and Ophthalmic Laboratory Technicians",0.08016
+8800,Packaging and Filling Machine Operators and Tenders,0.0375
+8810,Painting Workers,0.02094
+8830,Photographic Process Workers and Processing Machine Operators,0.275
+8850,Adhesive Bonding Machine Operators and Tenders,0.032258
+8910,Etchers and Engravers,0.083333
+8920,"Molders, Shapers, and Casters, Except Metal and Plastic",0.058773
+8930,"Paper Goods Machine Setters, Operators, and Tenders",0.013158
+8940,Tire Builders,0.009615
+8950,Helpers--Production Workers,0.06163
+9030,Aircraft Pilots and Flight Engineers,0.258523
+9040,Air Traffic Controllers and Airfield Operations Specialists,0.335712
+9050,Flight Attendants,0.15625
+9110,"Ambulance Drivers and Attendants, Except Emergency Medical Technicians",0.068182
+9120,Bus Drivers,0.226852
+9130,Driver/Sales Workers and Truck Drivers,0.256588
+9140,Taxi Drivers and Chauffeurs,0.238582
+9200,Locomotive Engineers and Operators,0.194805
+9240,Railroad Conductors and Yardmasters,0.243056
+9300,Sailors and Marine Oilers,0.026596
+9310,Ship and Boat Captains and Operators,0.15044
+9330,Ship Engineers,0.15625
+9350,Parking Lot Attendants,0.116071
+9360,Automotive and Watercraft Service Attendants,0.111413
+9410,Transportation Inspectors,0.323485
+9415,"Transportation Attendants, except Flight Attendants",0.180556
+9510,Crane and Tower Operators,0.052632
+9600,Industrial Truck and Tractor Operators,0.03125
+9610,Cleaners of Vehicles and Equipment,0.041667
+9620,"Laborers and Freight, Stock, and Material Movers, Hand",0.041304
+9630,Machine Feeders and Offbearers,0.090909
+9640,"Packers and Packagers, Hand",0.1
+9650,Pumping Station Operators,0.127137
+9720,Refuse and Recyclable Material Collectors,0.214286

@@ -79,6 +79,7 @@ Folders under [`posts/`](posts/) are the same kind of exception: each is the rep
 | Analytic tools | [Policy-Cycle Phase](measures/policy-cycle-phase/) | Exact |
 | Analytic tools | [Policy-Rule Tracker](measures/policy-rule-tracker/) | Exact |
 | Analytic tools | [Recession Explorer](measures/recession-explorer/) | Exact |
+| Analytic tools | [AI Monitor](measures/ai-monitor/) | Exact; one section run by hand |
 | Analytic tools | [Risk Monitor](measures/risk-monitor/) | Exact, with some recorded inputs |
 | Analytic tools | [Trend Gaps](measures/trend-gaps/) | Exact |
 | Composite indicators | [Econvitals Composite Activity and Inflation Indicators](measures/composite-indicators/) | Exact |

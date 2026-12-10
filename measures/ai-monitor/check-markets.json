@@ -1,0 +1,322 @@
+{
+ "needs_keys": [
+  "BEA_API_KEY"
+ ],
+ "compare": [
+  {
+   "output": "output/markets_seven_daily.csv",
+   "output_column": "seven",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.daily.seven.*",
+   "last_n": 1000000,
+   "at_least": 1740,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_seven_daily.csv",
+   "output_column": "rest",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.daily.rest.*",
+   "last_n": 1000000,
+   "at_least": 1740,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_seven_daily.csv",
+   "output_column": "market",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.daily.market.*",
+   "last_n": 1000000,
+   "at_least": 1740,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_seven_daily.csv",
+   "output_column": "share",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.daily.share.*",
+   "last_n": 1000000,
+   "at_least": 1740,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_seven_index.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.bases.*.index.*.*",
+   "last_n": 1000000,
+   "at_least": 6960,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_seven_totals.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.bases.*.totals.*",
+   "last_n": 1000000,
+   "at_least": 24,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_seven_companies.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "seven.bases.*.companies.*.*",
+   "last_n": 1000000,
+   "at_least": 42,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_stock_value.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "stock_value.data",
+   "published_index": "date",
+   "published_column": "value",
+   "last_n": 1000000,
+   "at_least": 146,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_stock_value_points.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "stock_value.bases.*.*",
+   "last_n": 1000000,
+   "at_least": 2,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_stock_value_points.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "stock_value.high.*",
+   "last_n": 1000000,
+   "at_least": 1,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "capex",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.flows.data",
+   "published_index": "date",
+   "published_column": "capex",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "ocf",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.flows.data",
+   "published_index": "date",
+   "published_column": "ocf",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "gap",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.gap.data",
+   "published_index": "date",
+   "published_column": "gap",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "capex_share",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.share.data",
+   "published_index": "date",
+   "published_column": "capex_share",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "debt",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.debt.by_company",
+   "published_index": "date",
+   "published_column": "debt",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "msft",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.debt.by_company",
+   "published_index": "date",
+   "published_column": "msft",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "googl",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.debt.by_company",
+   "published_index": "date",
+   "published_column": "googl",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "amzn",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.debt.by_company",
+   "published_index": "date",
+   "published_column": "amzn",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "meta",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.debt.by_company",
+   "published_index": "date",
+   "published_column": "meta",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing.csv",
+   "output_column": "orcl",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "financing.debt.by_company",
+   "published_index": "date",
+   "published_column": "orcl",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing_companies.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "financing.by_company.*.*",
+   "last_n": 1000000,
+   "at_least": 35,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_financing_totals.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "financing.totals.*",
+   "last_n": 1000000,
+   "at_least": 5,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_cash_left.csv",
+   "output_column": "five",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "cash_left.data",
+   "published_index": "date",
+   "published_column": "five",
+   "last_n": 1000000,
+   "at_least": 32,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_cash_left.csv",
+   "output_column": "corp",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "cash_left.data",
+   "published_index": "date",
+   "published_column": "corp",
+   "last_n": 1000000,
+   "at_least": 31,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_cash_left_totals.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "cash_left.five_4q.*",
+   "last_n": 1000000,
+   "at_least": 3,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_capex_share.csv",
+   "output_column": "share",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "capex_share.data",
+   "published_index": "date",
+   "published_column": "share",
+   "last_n": 1000000,
+   "at_least": 32,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_leases.csv",
+   "output_column": "leases",
+   "published": "lab/ai-monitor/markets.json",
+   "published_rows": "leases.data",
+   "published_index": "date",
+   "published_column": "leases",
+   "last_n": 1000000,
+   "at_least": 29,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_leases_companies.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "leases.by_company.*.*",
+   "last_n": 1000000,
+   "at_least": 10,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_leases_not_started.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "leases.not_commenced.parts.*.*",
+   "last_n": 1000000,
+   "at_least": 4,
+   "tolerance": 0
+  },
+  {
+   "output": "output/markets_leases_not_started.csv",
+   "output_column": "value",
+   "published": "lab/ai-monitor/markets.json",
+   "output_index": "key",
+   "published_glob": "leases.not_commenced.*",
+   "last_n": 1000000,
+   "at_least": 1,
+   "tolerance": 0
+  }
+ ]
+}

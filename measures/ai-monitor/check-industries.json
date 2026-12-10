@@ -1,0 +1,117 @@
+{
+ "needs_keys": [],
+ "compare": [
+  {
+   "output": "output/ind_groups.csv",
+   "output_column": "gpt10",
+   "published": "repo:measures/ai-monitor/output/site_ind_groups.csv",
+   "published_column": "gpt10",
+   "last_n": 5000,
+   "at_least": 120,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_groups.csv",
+   "output_column": "gpt5",
+   "published": "repo:measures/ai-monitor/output/site_ind_groups.csv",
+   "published_column": "gpt5",
+   "last_n": 5000,
+   "at_least": 120,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_groups.csv",
+   "output_column": "fel10",
+   "published": "repo:measures/ai-monitor/output/site_ind_groups.csv",
+   "published_column": "fel10",
+   "last_n": 5000,
+   "at_least": 120,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_groups.csv",
+   "output_column": "goldman",
+   "published": "repo:measures/ai-monitor/output/site_ind_groups.csv",
+   "published_column": "goldman",
+   "last_n": 5000,
+   "at_least": 120,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_groups.csv",
+   "output_column": "tech",
+   "published": "repo:measures/ai-monitor/output/site_ind_groups.csv",
+   "published_column": "tech",
+   "last_n": 5000,
+   "at_least": 120,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_groups.csv",
+   "output_column": "rest",
+   "published": "repo:measures/ai-monitor/output/site_ind_groups.csv",
+   "published_column": "rest",
+   "last_n": 5000,
+   "at_least": 120,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_sectors.csv",
+   "output_index": "group",
+   "output_column": "pct",
+   "published": "repo:measures/ai-monitor/output/site_ind_sectors.csv",
+   "published_index": "group",
+   "published_column": "pct",
+   "last_n": 50,
+   "at_least": 8,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_sectors.csv",
+   "output_index": "group",
+   "output_column": "n",
+   "published": "repo:measures/ai-monitor/output/site_ind_sectors.csv",
+   "published_index": "group",
+   "published_column": "n",
+   "last_n": 50,
+   "at_least": 8,
+   "tolerance": 0
+  },
+  {
+   "output": "output/ind_booms.csv",
+   "output_column": "booms",
+   "published": "repo:measures/ai-monitor/output/site_ind_booms.csv",
+   "published_column": "booms",
+   "last_n": 5000,
+   "at_least": 290,
+   "tolerance": 0
+  },
+  {
+   "output": "output/ind_booms.csv",
+   "output_column": "busts",
+   "published": "repo:measures/ai-monitor/output/site_ind_booms.csv",
+   "published_column": "busts",
+   "last_n": 5000,
+   "at_least": 290,
+   "tolerance": 0
+  },
+  {
+   "output": "output/ind_booms.csv",
+   "output_column": "booms_sic",
+   "published": "repo:measures/ai-monitor/output/site_ind_booms.csv",
+   "published_column": "booms_sic",
+   "last_n": 5000,
+   "at_least": 230,
+   "tolerance": 0.01
+  },
+  {
+   "output": "output/ind_booms.csv",
+   "output_column": "busts_sic",
+   "published": "repo:measures/ai-monitor/output/site_ind_booms.csv",
+   "published_column": "busts_sic",
+   "last_n": 5000,
+   "at_least": 230,
+   "tolerance": 0.01
+  }
+ ]
+}
