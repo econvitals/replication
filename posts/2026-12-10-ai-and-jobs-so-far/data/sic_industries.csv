@@ -1,0 +1,665 @@
+industry_code,SIC_code,industry_name,first,last
+000000,,Total nonfarm,1939-01,2003-04
+005000,,Total private,1939-01,2003-04
+005100,,Goods-producing,1939-01,2003-04
+100000,10-14,Mining,1939-01,2003-04
+101000,10,Metal mining,1939-01,2003-04
+101010,101,Iron ores,1947-01,2003-03
+101020,102,Copper ores,1947-01,2003-03
+101200,12,Coal mining,1958-01,2003-04
+101220,122,Bituminous coal and lignite mining,1939-01,2003-03
+101300,13,Oil and gas extraction,1939-01,2003-04
+101310,131,Crude petroleum and natural gas,1947-01,2003-03
+101380,138,Oil and gas field services,1958-01,2003-03
+101400,14,"Nonmetallic minerals, except fuels",1939-01,2003-04
+101420,142,Crushed and broken stone,1958-01,2003-03
+101440,144,Sand and gravel,1958-01,2003-03
+101470,147,Chemical and fertilizer minerals,1972-01,2003-03
+200000,15-17,Construction,1939-01,2003-04
+201500,15,General building contractors,1958-01,2003-04
+201520,152,Residential building construction,1972-01,2003-03
+201530,153,Operative builders,1958-01,2003-03
+201540,154,Nonresidential building construction,1972-01,2003-03
+201600,16,"Heavy construction, except building",1972-01,2003-04
+201610,161,Highway and street construction,1988-01,2003-03
+201620,162,"Heavy construction, except highway",1972-01,2003-03
+201700,17,Special trade contractors,1972-01,2003-04
+201710,171,"Plumbing, heating, and air-conditioning",1958-01,2003-03
+201720,172,Painting and paper hanging,1958-01,2003-03
+201730,173,Electrical work,1958-01,2003-03
+201740,174,"Masonry, stonework, and plastering",1972-01,2003-03
+201750,175,Carpentry and floor work,1972-01,2003-03
+201760,176,"Roofing, siding, and sheet metal work",1958-01,2003-03
+300000,20-39,Manufacturing,1939-01,2003-04
+310000,"24, 25, 32-39",Manufacturing-durable goods,1939-01,2003-04
+312400,24,Lumber and wood products,1947-01,2003-04
+312410,241,Logging,1947-01,2003-03
+312420,242,Sawmills and planing mills,1947-01,2003-03
+312421,2421,"Sawmills and planing mills, general",1958-01,2003-03
+312426,2426,Hardwood dimension and flooring mills,1972-01,2003-03
+312430,243,"Millwork, plywood, and structural members",1972-01,2003-03
+312431,2431,Millwork,1972-01,2003-03
+312434,2434,Wood kitchen cabinets,1972-01,2003-03
+312435,2435,Hardwood veneer and plywood,1972-01,2003-03
+312436,2436,Softwood veneer and plywood,1972-01,2003-03
+312440,244,Wood containers,1972-01,2003-03
+312450,245,Wood buildings and mobile homes,1972-01,2003-03
+312451,2451,Mobile homes,1972-01,2003-03
+312490,249,Miscellaneous wood products,1972-01,2003-03
+312500,25,Furniture and fixtures,1947-01,2003-04
+312510,251,Household furniture,1972-01,2003-03
+312511,2511,Wood household furniture,1972-01,2003-03
+312512,2512,Upholstered household furniture,1972-01,2003-03
+312514,2514,Metal household furniture,1972-01,2003-03
+312515,2515,Mattresses and bedsprings,1958-01,2003-03
+312520,252,Office furniture,1958-01,2003-03
+312530,253,Public building and related furniture,1958-01,2003-03
+312540,254,Partitions and fixtures,1958-01,2003-03
+312590,259,Miscellaneous furniture and fixtures,1958-01,2003-03
+313200,32,"Stone, clay, and glass products",1939-01,2003-04
+313210,321,Flat glass,1951-01,2003-03
+313220,322,"Glass and glassware, pressed or blown",1951-01,2003-03
+313221,3221,Glass containers,1958-01,2003-03
+313229,3229,"Pressed and blown glass, nec",1958-01,2003-03
+313230,323,Products of purchased glass,1972-01,2003-03
+313240,324,"Cement, hydraulic",1939-01,2003-03
+313250,325,Structural clay products,1939-01,2003-03
+313260,326,Pottery and related products,1947-01,2003-03
+313270,327,"Concrete, gypsum, and plaster products",1958-01,2003-03
+313271,3271,Concrete block and brick,1972-01,2003-03
+313272,3273,"Concrete products, nec",1972-01,2003-03
+313273,3273,Ready-mixed concrete,1972-01,2003-03
+313290,329,Miscellaneous nonmetallic mineral products,1988-01,2003-03
+313291,3291,Abrasive products,1958-01,2003-03
+313296,3296,Mineral wool,1972-01,2003-03
+313300,33,Primary metal industries,1947-01,2003-04
+313310,331,Blast furnaces and basic steel products,1939-01,2003-04
+313312,3312,Blast furnaces and steel mills,1958-01,2003-03
+313317,3317,Steel pipe and tubes,1972-01,2003-03
+313320,332,Iron and steel foundries,1939-01,2003-03
+313321,3321,Gray and ductile iron foundries,1958-01,2003-03
+313322,3322,Malleable iron foundries,1958-01,2003-03
+313325,3325,"Steel foundries, nec",1972-01,2003-03
+313330,333,Primary nonferrous metals,1958-01,2003-03
+313334,3334,Primary aluminum,1964-01,2003-03
+313350,335,Nonferrous rolling and drawing,1958-01,2003-03
+313351,3351,Copper rolling and drawing,1958-01,2003-03
+313353,3353,"Aluminum sheet, plate, and foil",1972-01,2003-03
+313357,3357,Nonferrous wire drawing and insulating,1958-01,2003-03
+313360,336,Nonferrous foundries (castings),1947-01,2003-03
+313365,3365,Aluminum foundries,1988-01,2003-03
+313400,34,Fabricated metal products,1947-01,2003-04
+313410,341,Metal cans and shipping containers,1958-01,2003-03
+313411,3411,Metal cans,1947-01,2003-03
+313420,342,"Cutlery, handtools, and hardware",1947-01,2003-03
+313425,"3423,5","Hand and edge tools, blades, and handsaws",1972-01,2003-03
+313429,3429,"Hardware, nec",1958-01,2003-03
+313430,343,"Plumbing and heating, except electric",1972-01,2003-03
+313432,3432,Plumbing fixture fittings and trim,1972-01,2003-03
+313433,3433,"Heating equipment, except electric",1972-01,2003-03
+313440,344,Fabricated structural metal products,1972-01,2003-03
+313441,3441,Fabricated structural metal,1958-01,2003-03
+313442,3442,"Metal doors, sash, and trim",1958-01,2003-03
+313443,3443,Fabricated plate work (boiler shops),1958-01,2003-03
+313444,3444,Sheet metal work,1958-01,2003-03
+313446,3446,Architectural metal work,1972-01,2003-03
+313450,345,"Screw machine products, bolts, etc",1958-01,2003-03
+313451,3451,Screw machine products,1958-01,2003-03
+313452,3452,"Bolts, nuts, rivets, and washers",1958-01,2003-03
+313460,346,Metal forgings and stampings,1972-01,2003-03
+313462,3462,Iron and steel forgings,1958-01,2003-03
+313465,3465,Automotive stampings,1972-01,2003-03
+313469,3469,"Metal stampings, nec",1972-01,2003-03
+313470,347,"Metal services, nec",1958-01,2003-03
+313471,3471,Plating and polishing,1972-01,2003-03
+313479,3479,Metal coating and allied services,1972-01,2003-03
+313480,348,"Ordnance and accessories, nec",1972-01,2003-03
+313483,3483,"Ammunition, except for small arms, nec",1964-01,2003-03
+313490,349,Miscellaneous fabricated metal products,1972-01,2003-03
+313494,3494,"Valves and pipe fittings, nec",1988-01,2003-03
+313496,3496,Miscellaneous fabricated wire products,1972-01,2003-03
+313500,35,Industrial machinery and equipment,1947-01,2003-04
+313510,351,Engines and turbines,1958-01,2003-03
+313511,3511,Turbines and turbine generator sets,1958-01,2003-03
+313519,3519,"Internal combustion engines, nec",1958-01,2003-03
+313520,352,Farm and garden machinery,1972-01,2003-03
+313523,3523,Farm machinery and equipment,1972-01,2003-03
+313530,353,Construction and related machinery,1958-01,2003-03
+313531,3531,Construction machinery,1972-01,2003-03
+313532,3532,Mining machinery,1972-01,2003-03
+313533,3533,Oil and gas field machinery,1958-01,2003-03
+313535,3535,Conveyors and conveying equipment,1972-01,2003-03
+313537,3537,Industrial trucks and tractors,1972-01,2003-03
+313540,354,Metalworking machinery,1958-01,2003-03
+313541,3541,"Machine tools, metal cutting types",1958-01,2003-03
+313542,3542,"Machine tools, metal forming types",1972-01,2003-03
+313544,3544,"Special dies, tools, jigs, and fixtures",1958-01,2003-03
+313545,3545,Machine tool accessories,1958-01,2003-03
+313546,3546,Power driven handtools,1972-01,2003-03
+313550,355,Special industry machinery,1958-01,2003-03
+313552,3552,Textile machinery,1958-01,2003-03
+313555,3555,Printing trades machinery,1958-01,2003-03
+313556,3556,Food products machinery,1988-01,2003-03
+313560,356,General industrial machinery,1972-01,2003-03
+313561,3561,Pumps and pumping equipment,1988-01,2003-03
+313562,3562,Ball and roller bearings,1958-01,2003-03
+313563,3563,Air and gas compressors,1972-01,2003-03
+313564,3564,Blowers and fans,1964-01,2003-03
+313566,3566,"Speed changers, drives, and gears",1972-01,2003-03
+313568,3568,"Power transmission equipment, nec",1972-01,2003-03
+313570,357,Computer and office equipment,1958-01,2003-04
+313571,3571,Electronic computers,1988-01,2003-03
+313579,"3575, 8, 9","Computer terminals, calculators, office machines",1988-01,2003-03
+313580,358,Refrigeration and service machinery,1958-01,2003-03
+313585,3585,Refrigeration and heating equipment,1972-01,2003-03
+313590,359,Misc. industrial and commercial machinery,1972-01,2003-03
+313592,3592,"Carburetors, pistons, rings, valves",1972-01,2003-03
+313599,"3596, 9","Scales, balances, and industrial machinery",1982-01,2003-03
+313600,36,Electronic and other electrical equipment,1939-01,2003-04
+313610,361,Electric distribution equipment,1958-01,2003-03
+313612,3612,"Transformers, except electronic",1958-01,2003-03
+313613,3613,Switchgear and switchboard apparatus,1958-01,2003-03
+313620,362,Electrical industrial apparatus,1958-01,2003-03
+313621,3621,Motors and generators,1958-01,2003-03
+313625,3625,Relays and industrial controls,1988-01,2003-03
+313630,363,Household appliances,1958-01,2003-03
+313632,3632,Household refrigerators and freezers,1958-01,2003-03
+313633,3633,Household laundry equipment,1958-01,2003-03
+313634,3634,Electric housewares and fans,1958-01,2003-03
+313640,364,Electric lighting and wiring equipment,1958-01,2003-03
+313641,3641,Electric lamps,1972-01,2003-03
+313643,3643,Current-carrying wiring devices,1972-01,2003-03
+313644,3644,Noncurrent-carrying wiring devices,1972-01,2003-03
+313645,3645,Residential lighting fixtures,1972-01,2003-03
+313650,365,Household audio and video equipment,1958-01,2003-03
+313651,3651,Household audio and video equipment,1972-01,2003-03
+313660,366,Communications equipment,1988-01,2003-03
+313661,3661,Telephone and telegraph apparatus,1988-01,2003-03
+313670,367,Electronic components and accessories,1958-01,2003-04
+313671,3671,Electron tubes,1988-01,2003-03
+313674,3674,Semiconductors and related devices,1972-01,2003-03
+313679,3679,"Electronic components, nec",1988-01,2003-03
+313690,369,Misc. electrical equipment and supplies,1988-01,2003-03
+313691,3691,Storage batteries,1972-01,2003-03
+313694,3694,Engine electrical equipment,1947-01,2003-03
+313700,37,Transportation equipment,1939-01,2003-04
+313710,371,Motor vehicles and equipment,1939-01,2003-04
+313711,3711,Motor vehicles and car bodies,1958-01,2003-03
+313713,3713,Truck and bus bodies,1958-01,2003-03
+313714,3714,Motor vehicle parts and accessories,1958-01,2003-03
+313715,3715,Truck trailers,1964-01,2003-03
+313720,372,Aircraft and parts,1939-01,2003-04
+313721,3721,Aircraft,1939-01,2003-03
+313724,3724,Aircraft engines and engine parts,1972-01,2003-03
+313728,3728,"Aircraft parts and equipment, nec",1972-01,2003-03
+313730,373,Ship and boat building and repairing,1939-01,2003-03
+313731,3731,Ship building and repairing,1923-01,2003-03
+313732,3732,Boat building and repairing,1947-01,2003-03
+313740,374,Railroad equipment,1947-01,2003-03
+313760,376,"Guided missiles, space vehicles, and parts",1972-01,2003-03
+313761,3761,Guided missiles and space vehicles,1958-01,2003-03
+313790,379,Miscellaneous transportation equipment,1972-01,2003-03
+313792,3792,Travel trailers and campers,1972-01,2003-03
+313800,38,Instruments and related products,1947-01,2003-04
+313810,381,Search and navigation equipment,1988-01,2003-03
+313820,382,Measuring and controlling devices,1988-01,2003-03
+313822,3822,Environmental controls,1958-01,2003-03
+313823,3823,Process control instruments,1972-01,2003-03
+313825,3825,Instruments to measure electricity,1972-01,2003-03
+313840,384,Medical instruments and supplies,1988-01,2003-03
+313841,3841,Surgical and medical instruments,1972-01,2003-03
+313842,3842,Surgical appliances and supplies,1972-01,2003-03
+313850,385,Ophthalmic goods,1958-01,2003-03
+313860,386,Photographic equipment and supplies,1947-01,2003-03
+313870,387,"Watches, clocks, watchcases, and parts",1939-01,2003-03
+313900,39,Miscellaneous manufacturing industries,1947-01,2003-04
+313910,391,"Jewelry, silverware, and plated ware",1947-01,2003-03
+313911,3911,"Jewelry, precious metal",1972-01,2003-03
+313930,393,Musical instruments,1958-01,2003-03
+313940,394,Toys and sporting goods,1947-01,2003-03
+313944,"3942, 4","Dolls, games, toys, and children's vehicles",1958-01,2003-03
+313949,3949,"Sporting and athletic goods, nec",1958-01,2003-03
+313950,395,"Pens, pencils, office, and art supplies",1951-01,2003-03
+313960,396,Costume jewelry and notions,1988-01,2003-03
+313961,3961,Costume jewelry,1972-01,2003-03
+313990,399,Miscellaneous manufactures,1972-01,2003-03
+313993,3993,Signs and advertising specialties,1972-01,2003-03
+320000,"20-23, 26-31",Manufacturing-Nondurable goods,1939-01,2003-04
+322000,20,Food and kindred products,1939-01,2003-04
+322010,201,Meat products,1939-01,2003-03
+322011,2011,Meat packing plants,1958-01,2003-03
+322013,2013,Sausages and other prepared meats,1958-01,2003-03
+322015,2015,Poultry slaughtering and processing,1972-01,2003-03
+322020,202,Dairy products,1958-01,2003-03
+322022,2022,"Cheese, natural and processed",1972-01,2003-03
+322026,2026,Fluid milk,1958-01,2003-03
+322030,203,Preserved fruits and vegetables,1972-01,2003-03
+322032,2032,Canned specialties,1972-01,2003-03
+322033,2033,Canned fruits and vegetables,1972-01,2003-03
+322037,2037,Frozen fruits and vegetables,1972-01,2003-03
+322040,204,Grain mill products,1951-01,2003-03
+322041,2041,Flour and other grain mill products,1958-01,2003-03
+322048,2048,"Prepared feeds, nec",1972-01,2003-03
+322050,205,Bakery products,1972-01,2003-03
+322051,2051,"Bread, cake, and related products",1958-01,2003-03
+322053,"2052, 3","Cookies, crackers, and frozen bakery prods",1988-01,2003-03
+322060,206,Sugar and confectionery products,1972-01,2003-03
+322061,"2061, 2",Cane sugar,1982-01,2003-03
+322063,2063,Beet sugar,1982-01,2003-03
+322064,2064,Candy and other confectionery products,1988-01,2003-03
+322070,207,Fats and oils,1972-01,2003-03
+322080,208,Beverages,1947-01,2003-03
+322082,2082,Malt beverages,1958-01,2003-03
+322086,2086,Bottled and canned soft drinks,1958-01,2003-03
+322090,209,Miscellaneous food and kindred products,1972-01,2003-03
+322100,21,Tobacco products,1947-01,2003-04
+322110,211,Cigarettes,1947-01,2003-03
+322200,22,Textile mill products,1939-01,2003-04
+322210,221,"Broadwoven fabric mills, cotton",1958-01,2003-03
+322220,222,"Broadwoven fabric mills, synthetics",1958-01,2003-03
+322230,223,"Broadwoven fabric mills, wool",1958-01,2003-03
+322240,224,Narrow fabric mills,1951-01,2003-03
+322250,225,Knitting mills,1958-01,2003-03
+322251,2251,"Women's hosiery, except socks",1958-01,2003-03
+322252,2252,"Hosiery, nec",1958-01,2003-03
+322253,2253,Knit outerwear mills,1958-01,2003-03
+322257,2257,Weft knit fabric mills,1972-01,2003-03
+322260,226,"Textile finishing, except wool",1947-01,2003-03
+322261,2261,"Finishing plants, cotton",1972-01,2003-03
+322262,2262,"Finishing plants, synthetics",1972-01,2003-03
+322270,227,Carpets and rugs,1958-01,2003-03
+322280,228,Yarn and thread mills,1947-01,2003-03
+322281,2281,Yarn spinning mills,1972-01,2003-03
+322282,2282,Throwing and winding mills,1972-01,2003-03
+322290,229,Miscellaneous textile goods,1958-01,2003-03
+322300,23,Apparel and other textile products,1939-01,2003-04
+322310,231,Men's and boys' suits and coats,1939-01,2003-03
+322320,232,Men's and boys' furnishings,1939-01,2003-03
+322321,2321,Men's and boys' shirts,1958-01,2003-03
+322325,2325,Men's and boys' trousers and slacks,1988-01,2003-03
+322326,2326,Men's and boys' work clothing,1988-01,2003-03
+322330,233,Women's and misses' outerwear,1939-01,2003-03
+322331,2331,Women's and misses' blouses and shirts,1958-01,2003-03
+322335,2335,"Women's, juniors', and misses' dresses",1958-01,2003-03
+322337,2337,Women's and misses' suits and coats,1958-01,2003-03
+322339,2339,"Women's and misses' outerwear, nec",1958-01,2003-03
+322340,234,Women's and children's undergarments,1947-01,2003-03
+322341,2341,Women's and children's underwear,1958-01,2003-03
+322342,2342,"Brassieres, girdles, and allied garments",1958-01,2003-03
+322360,236,Girls' and children's outerwear,1947-01,2003-03
+322361,2361,Girls' and children's dresses and blouses,1958-01,2003-03
+322380,"237, 8","Fur goods, and miscellaneous apparel and accessories",1972-01,2003-03
+322390,239,Miscellaneous fabricated textile products,1958-01,2003-03
+322391,2391,Curtains and draperies,1972-01,2003-03
+322392,2392,"House furnishings, nec",1972-01,2003-03
+322396,2396,Automotive and apparel trimmings,1972-01,2003-03
+322600,26,Paper and allied products,1939-01,2003-04
+322620,262,Paper mills,1972-01,2003-03
+322630,263,Paperboard mills,1958-01,2003-03
+322650,265,Paperboard containers and boxes,1947-01,2003-03
+322653,2653,Corrugated and solid fiber boxes,1958-01,2003-03
+322656,2656,Sanitary food containers,1988-01,2003-03
+322657,2657,Folding paperboard boxes,1988-01,2003-03
+322670,267,Miscellaneous converted paper products,1958-01,2003-03
+322672,2672,"Paper, coated and laminated, nec",1988-01,2003-03
+322673,2673,"Bags: plastics, laminated, and coated",1988-01,2003-03
+322677,2677,Envelopes,1972-01,2003-03
+322700,27,Printing and publishing,1939-01,2003-04
+322710,271,Newspapers,1947-01,2003-03
+322720,272,Periodicals,1947-01,2003-03
+322730,273,Books,1947-01,2003-03
+322731,2731,Book publishing,1972-01,2003-03
+322732,2732,Book printing,1972-01,2003-03
+322740,274,Miscellaneous publishing,1972-01,2003-03
+322750,275,Commercial printing,1958-01,2003-03
+322752,2752,"Commercial printing, lithographic",1972-01,2003-03
+322759,2759,"Commercial printing, nec",1972-01,2003-03
+322760,276,Manifold business forms,1972-01,2003-03
+322780,278,Blankbooks and bookbinding,1951-01,2003-03
+322790,279,Printing trade services,1972-01,2003-03
+322800,28,Chemicals and allied products,1939-01,2003-04
+322810,281,Industrial inorganic chemicals,1972-01,2003-03
+322819,2819,"Industrial inorganic chemicals, nec",1972-01,2003-03
+322820,282,Plastics materials and synthetics,1958-01,2003-03
+322821,2821,Plastics materials and resins,1972-01,2003-03
+322824,2824,"Organic fibers, noncellulosic",1972-01,2003-03
+322830,283,Drugs,1947-01,2003-03
+322834,2834,Pharmaceutical preparations,1958-01,2003-03
+322840,284,"Soap, cleaners, and toilet goods",1958-01,2003-03
+322841,2841,Soap and other detergents,1958-01,2003-03
+322843,"2842, 3","Polishing, sanitation, and finishing preps",1972-01,2003-03
+322844,2844,Toilet preparations,1958-01,2003-03
+322850,285,Paints and allied products,1958-01,2003-03
+322860,286,Industrial organic chemicals,1972-01,2003-03
+322865,2865,Cyclic crudes and intermediates,1972-01,2003-03
+322869,"2861, 9",Other industrial organic chemicals,1972-01,2003-03
+322870,287,Agricultural chemicals,1972-01,2003-03
+322890,289,Miscellaneous chemical products,1972-01,2003-03
+322900,29,Petroleum and coal products,1939-01,2003-04
+322910,291,Petroleum refining,1947-01,2003-03
+322950,295,Asphalt paving and roofing materials,1972-01,2003-03
+323000,30,Rubber and miscellaneous plastics products,1939-01,2003-04
+323010,301,Tires and inner tubes,1939-01,2003-03
+323020,302,Rubber and plastics footwear,1972-01,2003-03
+323050,305,"Hose, belting, gaskets, and packing",1972-01,2003-03
+323052,3052,Rubber and plastics hose and belting,1972-01,2003-03
+323060,306,"Fabricated rubber products, nec",1972-01,2003-03
+323080,308,"Miscellaneous plastics products, nec",1958-01,2003-03
+323100,31,Leather and leather products,1939-01,2003-04
+323110,311,Leather tanning and finishing,1947-01,2003-03
+323140,"313, 4","Footwear cut stock and other footwear, except rubber",1939-01,2003-03
+323143,3143,"Men's footwear, except athletic",1972-01,2003-03
+323144,3144,"Women's footwear, except athletic",1972-01,2003-03
+323160,316,Luggage,1964-01,2003-03
+323170,317,Handbags and personal leather goods,1958-01,2003-03
+390000,,Service-producing,1939-01,2003-04
+391000,,Private service-producing,1939-01,2003-04
+400000,"40-42, 44-49",Transportation and public utilities,1939-01,2003-04
+410000,"40-42, 44-47",Transportation,1964-01,2003-04
+414000,40,Railroad transportation,1947-01,2003-04
+414100,41,Local and interurban passenger transit,1958-01,2003-04
+414110,411,Local and suburban transportation,1972-01,2003-03
+414120,412,Taxicabs,1958-01,2003-03
+414130,413,Intercity and rural bus transportation,1947-01,2003-03
+414150,415,School buses,1972-01,2003-03
+414200,42,Trucking and warehousing,1988-01,2003-04
+414210,421,"Trucking and courier services, except air",1988-01,2003-03
+414220,422,Public warehousing and storage,1958-01,2003-03
+414400,44,Water transportation,1964-01,2003-04
+414440,444,"Water transportation of freight, nec",1988-01,2003-03
+414490,449,Water transportation services,1988-01,2003-03
+414500,45,Transportation by air,1988-01,2003-04
+414510,451,"Air transportation, scheduled",1988-01,2003-03
+414512,4512,"Air transportation, scheduled",1988-01,2003-03
+414580,458,"Airports, flying fields, and services",1982-01,2003-03
+414600,46,"Pipelines, except natural gas",1956-01,2003-04
+414700,47,Transportation services,1988-01,2003-04
+414720,472,Passenger transportation arrangement,1988-01,2003-03
+414724,4724,Travel agencies,1988-01,2003-03
+414730,473,Freight transportation arrangement,1988-01,2003-03
+420000,"48, 49",Communications and public utilities,1964-01,2003-04
+424800,48,Communications,1958-01,2003-04
+424810,481,Telephone communications,1947-01,2003-03
+424813,4813,"Telephone communications, except radio",1947-01,2003-03
+424830,483,Radio and television broadcasting,1958-01,2003-03
+424832,4832,Radio broadcasting stations,1982-01,2003-03
+424833,4833,Television broadcasting stations,1982-01,2003-03
+424840,484,Cable and other pay television services,1988-01,2003-03
+424900,49,"Electric, gas, and sanitary services",1964-01,2003-04
+424910,491,Electric services,1947-01,2003-03
+424920,492,Gas production and distribution,1950-01,2003-03
+424930,493,Combination utility services,1950-01,2003-03
+424950,495,Sanitary services,1972-01,2003-03
+500000,50-59,Wholesale and retail trade,1939-01,2003-04
+510000,50-51,Wholesale trade,1939-01,2003-04
+525000,50,Wholesale trade-durable goods,1972-01,2003-04
+525010,501,"Motor vehicles, parts, and supplies",1972-01,2003-03
+525012,5012,Automobiles and other motor vehicles,1982-01,2003-03
+525013,5013,Motor vehicle supplies and new parts,1982-01,2003-03
+525020,502,Furniture and home furnishings,1972-01,2003-03
+525021,5021,Furniture,1982-01,2003-03
+525023,5023,Home furnishings,1982-01,2003-03
+525030,503,Lumber and other construction materials,1972-01,2003-03
+525031,5031,"Lumber, plywood, and millwork",1982-01,2003-03
+525039,5039,"Construction materials, nec",1988-01,2003-03
+525040,504,Professional and commercial equipment,1988-01,2003-03
+525044,5044,Office equipment,1988-01,2003-03
+525045,5045,"Computers, peripherals and software",1988-01,2003-03
+525047,5047,Medical and hospital equipment,1988-01,2003-03
+525050,505,"Metals and minerals, except petroleum",1972-01,2003-03
+525060,506,Electrical goods,1958-01,2003-03
+525063,5063,Electrical apparatus and equipment,1988-01,2003-03
+525064,5064,"Electrical appliances, TV, and radio sets",1982-01,2003-03
+525065,5065,Electronic parts and equipment,1988-01,2003-03
+525070,507,"Hardware, plumbing, and heating equipment",1972-01,2003-03
+525072,5072,Hardware,1982-01,2003-03
+525074,5074,Plumbing and hydronic heating supplies,1982-01,2003-03
+525080,508,"Machinery, equipment, and supplies",1982-01,2003-03
+525082,5082,Construction and mining machinery,1982-01,2003-03
+525083,5083,Farm and garden machinery,1982-01,2003-03
+525084,5084,Industrial machinery and equipment,1982-01,2003-03
+525085,5085,Industrial supplies,1982-01,2003-03
+525090,509,Misc. wholesale trade durable goods,1988-01,2003-03
+525093,5093,Scrap and waste materials,1982-01,2003-03
+535100,51,Wholesale trade-nondurable goods,1972-01,2003-04
+535110,511,Paper and paper products,1972-01,2003-03
+535112,5112,Stationery and office supplies,1988-01,2003-03
+535120,512,"Drugs, proprietaries, and sundries",1972-01,2003-03
+535130,513,"Apparel, piece goods, and notions",1958-01,2003-03
+535140,514,Groceries and related products,1958-01,2003-03
+535141,5141,"Groceries, general line",1982-01,2003-03
+535147,5147,Meats and meat products,1982-01,2003-03
+535148,5148,Fresh fruits and vegetables,1982-01,2003-03
+535150,515,Farm-product raw materials,1972-01,2003-03
+535160,516,Chemicals and allied products,1972-01,2003-03
+535170,517,Petroleum and petroleum products,1972-01,2003-03
+535171,5171,Petroleum bulk stations and terminals,1982-01,2003-03
+535172,5172,"Petroleum products, nec",1982-01,2003-03
+535180,518,"Beer, wine, and distilled beverages",1972-01,2003-03
+535181,5181,Beer and ale,1982-01,2003-03
+535182,5182,Wine and distilled beverages,1982-01,2003-03
+535190,519,Misc. wholesale trade nondurable goods,1972-01,2003-03
+535191,5191,Farm supplies,1982-01,2003-03
+600000,52-59,Retail trade,1939-01,2003-04
+605200,52,Building materials and garden supplies,1972-01,2003-04
+605210,521,Lumber and other building materials,1972-01,2003-03
+605230,523,"Paint, glass, and wallpaper stores",1972-01,2003-03
+605250,525,Hardware stores,1972-01,2003-03
+605260,526,Retail nurseries and garden stores,1972-01,2003-03
+605300,53,General merchandise stores,1972-01,2003-04
+605310,531,Department stores,1958-01,2003-04
+605330,533,Variety stores,1958-01,2003-03
+605390,539,Miscellaneous general merchandise stores,1988-01,2003-03
+605400,54,Food stores,1958-01,2003-04
+605410,541,Grocery stores,1972-01,2003-03
+605420,542,Meat and fish markets,1972-01,2003-03
+605460,546,Retail bakeries,1972-01,2003-03
+605500,55,Automotive dealers and service stations,1958-01,2003-04
+605510,551,New and used car dealers,1972-01,2003-04
+605530,553,Auto and home supply stores,1972-01,2003-03
+605540,554,Gasoline service stations,1958-01,2003-03
+605590,559,"Automotive dealers, nec",1988-01,2003-03
+605600,56,Apparel and accessory stores,1947-01,2003-04
+605610,561,Men's and boys' clothing stores,1958-01,2003-03
+605620,562,Women's clothing stores,1958-01,2003-03
+605650,565,Family clothing stores,1958-01,2003-03
+605660,566,Shoe stores,1958-01,2003-03
+605700,57,Furniture and home furnishings stores,1951-01,2003-04
+605710,571,Furniture and home furnishings stores,1958-01,2003-03
+605712,5712,Furniture stores,1982-01,2003-03
+605720,572,Household appliance stores,1972-01,2003-03
+605730,573,"Radio, television, and computer stores",1972-01,2003-03
+605731,5731,"Radio, television, and electronic stores",1988-01,2003-03
+605735,5735,Record and prerecorded tape stores,1988-01,2003-03
+605800,58,Eating and drinking places,1958-01,2003-04
+605900,59,Miscellaneous retail establishments,1972-01,2003-04
+605910,591,Drug stores and proprietary stores,1951-01,2003-03
+605920,592,Liquor stores,1972-01,2003-03
+605930,593,Used merchandise stores,1988-01,2003-03
+605940,594,Miscellaneous shopping goods stores,1972-01,2003-03
+605941,5941,Sporting goods and bicycle shops,1982-01,2003-03
+605942,5942,Book stores,1982-01,2003-03
+605943,5943,Stationery stores,1982-01,2003-03
+605944,5944,Jewelry stores,1982-01,2003-03
+605947,5947,"Gift, novelty, and souvenir shops",1982-01,2003-03
+605949,5949,"Sewing, needlework, and piece goods",1982-01,2003-03
+605960,596,Nonstore retailers,1972-01,2003-03
+605961,5961,Catalog and mail-order houses,1982-01,2003-03
+605962,5962,Merchandising machine operators,1982-01,2003-03
+605980,598,Fuel dealers,1958-01,2003-03
+605990,599,"Retail stores, nec",1972-01,2003-03
+605994,"5992, 3, 4","Florists, tobacco stores, and newsstands",1988-01,2003-03
+605995,5995,Optical goods stores,1988-01,2003-03
+605999,5999,"Miscellaneous retail stores, nec",1988-01,2003-03
+700000,"60-65, 67","Finance, insurance, and real estate",1939-01,2003-04
+710000,"60-62, 67",Finance,1972-01,2003-04
+716000,60,Depository institutions,1988-01,2003-04
+716020,602,Commercial banks,1972-01,2003-04
+716022,6022,State commercial banks,1988-01,2003-03
+716029,"6021, 9","National and commercial banks, nec",1982-01,2003-03
+716030,603,Savings institutions,1988-01,2003-04
+716035,6035,Federal savings institutions,1982-01,2003-03
+716036,6036,"Savings institutions, except federal",1988-01,2003-03
+716060,"6061, 2",Credit unions,1988-01,2003-03
+716100,61,Nondepository institutions,1988-01,2003-04
+716140,614,Personal credit institutions,1988-01,2003-03
+716150,615,Business credit institutions,1972-01,2003-03
+716160,616,Mortgage bankers and brokers,1982-01,2003-04
+716200,62,Security and commodity brokers,1947-01,2003-04
+716210,621,Security brokers and dealers,1972-01,2003-03
+716230,"622, 3","Commodity contracts brokers, dealers, exchanges",1988-01,2003-03
+716280,628,Security and commodity services,1988-01,2003-03
+716700,67,Holding and other investment offices,1972-01,2003-04
+716710,671,Holding offices,1988-01,2003-03
+720000,"63, 64",Insurance,1972-01,2003-04
+726300,63,Insurance carriers,1958-01,2003-04
+726310,631,Life insurance,1958-01,2003-03
+726320,632,Medical service and health insurance,1958-01,2003-03
+726324,6324,Hospital and medical service plans,1988-01,2003-03
+726330,633,"Fire, marine, and casualty insurance",1958-01,2003-03
+726360,636,Title insurance,1982-01,2003-03
+726400,64,"Insurance agents, brokers, and service",1972-01,2003-04
+730000,65,Real estate,1972-01,2003-04
+736510,651,Real estate operators and lessors,1972-01,2003-03
+736530,653,Real estate agents and managers,1972-01,2003-03
+736550,655,Subdividers and developers,1964-01,2003-03
+800000,"07, 70-87, 89",Services,1939-01,2003-04
+800700,07,Agricultural services,1976-01,2003-04
+800740,074,Veterinary services,1982-01,2003-03
+800780,078,Landscape and horticultural services,1982-01,2003-03
+807000,70,Hotels and other lodging places,1972-01,2003-04
+807010,701,Hotels and motels,1958-01,2003-03
+807200,72,Personal services,1958-01,2003-04
+807210,721,"Laundry, cleaning, and garment services",1972-01,2003-03
+807220,722,"Photographic studios, portrait",1982-01,2003-03
+807230,723,Beauty shops,1972-01,2003-03
+807260,726,Funeral service and crematories,1972-01,2003-03
+807290,729,Miscellaneous personal services,1988-01,2003-03
+807300,73,Business services,1958-01,2003-04
+807310,731,Advertising,1958-01,2003-03
+807311,7311,Advertising agencies,1982-01,2003-03
+807320,732,Credit reporting and collection,1958-01,2003-03
+807330,733,"Mailing, reproduction, and stenographic services",1972-01,2003-03
+807334,7334,Photocopying and duplicating services,1988-01,2003-03
+807340,734,Services to buildings,1964-01,2003-04
+807342,7342,Disinfecting and pest control services,1988-01,2003-03
+807349,7349,"Building maintenance services, nec",1988-01,2003-03
+807350,735,Misc. equipment rental and leasing,1988-01,2003-03
+807352,7352,Medical equipment rental,1988-01,2003-03
+807353,7353,Heavy construction equipment rental,1988-01,2003-03
+807359,7359,"Equipment rental and leasing, nec",1988-01,2003-03
+807360,736,Personnel supply services,1972-01,2003-04
+807361,7361,Employment agencies,1982-01,2003-03
+807363,7363,Help supply services,1982-01,2003-04
+807370,737,Computer and data processing services,1972-01,2003-04
+807371,7371,Computer programming services,1988-01,2003-03
+807372,7372,Prepackaged software,1988-01,2003-03
+807373,7373,Computer integrated systems design,1988-01,2003-03
+807374,7374,Data processing and preparation,1988-01,2003-03
+807375,7375,Information retrieval services,1988-01,2003-03
+807378,7378,Computer maintenance and repair,1988-01,2003-03
+807380,738,Miscellaneous business services,1988-01,2003-03
+807381,7381,Detective and armored car services,1982-01,2003-03
+807382,7382,Security systems services,1988-01,2003-03
+807384,7384,Photofinishing laboratories,1982-01,2003-03
+807500,75,"Auto repair, services, and parking",1972-01,2003-04
+807510,751,"Automotive rentals, without drivers",1982-01,2003-03
+807514,7514,Passenger car rental,1988-01,2003-03
+807520,752,Automobile parking,1972-01,2003-03
+807530,753,Automotive repair shops,1972-01,2003-03
+807534,"7532, 4",Automotive and tire repair shops,1988-01,2003-03
+807538,7538,General automotive repair shops,1982-01,2003-03
+807540,754,"Automotive services, except repair",1972-01,2003-03
+807542,7542,Carwashes,1988-01,2003-03
+807600,76,Miscellaneous repair services,1964-01,2003-04
+807620,762,Electrical repair shops,1982-01,2003-03
+807800,78,Motion pictures,1988-01,2003-04
+807810,781,Motion picture production and services,1972-01,2003-03
+807830,783,Motion picture theaters,1972-01,2003-03
+807840,784,Video tape rental,1985-01,2003-03
+807900,79,Amusement and recreation services,1988-01,2003-04
+807930,793,Bowling centers,1985-01,2003-03
+807990,799,Misc. amusement and recreation services,1988-01,2003-03
+807991,7991,Physical fitness facilities,1988-01,2003-03
+807997,7997,Membership sports and recreation clubs,1988-01,2003-03
+808000,80,Health services,1958-01,2003-04
+808010,801,Offices and clinics of medical doctors,1972-01,2003-04
+808020,802,Offices and clinics of dentists,1982-01,2003-03
+808040,804,Offices and clinics of other health practitioners,1972-01,2003-03
+808042,"8041, 2",Offices of chiropractors and optometrists,1988-01,2003-03
+808050,805,Nursing and personal care facilities,1972-01,2003-04
+808051,8051,Skilled nursing care facilities,1982-01,2003-03
+808052,8052,Intermediate care facilities,1988-01,2003-03
+808059,8059,"Nursing and personal care, nec",1988-01,2003-03
+808060,806,Hospitals,1958-01,2003-04
+808062,8062,General medical and surgical hospitals,1982-01,2003-03
+808063,8063,Psychiatric hospitals,1982-01,2003-03
+808069,8069,"Specialty hospitals, excluding psychiatric",1982-01,2003-03
+808070,807,Medical and dental laboratories,1982-01,2003-03
+808080,808,Home health care services,1988-01,2003-04
+808100,81,Legal services,1972-01,2003-04
+808200,82,Educational services,1958-01,2003-04
+808210,821,Elementary and secondary schools,1972-01,2003-03
+808220,822,Colleges and universities,1958-01,2003-03
+808240,824,Vocational schools,1982-01,2003-03
+808300,83,Social services,1972-01,2003-04
+808320,832,Individual and family services,1988-01,2003-03
+808330,833,Job training and related services,1982-01,2003-03
+808350,835,Child day care services,1972-01,2003-04
+808360,836,Residential care,1982-01,2003-04
+808390,839,"Social services, nec",1988-01,2003-03
+808400,84,Museums and botanical and zoological gardens,1988-01,2003-04
+808600,86,Membership organizations,1972-01,2003-04
+808610,861,Business associations,1982-01,2003-03
+808620,862,Professional organizations,1972-01,2003-03
+808630,863,Labor organizations,1982-01,2003-03
+808640,864,Civic and social associations,1982-01,2003-03
+808700,87,Engineering and management services,1988-01,2003-04
+808710,871,Engineering and architectural services,1958-01,2003-04
+808711,8711,Engineering services,1988-01,2003-03
+808712,8712,Architectural services,1988-01,2003-03
+808713,8713,Surveying services,1988-01,2003-03
+808720,872,"Accounting, auditing, and bookkeeping",1972-01,2003-03
+808730,873,Research and testing services,1988-01,2003-03
+808731,8731,Commercial physical research,1982-01,2003-03
+808732,8732,Commercial nonphysical research,1988-01,2003-03
+808733,8733,Noncommercial research organizations,1982-01,2003-03
+808740,874,Management and public relations,1988-01,2003-04
+808741,8741,Management services,1988-01,2003-03
+808742,8742,Management consulting services,1988-01,2003-03
+808743,8743,Public relations services,1988-01,2003-03
+808900,89,"Services, nec",1988-01,2003-04
+900000,,Government,1939-01,2003-04
+910000,,Federal,1939-01,2003-04
+911000,,"Federal, except Postal Service",1939-01,2003-04
+919100,,Executive,1939-01,2003-02
+919110,,Department of Defense,1939-01,2003-02
+919120,,U S Postal Service,1939-01,2003-02
+919130,,Other executive agencies,1939-01,2003-02
+919500,,Legislative,1939-01,2003-02
+919600,,Judicial,1939-01,2003-02
+923000,,Manufacturing activities,1975-03,2003-03
+923730,,Ship building and repairing,1975-03,2003-03
+924000,,"Transportation and public utilities, ex posta",1975-03,2003-03
+928000,,Services division,1975-03,2003-03
+928060,,Hospitals,1975-03,2003-03
+930000,,State and local government,1939-01,2003-04
+940000,,State government 10,1955-01,2003-04
+941000,,"State government, except education",1955-01,2003-04
+942000,,State government construction,1972-01,2003-03
+944000,,State gov. transportation and public util.,1972-01,2003-03
+948000,,State government services,1972-01,2003-03
+948060,,State government hospitals,1972-01,2003-03
+948200,,State government education,1955-01,2003-04
+948300,,State government social services,1972-01,2003-03
+948500,,"State gov. serv., ex. hosp., educ., soc. srv.",1972-01,2003-03
+949000,,"General admin, incl. exec., legis., judicial",1972-01,2003-03
+950000,,Local government 11,1955-01,2003-04
+951000,,"Local government, except education",1955-01,2003-04
+954000,,Transportation and public utilities,1972-01,2003-03
+958000,,Local government services,1972-01,2003-03
+958060,,Local government hospitals,1972-01,2003-03
+958200,,Local government education,1955-01,2003-04
+958300,,Local government social services,1972-01,2003-03
+958500,,"Local gov. serv., ex. hosp., educ., soc. srv.",1972-01,2003-03
+959000,,"General admin, incl. exec., legis., judicial",1972-01,2003-03
