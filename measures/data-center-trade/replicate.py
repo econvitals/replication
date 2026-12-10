@@ -1,28 +1,35 @@
 """Trade Balance Excluding Data-Center Goods — rebuilds the charts on
 econvitals.org/other/tradedetail/ (both views of its Percent of GDP | Dollars switch).
 
-    python replicate.py     # needs FRED_API_KEY and BEA_API_KEY; CENSUS_API_KEY for the gold bar and the monthly imports
-                            # writes output/ytd.csv, output/imports_index.csv, output/change_since_2024.csv
+    python replicate.py     # needs FRED_API_KEY and BEA_API_KEY; CENSUS_API_KEY for the gold bar
+                            # writes output/ytd.csv, output/imports_index.csv,
+                            # output/change_since_2024.csv, output/imports_monthly.csv
 
 Data-center goods are four Census end-use categories: computers, computer accessories and parts,
-semiconductors, and telecommunications equipment. Their exports and imports come from BEA's
-quarterly international transactions (table 2.1, seasonally adjusted), each quarter split evenly
-across its three months; months after BEA's latest quarter come from the current FT-900 release
-(exhibits 7 and 8). "Everything else" is the total goods-and-services balance less their net
-exports. Each year's bar sums the same months, January through the latest month published.
+semiconductors, and telecommunications equipment. Each is one monthly, seasonally adjusted series:
+Census's own monthly figures from the FT-900's exhibits 7 (exports) and 8 (imports), collected from
+every archived report since January 2000 (each month from the latest report that prints it), with
+each of BEA's quarters (international transactions, table 2.1, seasonally adjusted) scaling its
+three months to BEA's total, and Census's figures as printed after BEA's latest quarter.
+"Everything else" is the total goods-and-services balance less their net exports. Each year's bar
+sums the same months, January through the latest month published.
 """
 import io
 import json
+import re
 import sys
+import time
+import zipfile
 from pathlib import Path
 
 import numpy as np
 import openpyxl
 import pandas as pd
+import requests
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from common.econdata import fred, get, key, save  # noqa: E402
+from common.econdata import CACHE, USER_AGENT, fred, get, key, save  # noqa: E402
 
 # Chart label, BEA ITA indicator (after "ExpGds"/"ImpGds"), FT-900 exhibit 7/8 row label.
 CATS = [("Computers", "Comp", "Computers"),
@@ -84,29 +91,183 @@ def ft900_history() -> pd.DataFrame:
     return pd.DataFrame.from_dict(data, orient="index", columns=cols).astype(float)
 
 
-def monthly(quarterly: pd.Series, exhibit_row: tuple, latest: pd.Period) -> pd.Series:
-    """BEA's quarters spread evenly over their months, then the FT-900's months after them: the
-    latest month and the one before as printed, any month in between as an equal share of
-    what the year-to-date total leaves."""
-    out = {m: v / 3 for q, v in quarterly.items() for m in pd.period_range(q.asfreq("M", "s"),
-                                                                           q.asfreq("M", "e"))}
+# ---------------------------------------------------------------- the FT-900 archive
+# Census publishes no monthly seasonally adjusted history for five-digit end-use lines, only each
+# month's report, whose exhibits 7 and 8 print that month and the one before. Collected across every
+# archived report since 2000 they are a monthly history. Three archive formats:
+#     ft900xlsx_YYMM.zip   exh7.xlsx / exh8.xlsx   (December 2020 on)
+#     ft900xls_YYMM.zip    exh7.xls  / exh8.xls    (2005 to November 2020)
+#     ft900_YYMM.zip       EXH7.TXT  / EXH8.TXT    (2000-2004, fixed-width text)
+# An archived report never changes, so its two exhibits are kept for good under the cache
+# (the first run downloads about 1 GB of zips, one at a time, in ten minutes or so; every later
+# run one or none; the zips themselves are not kept). If Census pauses the downloads, the script
+# stops and says so; run it again later and it carries on where it left off.
+ARCHIVE = "https://www.census.gov/foreign-trade/Press-Release/ft900/"
+ARCHIVE_CACHE = CACHE / "ft900_archive"
+FIRST_REPORT = pd.Period("2000-01", "M")
+
+
+def _archive_zip(url: str) -> bytes | None:
+    """The zip's bytes, or None when Census answers 404. Anything else that still fails after
+    four tries raises: a timeout is not a missing report."""
+    last = None
+    for attempt in range(4):
+        try:
+            r = requests.get(url, timeout=180, headers={"User-Agent": USER_AGENT})
+            if r.status_code == 404:
+                return None
+            if r.status_code == 200 and r.content.startswith(b"PK"):
+                return r.content
+            last = f"HTTP {r.status_code}"
+            if r.status_code == 429:                             # Census rations its archive
+                wait = int(r.headers.get("Retry-After") or 0) or 30 * (attempt + 1)
+                if wait > 120:
+                    raise RuntimeError(
+                        f"Census has paused downloads from this computer for {wait // 60} minutes "
+                        f"(HTTP 429 on {url}). The reports already downloaded are kept under "
+                        f"{ARCHIVE_CACHE}; run the script again after the pause.")
+                time.sleep(wait)
+                continue
+        except requests.RequestException as exc:
+            last = f"{type(exc).__name__}: {exc}"
+        time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"{url}: {last}")
+
+
+def _archive_files(report: pd.Period) -> dict | None:
+    """{'x': (name, bytes), 'm': (name, bytes)} for one archived report; None if Census has none
+    (it has no reports for May 2001 to December 2002, or March 2003)."""
+    yymm = f"{report.year % 100:02d}{report.month:02d}"
+    folder = ARCHIVE_CACHE / yymm
+    if (folder / "none").exists():
+        return None
+    if folder.exists():
+        got = {("x" if "7" in p.stem else "m"): (p.name, p.read_bytes())
+               for p in folder.iterdir() if p.name != "none"}
+        if len(got) == 2:
+            return got
+    first = ("ft900xlsx" if report >= pd.Period("2020-12", "M") else
+             "ft900xls" if report >= pd.Period("2005-01", "M") else "ft900")
+    for kind in (first, *(k for k in ("ft900xlsx", "ft900xls", "ft900") if k != first)):
+        body = _archive_zip(f"{ARCHIVE}{kind}_{yymm}.zip")
+        if body is None:                                         # no archive in this format
+            continue
+        z = zipfile.ZipFile(io.BytesIO(body))
+        got = {}
+        for n in z.namelist():
+            stem = Path(n).name.lower()
+            if stem in ("exh7.xlsx", "exh7.xls", "exh7.txt"):
+                got["x"] = (Path(n).name, z.read(n))
+            elif stem in ("exh8.xlsx", "exh8.xls", "exh8.txt"):
+                got["m"] = (Path(n).name, z.read(n))
+        if len(got) == 2:
+            folder.mkdir(parents=True, exist_ok=True)
+            for name, data in got.values():
+                (folder / name).write_bytes(data)
+            time.sleep(1)
+            return got
+    if report < pd.Timestamp.today().to_period("M") - 12:       # long gone, not merely late
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "none").touch()
+    return None
+
+
+def _number(v):
+    if isinstance(v, (int, float)):
+        return float(v)
+    s = str(v or "").replace(",", "").strip()
+    if s in ("(-)", "-", ""):
+        return 0.0 if s else None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _archive_parse(name: str, data: bytes, report: pd.Period) -> dict:
+    """{row label: (this month, last month)} from the seasonally adjusted part (Part A) of one
+    archived exhibit: the first occurrence of each label. Checks the header names the report's
+    month, so a mis-filed workbook cannot slip in."""
+    want = MONTHS[report.month - 1].lower()
+    labels = [row for _, _, row in CATS]
+    out = {}
+    if name.lower().endswith(".txt"):
+        text = data.decode("latin-1")
+        assert "SEASONALLY ADJUSTED" in text.upper()[:600], name
+        head = next(line for line in text.splitlines() if "Item" in line)
+        assert want in head.lower(), (name, head)
+        for line in text.splitlines():
+            for lab in labels:
+                hit = re.match(rf"^{re.escape(lab)}\s{{2,}}([-\d,()]+)\s+([-\d,()]+)", line)
+                if hit and lab not in out:
+                    out[lab] = (_number(hit.group(1)), _number(hit.group(2)))
+    else:
+        rows = pd.read_excel(io.BytesIO(data), header=None, sheet_name=0).values.tolist()
+        assert any("seasonally adjusted" in str(r[0]).lower() for r in rows[:4]), name
+        hi = next(i for i, r in enumerate(rows) if str(r[0]).strip().startswith("Item"))
+        near = " ".join(str(rows[i][1]) for i in range(max(0, hi - 1), min(len(rows), hi + 2)))
+        assert want in near.lower(), (name, rows[hi][:3])
+        for r in rows[hi:]:
+            lab = str(r[0]).strip()
+            if lab in labels and lab not in out:
+                cur, prev = _number(r[1]), _number(r[2])
+                if cur is not None and prev is not None:
+                    out[lab] = (cur, prev)
+    missing = set(labels) - set(out)
+    if missing:
+        raise RuntimeError(f"FT-900 {report} {name}: no row for {sorted(missing)}")
+    return out
+
+
+def census_monthly(latest: pd.Period) -> dict:
+    """{'x' | 'm': {row label: pd.Series}} — Census's monthly figures, $ millions, each month
+    from the latest archived report through `latest` that prints it."""
+    reports = list(pd.period_range(FIRST_REPORT, latest))
+    files = {report: _archive_files(report) for report in reports}   # one at a time: Census
+                                                                    # pauses a computer that hurries
+    out = {"x": {}, "m": {}}
+    for report in reports:                                      # later reports overwrite earlier
+        if files[report] is None:
+            continue
+        for side in ("x", "m"):
+            for lab, (cur, prev) in _archive_parse(*files[report][side], report).items():
+                out[side].setdefault(lab, {})[report] = cur
+                out[side][lab][report - 1] = prev
+    return {side: {lab: pd.Series(d).sort_index() for lab, d in by.items()}
+            for side, by in out.items()}
+
+
+def monthly(quarterly: pd.Series, census: pd.Series, exhibit_row: tuple,
+            latest: pd.Period) -> pd.Series:
+    """One end-use line, monthly, $ millions: within each BEA quarter, Census's three months scaled
+    to BEA's total (equal thirds where a month is missing or the scale factor falls outside
+    0.5-2); after BEA's latest quarter, Census's months as printed. The current report's two
+    months come from the current exhibit. A month after BEA's latest quarter that no report
+    supplies gets an equal share of what the exhibit's year to date leaves."""
     cur, prev, ytd = exhibit_row
-    covered = [q for q in quarterly.index if q.year == latest.year]
-    last_bea_month = max((q.asfreq("M", "e") for q in covered),
-                         default=pd.Period(year=latest.year - 1, month=12, freq="M"))
-    if last_bea_month >= latest:
-        return pd.Series(out).sort_index()
-    out[latest] = cur
-    filled = cur
-    if latest - 1 > last_bea_month:
-        out[latest - 1] = prev
-        filled += prev
-    elif latest.month == 1 and latest - 1 not in out:      # January: last month is December
-        out[latest - 1] = prev
-    between = pd.period_range(last_bea_month + 1, latest - 2) if latest - 2 > last_bea_month else []
-    leftover = ytd - quarterly[covered].sum() - filled
-    for m in between:
-        out[m] = leftover / len(between)
+    census = census.copy()
+    census[latest], census[latest - 1] = cur, prev
+    census = census[census.index <= latest]
+    out = {}
+    for q, v in quarterly.items():
+        months = list(pd.period_range(q.asfreq("M", "s"), q.asfreq("M", "e")))
+        total = sum(census.get(m, 0.0) for m in months)
+        if all(m in census.index for m in months) and total > 0 and 0.5 <= v / total <= 2.0:
+            for m in months:
+                out[m] = census[m] * v / total
+        else:
+            for m in months:
+                out[m] = v / 3
+    after = quarterly.index.max().asfreq("M", "e") + 1
+    for m, v in census.items():
+        if m >= after:
+            out[m] = v
+    gap = [m for m in pd.period_range(f"{latest.year}-01", latest, freq="M")
+           if m >= after and m not in out]
+    if gap:
+        have = sum(v for m, v in out.items() if m.year == latest.year and m <= latest)
+        for m in gap:
+            out[m] = (ytd - have) / len(gap)
     return pd.Series(out).sort_index()
 
 
@@ -134,10 +295,11 @@ def year_to_date(s: pd.Series, through: int) -> pd.Series:
 exports, imports = ft900_exhibit("exh7"), ft900_exhibit("exh8")
 latest = exports["month"]
 assert imports["month"] == latest, "the FT-900 exhibits disagree on the month"
+census = census_monthly(latest)
 net, dc_imports = {}, 0
 for label, ita, row in CATS:
-    x = monthly(bea_ita("ExpGds" + ita), exports["rows"][row], latest)
-    m = monthly(bea_ita("ImpGds" + ita), imports["rows"][row], latest)
+    x = monthly(bea_ita("ExpGds" + ita), census["x"][row], exports["rows"][row], latest)
+    m = monthly(bea_ita("ImpGds" + ita), census["m"][row], imports["rows"][row], latest)
     net[label] = (x - m).dropna()
     dc_imports = dc_imports + m
 dc_net = sum(net.values()).dropna()                               # $ millions, monthly
@@ -228,27 +390,13 @@ print(ytd.tail(3).round(2).to_string())
 print("\nGoods imports, 2024 Q4 = 100:")
 print(index.tail(3).round(2).to_string())
 
-# ---------------------------------------------------------------- 4. imports, monthly, not adjusted
-# The page's first chart (Jason, 2026-12-07): imports of the same four categories, monthly, NOT
-# seasonally adjusted (Census publishes no adjusted monthly history at this detail), general
-# imports, Census basis, from the Census international trade API, with a 12-month average.
-def census_enduse_imports(code: str) -> pd.Series:
-    rows = json.loads(get("https://api.census.gov/data/timeseries/intltrade/imports/enduse",
-                          {"get": "GEN_VAL_MO", "I_ENDUSE": code, "time": "from 2010-01",
-                           "key": key("CENSUS_API_KEY")}, timeout=120))
-    head = rows[0]
-    return pd.Series({pd.Period(dict(zip(head, r))["time"], "M"):
-                      float(dict(zip(head, r))["GEN_VAL_MO"]) / 1e9 for r in rows[1:]}).sort_index()
-
-
-try:
-    im = pd.concat([census_enduse_imports(c) for c in ("21300", "21301", "21320", "21400")],
-                   axis=1).dropna().sum(axis=1)
-    monthly_imports = pd.DataFrame({"value": im, "ma": im.rolling(12).mean()})
-    monthly_imports.index = monthly_imports.index.to_timestamp()
-    monthly_imports.index.name = "date"
-    save(monthly_imports, HERE, "imports_monthly")
-    print("\nImports of data-center goods, monthly, $ billions, not seasonally adjusted:")
-    print(monthly_imports.tail(3).round(1).to_string())
-except Exception as e:                                           # noqa: BLE001
-    print(f"(monthly imports skipped: {e})")
+# ---------------------------------------------------------------- 4. imports, monthly
+# The page's first chart: imports of the same four categories, monthly, seasonally adjusted, the
+# same series every other chart here uses, from 2019, in $ billions.
+im = dc_imports.dropna()
+monthly_imports = pd.DataFrame({"value": im[im.index >= pd.Period("2019-01")] / 1000})
+monthly_imports.index = monthly_imports.index.to_timestamp()
+monthly_imports.index.name = "date"
+save(monthly_imports, HERE, "imports_monthly")
+print("\nImports of data-center goods, monthly, $ billions, seasonally adjusted:")
+print(monthly_imports.tail(3).round(1).to_string())
