@@ -1,6 +1,6 @@
 # Econvitals CPI Tracking Estimate
 
-**On econvitals.org:** not shown. The estimate is made a few days before each CPI release and kept private until BLS publishes; this folder publishes the method and, once each month is out, the record. (It is not yet on the [Methods](https://econvitals.org/methods/) page.)
+**On econvitals.org:** headline and core, on the inflation page’s CPI section and the What Forecasters Expect page, from the moment the month’s estimate is final — EIA has published the month’s last weekly gasoline and diesel prices, so nothing more can change it — until 8:30 a.m. on the day BLS publishes (since December 2026; [Methods](https://econvitals.org/methods/#cpi-tracking-estimate)). This folder publishes the method and, once each month is out, the record.
 
 **What it is.** A forecast of what BLS will print for the coming month, for twelve cuts: all items, core, core goods, core services, shelter, core services ex shelter, core ex shelter, core ex shelter and used cars, food, energy, and the Cleveland Fed’s median and 16% trimmed-mean CPI.
 
