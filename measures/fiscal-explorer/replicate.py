@@ -1,10 +1,12 @@
 """U.S. Fiscal Explorer — rebuilds the baseline budget the Explorer starts from
-(econvitals.org/tools/fiscal-explorer/), plus three worked examples of the arithmetic on top:
-the fiscal gap, the interest-rate dial and the Productivity scenarios tab's four lines.
+(econvitals.org/tools/fiscal-explorer/), plus four worked examples of the arithmetic on top:
+the fiscal gap, the interest-rate dial, the Productivity scenarios tab's four lines and a plan
+put together on the Budget options tab.
 
     python replicate.py      # needs FRED_API_KEY; writes output/baseline.csv, fiscal_gap.csv,
-                             # rate_scenario.csv, productivity_scenarios.csv and
-                             # productivity_summary.csv
+                             # rate_scenario.csv, productivity_scenarios.csv,
+                             # productivity_summary.csv, budget_options_plan.csv and
+                             # budget_options_summary.csv
 
 The baseline is federal revenues, outlays, net interest, the deficit and debt held by the public,
 fiscal years 1901-2056, in billions of dollars and as a percent of GDP:
@@ -343,7 +345,86 @@ print(f"\nProductivity scenarios, {GROWTH} point of extra GDP growth (productivi
 print(summary.round(2).to_string())
 
 
-# ---------------------------------------------------------------- 6. self-check against the live page
+# ---------------------------------------------------------------- 6. worked example: a plan of budget options
+# The Explorer's "Budget options" tab: a reader picks from the 64 options in CBO's Options for
+# Reducing the Deficit: 2027 to 2036 (December 2026, cbo.gov/publication/62259) and the page shows
+# what the plan does to revenues, outlays, the deficit and debt through 2036, and whether it
+# reaches a goal. Here, one plan of six options (the key is CBO's option number and the version):
+#
+#   o4b    federal employees' health benefits: a voucher that grows with the chained CPI-U
+#   o10a   higher Medicare Part B premiums, at half the size of CBO's increase
+#   o19a   a higher full retirement age for Social Security
+#   o23a   a smaller Department of Defense budget, at one and a half times CBO's cut
+#   o37b   income tax rates 2 points higher in the four highest brackets
+#   o60a   a 5 percent value-added tax on a broad base
+#
+# Each option is CBO's own estimate, year by year (inputs/cbo_budget_options_2026-12.csv). Where
+# the tab lets a reader make an option smaller or larger, the estimate is scaled in proportion,
+# an approximation the tab says is one: CBO estimated only the versions it prints. The options
+# are added up as CBO estimated them, each on its own, against the February 2026 baseline, with
+# GDP unchanged. Interest follows from the debt: every dollar of deficit reduction is a dollar
+# not borrowed, and that dollar would have paid CBO's average interest rate on the debt each
+# year after,
+#     debt avoided[y] = debt avoided[y-1] x (1 + r[y]) + (revenues raised - outlays added)[y]
+# (CBO's own rule of thumb, $20 billion of interest over 2028-2036 for $50 billion less debt in
+# 2027, comes to $20.3 billion this way.)
+#
+# The four goals are read off the last year, 2036: debt no longer rising as a share of GDP; debt
+# back to its 2026 share; no deficit before interest; and a deficit of 3 percent of GDP.
+opts = read_input(HERE, "cbo_budget_options_2026-12.csv")            # $ billions, one row per version
+PLAN = {"o4b": 1.0, "o10a": 0.5, "o19a": 1.0, "o23a": 1.5, "o37b": 1.0, "o60a": 1.0}   # size: 1 = CBO's
+WINDOW = range(2027, 2037)
+OPT_YEARS = range(2024, 2037)                                        # what the tab draws
+more_rev = {y: sum(w * opts.loc[k, f"revenues_{y}"] for k, w in PLAN.items()) for y in WINDOW}
+more_out = {y: sum(w * (opts.loc[k, f"mandatory_{y}"] + opts.loc[k, f"discretionary_{y}"])
+                   for k, w in PLAN.items()) for y in WINDOW}
+avoided, opt_rows, saved = 0.0, [], {"interest": 0.0, "deficit": 0.0}
+for y in OPT_YEARS:
+    dr, do = more_rev.get(y, 0.0), more_out.get(y, 0.0)
+    less_interest = rates.loc[y, "interest_rate_pct"] * avoided if y in WINDOW else 0.0
+    avoided += dr - do + less_interest
+    saved["interest"] += less_interest
+    saved["deficit"] += dr - do + less_interest
+    plan = {"debt": b.loc[y, "debt"] - avoided,
+            "deficit": b.loc[y, "deficit"] + do - dr - less_interest,
+            "primary_deficit": b.loc[y, "primary_deficit"] + do - dr,
+            "revenues": b.loc[y, "revenues"] + dr,
+            "outlays": b.loc[y, "outlays"] + do - less_interest,
+            "net_interest": b.loc[y, "net_interest"] - less_interest}
+    row = {"date": pd.Timestamp(f"{y}-01-01")}
+    for col, v in plan.items():
+        row[f"{col}_pct"] = b.loc[y, f"{col}_pct"]
+        row[f"{col}_pct_plan"] = 100 * v / gdp.loc[y]
+    opt_rows.append(row)
+opt = pd.DataFrame(opt_rows).set_index("date")
+save(opt, HERE, "budget_options_plan")
+
+first, last, prev = opt.index[2], opt.index[-1], opt.index[-2]      # 2026, 2036, 2035
+GOALS = {  # goal: (the baseline's value, the plan's, the target it must not exceed), percent of GDP
+    "debt_stops_rising": (opt.loc[last, "debt_pct"] - opt.loc[prev, "debt_pct"],
+                          opt.loc[last, "debt_pct_plan"] - opt.loc[prev, "debt_pct_plan"], 0.0),
+    "debt_back_to_2026": (opt.loc[last, "debt_pct"], opt.loc[last, "debt_pct_plan"], opt.loc[first, "debt_pct"]),
+    "primary_balance": (opt.loc[last, "primary_deficit_pct"], opt.loc[last, "primary_deficit_pct_plan"], 0.0),
+    "deficit_3_percent": (opt.loc[last, "deficit_pct"], opt.loc[last, "deficit_pct_plan"], 3.0)}
+policy = sum(more_rev[y] - more_out[y] for y in WINDOW)              # deficit reduction before interest
+printed = sum(w * (opts.loc[k, "cbo_ten_year_revenues"] - opts.loc[k, "cbo_ten_year_mandatory"]
+                   - opts.loc[k, "cbo_ten_year_discretionary"]) for k, w in PLAN.items())
+opt_summary = pd.DataFrame(
+    [{"item": g, "baseline": base, "plan": plan, "target": target, "met": plan <= target}
+     for g, (base, plan, target) in GOALS.items()]
+    + [{"item": "ten_year_savings_before_interest_bn", "plan": policy},
+       {"item": "the_same_from_cbo_printed_totals_bn", "plan": printed},
+       {"item": "ten_year_interest_saved_bn", "plan": saved["interest"]},
+       {"item": "ten_year_deficit_reduction_bn", "plan": saved["deficit"]},
+       {"item": "debt_lower_in_2036_bn", "plan": avoided}]).set_index("item")
+save(opt_summary, HERE, "budget_options_summary")
+print(f"\nBudget options, a plan of {len(PLAN)}: ${policy:,.0f} billion of savings over 2027-2036 and "
+      f"${saved['interest']:,.0f} billion less interest; debt in 2036 "
+      f"{opt.loc[last, 'debt_pct_plan']:.1f}% of GDP, against {opt.loc[last, 'debt_pct']:.1f}%")
+print(opt_summary.round(2).to_string())
+
+
+# ---------------------------------------------------------------- 7. self-check against the live page
 def check_live_page():
     """Compare every dollar figure with the copy built into the live Explorer page.
 
@@ -377,7 +458,8 @@ def check_live_page():
     print(f"\nLive page ({len(cmp)} numbers in $ billions): largest difference {worst:.4f}")
     # The page rounds every dollar figure to $1 million; nine OMB-era deficits differ by one
     # rounding step because the page takes them from OMB's printed balance, not CBO's.
-    return 1 if worst > 0.002 or check_productivity_record() else 0
+    failed = [worst > 0.002, check_productivity_record(), check_options_record()]
+    return 1 if any(failed) else 0
 
 
 def check_productivity_record():
@@ -403,6 +485,49 @@ def check_productivity_record():
     print(f"Productivity scenarios against the page's own record (debt every year, the fiscal gap and "
           f"the growth needed, four lines): largest difference {worst:.6f} percentage point")
     return 1 if worst > 0.0005 else 0
+
+
+def check_options_record():
+    """Compare section 6 with the same record (fingerprint.json): the numbers the Explorer's own
+    engine gives for that plan on the Budget options tab, every line the tab draws in every year,
+    the four goals and the plan's totals."""
+    try:
+        rec = json.loads(get("https://econvitals.org/tools/fiscal-explorer/fingerprint.json", timeout=60))
+    except Exception as exc:  # noqa: BLE001 - the check is optional
+        print(f"Budget options: check against the page's record skipped ({type(exc).__name__}).")
+        return 0
+    there = rec.get("results", {}).get("options-plan")
+    if rec.get("bundle_built") != VINTAGE or there is None:
+        print("Budget options: check skipped, the page's record "
+              + ("has no budget options plan." if there is None else f"is from the {rec.get('bundle_built')} build."))
+        return 0
+    asked = {k: w for k, w in ((p["key"], p["w"]) for p in there["picks"])}
+    if asked != PLAN:
+        print(f"Budget options: check skipped, the page's record is of a different plan ({asked}).")
+        return 0
+    names = {"debt": "debt", "deficit": "deficit", "primary": "primary_deficit", "revenues": "revenues",
+             "outlays": "outlays", "net_interest": "net_interest"}
+    worst = 0.0
+    for theirs, ours in names.items():
+        for y in OPT_YEARS:
+            at = pd.Timestamp(f"{y}-01-01")
+            worst = max(worst, abs(opt.loc[at, f"{ours}_pct"] - there["base"]["pct"][theirs][str(y)]),
+                        abs(opt.loc[at, f"{ours}_pct_plan"] - there["plan"]["pct"][theirs][str(y)]))
+    goal_names = {"stabilize": "debt_stops_rising", "debt_back": "debt_back_to_2026",
+                  "primary": "primary_balance", "deficit3": "deficit_3_percent"}
+    verdicts = True
+    for theirs, ours in goal_names.items():
+        g = there["goals"][theirs]
+        worst = max(worst, abs(opt_summary.loc[ours, "plan"] - g["plan"]),
+                    abs(opt_summary.loc[ours, "target"] - g["target"]))
+        verdicts = verdicts and bool(opt_summary.loc[ours, "met"]) == bool(g["met"])
+    t = there["tally"]
+    worst_bn = max(abs(policy + t["policy"]), abs(printed + t["p_policy"]), abs(saved["interest"] + t["interest"]),
+                   abs(saved["deficit"] + t["deficit"]), abs(avoided + t["debt_end"]))
+    print(f"Budget options against the page's own record (six lines in every year, baseline and plan; the four "
+          f"goals; the plan's totals): largest difference {worst:.6f} percentage point and ${worst_bn:.4f} billion"
+          + ("" if verdicts else "; A GOAL'S VERDICT DIFFERS"))
+    return 1 if worst > 0.0005 or worst_bn > 0.002 or not verdicts else 0
 
 
 sys.exit(check_live_page())

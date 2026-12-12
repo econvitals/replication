@@ -20,6 +20,12 @@ The explorer_*.csv files are not cut from a government file: they are tables the
 Explorer carries inside its public page (the responses of the budget to faster productivity
 growth, higher unemployment and a lower labor share, and four current-policy alternatives), read
 straight from that page. `python cut_inputs.py --explorer-tables [--page FILE]` rewrites just those (FILE: a built page on disk).
+
+cbo_budget_options_2026-12.csv is written by the same command. Its numbers are CBO's, from the
+workbook of *Options for Reducing the Deficit: 2027 to 2036* (cbo.gov/publication/62259, file
+62259-budget-options-data.xlsx: one table per option, a row or block per version); the Explorer
+carries them unchanged, and they are read from its page so that this folder holds exactly the
+table the Budget options tab runs on.
 """
 import json
 import re
@@ -205,6 +211,44 @@ def explorer_tables():
             alts[f"{name}_{col}"] = total
     pd.DataFrame(alts).rename_axis("fiscal_year").to_csv(HERE / "explorer_policy_alternatives_2026-02.csv")
     print("wrote the explorer_*.csv files from", PAGE, "(built", page["meta"].get("built"), ")")
+    budget_options(page)
+
+
+def budget_options(page):
+    """7. CBO's budget options as the Explorer's Budget options tab carries them (the page's
+    `options` block): one row per version of each option, in billions of dollars by fiscal year,
+    signed as CBO prints them (a spending cut is a negative change in outlays, a tax increase a
+    positive change in revenues).
+
+      option, title, version     CBO's option number and title, and its label for the version
+      revenues_<year>            change in revenues
+      mandatory_<year>           change in mandatory outlays
+      discretionary_<year>       change in discretionary outlays
+      cbo_ten_year_*             the 2027-2036 totals CBO prints beside those rows (CBO rounds each
+                                 year, so its years can add up to $0.1-1 billion more or less)
+    """
+    opt = page.get("options")
+    if not opt:
+        print("no budget options on", PAGE, "- cbo_budget_options_2026-12.csv left as it is")
+        return
+    years = range(opt["meta"]["from"], opt["meta"]["to"] + 1)
+    discretionary = ("defense", "nondefense")
+    out = []
+    for entry in opt["list"]:
+        for version in entry["alts"]:
+            a = opt["alts"][version["key"]]
+            row = {"key": version["key"], "option": entry["n"], "title": entry["title"],
+                   "version": version["label"],
+                   "cbo_ten_year_revenues": a["tot10"]["rev"], "cbo_ten_year_mandatory": a["tot10"]["mand"],
+                   "cbo_ten_year_discretionary": a["tot10"]["disc"]}
+            for name, cats in (("revenues", (a.get("revenue") or {}).values()),
+                               ("mandatory", [v for k, v in (a.get("outlay") or {}).items() if k not in discretionary]),
+                               ("discretionary", [v for k, v in (a.get("outlay") or {}).items() if k in discretionary])):
+                for y in years:
+                    row[f"{name}_{y}"] = round(sum(by_year.get(str(y)) or 0.0 for by_year in cats), 3)
+            out.append(row)
+    pd.DataFrame(out).set_index("key").to_csv(HERE / "cbo_budget_options_2026-12.csv")
+    print("wrote cbo_budget_options_2026-12.csv:", len(out), "versions of", len(opt["list"]), "options")
 
 
 if __name__ == "__main__":
