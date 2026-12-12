@@ -24,6 +24,7 @@ The CBO, OMB and Census numbers are in inputs/ (CBO's website refuses scripted d
 GDP comes from FRED and the 2026 actuals from Treasury's Fiscal Data API, which needs no key.
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -360,7 +361,10 @@ print(summary.round(2).to_string())
 #
 # Each option is CBO's own estimate, year by year (inputs/cbo_budget_options_2026-12.csv). Where
 # the tab lets a reader make an option smaller or larger, the estimate is scaled in proportion,
-# an approximation the tab says is one: CBO estimated only the versions it prints. The options
+# an approximation the tab says is one: CBO estimated only the versions it prints. For 24 tax
+# options CBO prints only the change in the deficit; the file carries it as revenue (its column
+# cbo_scores says which), so debt and deficits are right and the split between revenues and
+# outlays for those options is a convention. The options
 # are added up as CBO estimated them, each on its own, against the February 2026 baseline, with
 # GDP unchanged. Interest follows from the debt: every dollar of deficit reduction is a dollar
 # not borrowed, and that dollar would have paid CBO's average interest rate on the debt each
@@ -425,6 +429,32 @@ print(opt_summary.round(2).to_string())
 
 
 # ---------------------------------------------------------------- 7. self-check against the live page
+def worst_of(diffs, expected=None):
+    """The largest absolute difference in `diffs`, or infinity when a comparison cannot stand: a
+    value that is missing or not a finite number on either side, or fewer comparisons than
+    `expected`. A check must never pass because there was nothing, or a NaN, to compare."""
+    diffs = [float(x) for x in diffs]
+    if not diffs or any(not math.isfinite(x) for x in diffs) or (expected is not None and len(diffs) != expected):
+        return math.inf
+    return max(abs(x) for x in diffs)
+
+
+def page_record():
+    """The record the live page ships beside it (fingerprint.json): what the Explorer's own
+    engine gives for a fixed list of settings. The site refuses to deploy a page that does not
+    reproduce it exactly, so it is the page. None (with the reason printed) when it cannot be
+    read or is from another build."""
+    try:
+        rec = json.loads(get("https://econvitals.org/tools/fiscal-explorer/fingerprint.json", timeout=60))
+    except Exception as exc:  # noqa: BLE001 - the check is optional
+        print(f"The page's record could not be read ({type(exc).__name__}): the checks against it are skipped.")
+        return None
+    if rec.get("bundle_built") != VINTAGE:
+        print(f"The page's record is from the {rec.get('bundle_built')} build: the checks against it are skipped.")
+        return None
+    return rec
+
+
 def check_live_page():
     """Compare every dollar figure with the copy built into the live Explorer page.
 
@@ -444,7 +474,7 @@ def check_live_page():
         return 0
     keys = {"revenues": "revenues_total", "outlays": "outlays_total", "net_interest": "net_interest",
             "deficit": "deficit", "debt": "debt_held_public", "gdp": None}
-    worst, rows = 0.0, []
+    rows = []
     for ours, theirs in keys.items():
         pub = page["gdp"] if theirs is None else page["series"][theirs]
         for y in YEARS:
@@ -452,81 +482,145 @@ def check_live_page():
             if pd.notna(mine) and there is not None:
                 rows.append({"series": ours, "fiscal_year": y, "ours": mine, "page": there,
                              "diff": mine - there})
-                worst = max(worst, abs(mine - there))
     cmp = pd.DataFrame(rows).set_index("series")
     save(cmp, HERE, "live_page_check")
+    worst = worst_of(cmp["diff"])
     print(f"\nLive page ({len(cmp)} numbers in $ billions): largest difference {worst:.4f}")
     # The page rounds every dollar figure to $1 million; nine OMB-era deficits differ by one
     # rounding step because the page takes them from OMB's printed balance, not CBO's.
-    failed = [worst > 0.002, check_productivity_record(), check_options_record()]
+    rec = page_record()
+    failed = [worst > 0.002 or len(cmp) < 800, check_options_file(page)]
+    if rec is not None:
+        failed += [check_gap_and_rate_record(rec), check_productivity_record(rec), check_options_record(rec)]
     return 1 if any(failed) else 0
 
 
-def check_productivity_record():
-    """Compare section 5 with the record the live page ships beside it (fingerprint.json): the
-    numbers the Explorer's own engine gives for its default Productivity scenarios view. The site
-    refuses to deploy a page that does not reproduce that record exactly, so it is the page."""
+def check_options_file(page):
+    """inputs/cbo_budget_options_2026-12.csv against the table the live page carries: every
+    version of every option, every year, and CBO's printed ten-year totals. The worked plan of
+    section 6 uses six of the 103 rows; this holds all of them."""
+    there = page.get("options")
+    if not there:
+        print("Budget options: the page carries no options table, so the input file is not compared with it.")
+        return 0
+    years = range(there["meta"]["from"], there["meta"]["to"] + 1)
+    discretionary = ("defense", "nondefense")
+    diffs, flags, seen = [], 0, 0
+    flagged = any("net" in v for e in there["list"] for v in e["alts"])     # the page marks deficit-only versions
+    for entry in there["list"]:
+        for version in entry["alts"]:
+            key, a = version["key"], there["alts"][version["key"]]
+            if key not in opts.index:
+                print(f"Budget options: {key} is on the page and not in the input file.")
+                return 1
+            seen += 1
+            out = a.get("outlay") or {}
+            parts = {"revenues": list((a.get("revenue") or {}).values()),
+                     "mandatory": [v for k, v in out.items() if k not in discretionary],
+                     "discretionary": [v for k, v in out.items() if k in discretionary]}
+            for name, cats in parts.items():
+                for y in years:
+                    diffs.append(opts.loc[key, f"{name}_{y}"] - sum(c.get(str(y)) or 0.0 for c in cats))
+            for name, k in (("revenues", "rev"), ("mandatory", "mand"), ("discretionary", "disc")):
+                diffs.append(opts.loc[key, f"cbo_ten_year_{name}"] - a["tot10"][k])
+            if flagged:
+                flags += (opts.loc[key, "cbo_scores"] == "deficit only") != bool(version.get("net"))
+    worst = worst_of(diffs, expected=len(opts) * 33)
+    same_rows = seen == len(opts)
+    print(f"Budget options input file against the page's table ({seen} versions, {len(diffs)} numbers): "
+          f"largest difference ${worst:.4f} billion" + ("" if same_rows else "; THE TWO DO NOT LIST THE SAME VERSIONS")
+          + (f"; {flags} versions flagged differently" if flags else ""))
+    return 1 if worst > 0.0005 or not same_rows or flags else 0
+
+
+def check_gap_and_rate_record(rec):
+    """Sections 3 and 4 against the page's record: the fiscal gap, and debt and net interest as a
+    percent of GDP with Treasury rates one point higher from 2027, every year from 2026 to 2056."""
     try:
-        rec = json.loads(get("https://econvitals.org/tools/fiscal-explorer/fingerprint.json", timeout=60))
-        lines = {ln["key"]: ln for ln in rec["results"]["ai-default"]["lines"]}
-    except Exception as exc:  # noqa: BLE001 - the check is optional
-        print(f"Productivity scenarios: check against the page's record skipped ({type(exc).__name__}).")
-        return 0
-    if rec.get("bundle_built") != VINTAGE:
-        print(f"Productivity scenarios: check skipped, the page's record is from the {rec.get('bundle_built')} build.")
-        return 0
-    worst = 0.0
-    for ours, theirs in (("no_ai", "none"), ("good", "good"), ("base", "base"), ("bad", "bad")):
-        there = lines[theirs]
-        worst = max([worst] + [abs(paths[ours][y] - there["debt"][str(y)]) for y in SIM])
-        worst = max(worst, abs(summary.loc[ours, "fiscal_gap_pct_gdp"] - there["gap"]))
-        if there.get("needed") is not None:
-            worst = max(worst, abs(summary.loc[ours, "growth_needed_pp"] - there["needed"]))
-    print(f"Productivity scenarios against the page's own record (debt every year, the fiscal gap and "
-          f"the growth needed, four lines): largest difference {worst:.6f} percentage point")
+        there = rec["results"]["interest-rate-change"]
+        gap_there = there["readout"]["baseline_gap"]["gap"]
+        lines = {}
+        for label, _a, _b, pts in there["lines"]:
+            lines.setdefault(label, dict(pts))        # the first line of that name: rates up, nothing else
+        debt = lines["Debt held by the public — Rates +100bp from 2027"]
+        interest = lines["Net interest — Rates +100bp from 2027"]
+    except (KeyError, TypeError, ValueError) as exc:
+        print(f"Fiscal gap and rate dial: the page's record does not carry them as expected ({type(exc).__name__}); "
+              "this check needs updating.")
+        return 1
+    years = [ts.year for ts in scen.index]
+    d = [scen["debt_pct_rates_plus_1pt"].iloc[i] - debt.get(y, math.nan) for i, y in enumerate(years)]
+    d += [scen["net_interest_pct_rates_plus_1pt"].iloc[i] - interest.get(y, math.nan) for i, y in enumerate(years)]
+    worst = worst_of(d + [gap - gap_there], expected=2 * len(years) + 1)
+    print(f"Fiscal gap and the rate dial against the page's own record (the gap; debt and net interest, "
+          f"{years[0]}-{years[-1]}): largest difference {worst:.6f} percentage point")
     return 1 if worst > 0.0005 else 0
 
 
-def check_options_record():
-    """Compare section 6 with the same record (fingerprint.json): the numbers the Explorer's own
-    engine gives for that plan on the Budget options tab, every line the tab draws in every year,
-    the four goals and the plan's totals."""
+def check_productivity_record(rec):
+    """Section 5 against the page's record: the numbers the Explorer's own engine gives for its
+    default Productivity scenarios view."""
     try:
-        rec = json.loads(get("https://econvitals.org/tools/fiscal-explorer/fingerprint.json", timeout=60))
-    except Exception as exc:  # noqa: BLE001 - the check is optional
-        print(f"Budget options: check against the page's record skipped ({type(exc).__name__}).")
-        return 0
+        lines = {ln["key"]: ln for ln in rec["results"]["ai-default"]["lines"]}
+        d = []
+        for ours, theirs in (("no_ai", "none"), ("good", "good"), ("base", "base"), ("bad", "bad")):
+            there = lines[theirs]
+            d += [paths[ours][y] - there["debt"][str(y)] for y in SIM]
+            d.append(summary.loc[ours, "fiscal_gap_pct_gdp"] - there["gap"])
+            if there.get("needed") is not None:
+                d.append(summary.loc[ours, "growth_needed_pp"] - there["needed"])
+    except (KeyError, TypeError) as exc:
+        print(f"Productivity scenarios: the page's record does not carry them as expected ({type(exc).__name__}); "
+              "this check needs updating.")
+        return 1
+    worst = worst_of(d)
+    print(f"Productivity scenarios against the page's own record (debt every year, the fiscal gap and "
+          f"the growth needed, four lines; {len(d)} numbers): largest difference {worst:.6f} percentage point")
+    return 1 if worst > 0.0005 or len(d) < 4 * len(SIM) + 4 else 0
+
+
+def check_options_record(rec):
+    """Section 6 against the page's record: the numbers the Explorer's own engine gives for that
+    plan on the Budget options tab, every line the tab draws in every year, the four goals and
+    the plan's totals. The record holds this one plan: with PLAN changed there is nothing on the
+    page to compare the result with, and the script says so rather than pass."""
     there = rec.get("results", {}).get("options-plan")
-    if rec.get("bundle_built") != VINTAGE or there is None:
-        print("Budget options: check skipped, the page's record "
-              + ("has no budget options plan." if there is None else f"is from the {rec.get('bundle_built')} build."))
+    if there is None:
+        print("Budget options: the page's record has no budget options plan; nothing compared.")
         return 0
-    asked = {k: w for k, w in ((p["key"], p["w"]) for p in there["picks"])}
+    asked = {p["key"]: p["w"] for p in there["picks"]}
     if asked != PLAN:
-        print(f"Budget options: check skipped, the page's record is of a different plan ({asked}).")
+        print(f"Budget options: NOT COMPARED. The page's record is of the plan {asked}; this run worked {PLAN}. "
+              "The numbers above are this script's own and have not been checked against the page.")
         return 0
     names = {"debt": "debt", "deficit": "deficit", "primary": "primary_deficit", "revenues": "revenues",
              "outlays": "outlays", "net_interest": "net_interest"}
-    worst = 0.0
-    for theirs, ours in names.items():
-        for y in OPT_YEARS:
-            at = pd.Timestamp(f"{y}-01-01")
-            worst = max(worst, abs(opt.loc[at, f"{ours}_pct"] - there["base"]["pct"][theirs][str(y)]),
-                        abs(opt.loc[at, f"{ours}_pct_plan"] - there["plan"]["pct"][theirs][str(y)]))
     goal_names = {"stabilize": "debt_stops_rising", "debt_back": "debt_back_to_2026",
                   "primary": "primary_balance", "deficit3": "deficit_3_percent"}
-    verdicts = True
-    for theirs, ours in goal_names.items():
-        g = there["goals"][theirs]
-        worst = max(worst, abs(opt_summary.loc[ours, "plan"] - g["plan"]),
-                    abs(opt_summary.loc[ours, "target"] - g["target"]))
-        verdicts = verdicts and bool(opt_summary.loc[ours, "met"]) == bool(g["met"])
-    t = there["tally"]
-    worst_bn = max(abs(policy + t["policy"]), abs(printed + t["p_policy"]), abs(saved["interest"] + t["interest"]),
-                   abs(saved["deficit"] + t["deficit"]), abs(avoided + t["debt_end"]))
+    try:
+        d = []
+        for theirs, ours in names.items():
+            for y in OPT_YEARS:
+                at = pd.Timestamp(f"{y}-01-01")
+                d.append(opt.loc[at, f"{ours}_pct"] - there["base"]["pct"][theirs][str(y)])
+                d.append(opt.loc[at, f"{ours}_pct_plan"] - there["plan"]["pct"][theirs][str(y)])
+        verdicts = True
+        for theirs, ours in goal_names.items():
+            g = there["goals"][theirs]
+            d += [opt_summary.loc[ours, "plan"] - g["plan"], opt_summary.loc[ours, "target"] - g["target"]]
+            verdicts = verdicts and bool(opt_summary.loc[ours, "met"]) == bool(g["met"])
+        t = there["tally"]
+        bn = [policy + t["policy"], printed + t["p_policy"], saved["interest"] + t["interest"],
+              saved["deficit"] + t["deficit"], avoided + t["debt_end"]]
+    except (KeyError, TypeError) as exc:
+        print(f"Budget options: the page's record does not carry the plan as expected ({type(exc).__name__}); "
+              "this check needs updating.")
+        return 1
+    worst = worst_of(d, expected=2 * len(names) * len(OPT_YEARS) + 2 * len(goal_names))
+    worst_bn = worst_of(bn, expected=5)
     print(f"Budget options against the page's own record (six lines in every year, baseline and plan; the four "
-          f"goals; the plan's totals): largest difference {worst:.6f} percentage point and ${worst_bn:.4f} billion"
-          + ("" if verdicts else "; A GOAL'S VERDICT DIFFERS"))
+          f"goals; the plan's totals; {len(d) + len(bn)} numbers): largest difference {worst:.6f} percentage point "
+          f"and ${worst_bn:.4f} billion" + ("" if verdicts else "; A GOAL'S VERDICT DIFFERS"))
     return 1 if worst > 0.0005 or worst_bn > 0.002 or not verdicts else 0
 
 

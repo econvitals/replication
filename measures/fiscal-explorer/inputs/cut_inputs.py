@@ -25,7 +25,9 @@ cbo_budget_options_2026-12.csv is written by the same command. Its numbers are C
 workbook of *Options for Reducing the Deficit: 2027 to 2036* (cbo.gov/publication/62259, file
 62259-budget-options-data.xlsx: one table per option, a row or block per version); the Explorer
 carries them unchanged, and they are read from its page so that this folder holds exactly the
-table the Budget options tab runs on.
+table the Budget options tab runs on. One convention is the Explorer's and not CBO's: for 24 tax
+options (41 versions) CBO prints a single row, "Decrease (-) in the deficit", and no revenue row;
+the Explorer books the whole of it, sign reversed, as revenue (column cbo_scores says which).
 """
 import json
 import re
@@ -221,7 +223,14 @@ def budget_options(page):
     positive change in revenues).
 
       option, title, version     CBO's option number and title, and its label for the version
-      revenues_<year>            change in revenues
+      cbo_scores                 "revenues and outlays": the columns below are CBO's own rows, signed
+                                 as CBO prints them. "deficit only": CBO prints one row for the
+                                 version, "Decrease (-) in the deficit", and the Explorer books all
+                                 of it, sign reversed, as revenue. Zero outlays for such a version
+                                 does not mean CBO found no effect on spending (the added Social
+                                 Security benefits in option 49's second version, and refundable
+                                 tax credits, are inside the one figure).
+      revenues_<year>            change in revenues (for "deficit only": minus the change in the deficit)
       mandatory_<year>           change in mandatory outlays
       discretionary_<year>       change in discretionary outlays
       cbo_ten_year_*             the 2027-2036 totals CBO prints beside those rows (CBO rounds each
@@ -239,6 +248,7 @@ def budget_options(page):
             a = opt["alts"][version["key"]]
             row = {"key": version["key"], "option": entry["n"], "title": entry["title"],
                    "version": version["label"],
+                   "cbo_scores": "deficit only" if version.get("net") else "revenues and outlays",
                    "cbo_ten_year_revenues": a["tot10"]["rev"], "cbo_ten_year_mandatory": a["tot10"]["mand"],
                    "cbo_ten_year_discretionary": a["tot10"]["disc"]}
             for name, cats in (("revenues", (a.get("revenue") or {}).values()),
