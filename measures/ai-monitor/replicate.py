@@ -9,6 +9,8 @@ module in this folder, each sharing no code with Econvitals' builders:
                      scatter of productivity growth by industry against AI exposure; technology investment as a
                      share of GDP (Investment and trade)
     industries.py    the three industry figures from Jason Furman's post on AI and jobs, as the Jobs tab draws them
+    claims.py        California unemployment claims by exposure to AI (the California Policy Lab's tracker), as the
+                     Jobs tab's Other sub-tab draws them
     survey.py        unemployment by AI-exposure fifth and recent graduates' unemployment and employment rates
                      (household survey microdata from IPUMS: run by hand, see README)
 
@@ -22,7 +24,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SECTIONS = ["markets", "productivity", "industries", "survey"]
+SECTIONS = ["markets", "productivity", "industries", "claims", "survey"]
 BY_HAND = {"survey"}          # needs IPUMS microdata each user requests with their own key
 
 
