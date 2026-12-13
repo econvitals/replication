@@ -177,7 +177,9 @@ def own(m: pd.Series, t: pd.Period) -> dict:
 def regress(y: pd.Series, X: pd.DataFrame, t: pd.Period, window: int) -> float:
     """Least squares of y on X over the `window` months before t, read at t."""
     X = X.reindex(pd.period_range(X.index.min(), max(X.index.max(), t), freq="M"))
-    d = pd.concat([y.rename("y"), X], axis=1).loc[:t - 1].dropna().tail(window)
+    # sort_index: y skips the months BLS never published (October 2025), so the side-by-side
+    # frame lists those months last; an unsorted .loc[:t - 1] then kept months after t.
+    d = pd.concat([y.rename("y"), X], axis=1).sort_index().loc[:t - 1].dropna().tail(window)
     if len(d) < 36 or t not in X.index or X.loc[t].isna().any():
         return np.nan
     A = np.column_stack([np.ones(len(d)), d[X.columns].values])
