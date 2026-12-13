@@ -275,7 +275,7 @@ def compare(folder: Path, spec: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--only", nargs="*", help="folder names to run")
+    ap.add_argument("--only", nargs="*", action="extend", help="folder names to run (repeatable)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--keys-file", help="KEY=value file to take the four API keys from")
     ap.add_argument("--published-dir", help="a local copy of econvitals-data to compare against")
