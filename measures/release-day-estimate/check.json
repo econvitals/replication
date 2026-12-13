@@ -11,7 +11,7 @@
       "output_column": "chg_1m_ann",
       "published": "data/median-cpi.json",
       "published_column": "chg_1m_ann",
-      "last_n": 12,
+      "last_n": 24,
       "tolerance": 0.8
     },
     {
@@ -19,7 +19,7 @@
       "output_column": "chg_3m_ann",
       "published": "data/median-cpi.json",
       "published_column": "chg_3m_ann",
-      "last_n": 12,
+      "last_n": 24,
       "tolerance": 0.25
     },
     {
@@ -27,7 +27,7 @@
       "output_column": "chg_1m_ann",
       "published": "data/trimmed-mean-cpi.json",
       "published_column": "chg_1m_ann",
-      "last_n": 12,
+      "last_n": 24,
       "tolerance": 0.3
     },
     {
@@ -35,7 +35,7 @@
       "output_column": "chg_3m_ann",
       "published": "data/trimmed-mean-cpi.json",
       "published_column": "chg_3m_ann",
-      "last_n": 12,
+      "last_n": 24,
       "tolerance": 0.25
     },
     {
