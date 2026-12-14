@@ -206,6 +206,8 @@ def nasdaq(sym: str, cls: str) -> dict:
             out[f"{y}-{m}-{d}"] = float(r["close"].replace("$", "").replace(",", ""))
         except ValueError:
             pass
+    if not out:     # an error body ("Error while calling vendor") is not kept: the next run asks again
+        econdata._cache_path(url, None).unlink(missing_ok=True)
     return out
 
 
