@@ -126,7 +126,7 @@ from common import econdata  # noqa: E402
 
 PUBLISHED = "lab/ai-monitor/markets.json"
 BASE19, BASE22 = "2019-12-31", "2022-11-30"
-PRICES_FROM = "2018-12-01"
+PRICES_FROM = "2019-12-01"      # a month ahead of December 31, 2019: no earlier close is used
 FIN_START = "2018-01-01"
 BROWSER = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
            "Chrome/126 Safari/537.36")
