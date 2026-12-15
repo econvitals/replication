@@ -1,0 +1,4590 @@
+{
+"built": "2026-12-08T10:50:09",
+"missing_reports": [
+"2001-05",
+"2001-06",
+"2001-07",
+"2001-08",
+"2001-09",
+"2001-10",
+"2001-11",
+"2001-12",
+"2002-01",
+"2002-02",
+"2002-03",
+"2002-04",
+"2002-05",
+"2002-06",
+"2002-07",
+"2002-08",
+"2002-09",
+"2002-10",
+"2002-11",
+"2002-12",
+"2003-03",
+"2026-11",
+"2026-12"
+],
+"months": {
+"1999-12": {
+"m": {
+"accessories": 5823.0,
+"computers": 997.0,
+"semis": 3724.0,
+"telecom": 2505.0
+},
+"src": "2000-01 prev",
+"x": {
+"accessories": 3195.0,
+"computers": 843.0,
+"semis": 4586.0,
+"telecom": 2403.0
+}
+},
+"2000-01": {
+"m": {
+"accessories": 5868.0,
+"computers": 1085.0,
+"semis": 3606.0,
+"telecom": 2545.0
+},
+"src": "2000-02 prev",
+"x": {
+"accessories": 3084.0,
+"computers": 798.0,
+"semis": 4301.0,
+"telecom": 2634.0
+}
+},
+"2000-02": {
+"m": {
+"accessories": 5980.0,
+"computers": 1079.0,
+"semis": 3550.0,
+"telecom": 2583.0
+},
+"src": "2000-03 prev",
+"x": {
+"accessories": 3422.0,
+"computers": 918.0,
+"semis": 4213.0,
+"telecom": 2298.0
+}
+},
+"2000-03": {
+"m": {
+"accessories": 5795.0,
+"computers": 1114.0,
+"semis": 3715.0,
+"telecom": 2943.0
+},
+"src": "2000-04 prev",
+"x": {
+"accessories": 3462.0,
+"computers": 996.0,
+"semis": 4562.0,
+"telecom": 2434.0
+}
+},
+"2000-04": {
+"m": {
+"accessories": 6184.0,
+"computers": 1349.0,
+"semis": 3584.0,
+"telecom": 3116.0
+},
+"src": "2000-05 prev",
+"x": {
+"accessories": 3762.0,
+"computers": 945.0,
+"semis": 4660.0,
+"telecom": 2730.0
+}
+},
+"2000-05": {
+"m": {
+"accessories": 6277.0,
+"computers": 1054.0,
+"semis": 3822.0,
+"telecom": 3113.0
+},
+"src": "2000-06 prev",
+"x": {
+"accessories": 3468.0,
+"computers": 895.0,
+"semis": 4818.0,
+"telecom": 2763.0
+}
+},
+"2000-06": {
+"m": {
+"accessories": 6479.0,
+"computers": 1136.0,
+"semis": 4186.0,
+"telecom": 3237.0
+},
+"src": "2000-07 prev",
+"x": {
+"accessories": 3814.0,
+"computers": 962.0,
+"semis": 5420.0,
+"telecom": 2799.0
+}
+},
+"2000-07": {
+"m": {
+"accessories": 6431.0,
+"computers": 1316.0,
+"semis": 4158.0,
+"telecom": 2999.0
+},
+"src": "2000-08 prev",
+"x": {
+"accessories": 3779.0,
+"computers": 976.0,
+"semis": 5218.0,
+"telecom": 2909.0
+}
+},
+"2000-08": {
+"m": {
+"accessories": 6772.0,
+"computers": 1390.0,
+"semis": 4361.0,
+"telecom": 3224.0
+},
+"src": "2000-09 prev",
+"x": {
+"accessories": 3955.0,
+"computers": 1063.0,
+"semis": 5366.0,
+"telecom": 2954.0
+}
+},
+"2000-09": {
+"m": {
+"accessories": 6631.0,
+"computers": 1207.0,
+"semis": 4846.0,
+"telecom": 3420.0
+},
+"src": "2000-10 prev",
+"x": {
+"accessories": 3852.0,
+"computers": 1018.0,
+"semis": 5639.0,
+"telecom": 2865.0
+}
+},
+"2000-10": {
+"m": {
+"accessories": 6508.0,
+"computers": 1435.0,
+"semis": 4112.0,
+"telecom": 3626.0
+},
+"src": "2000-11 prev",
+"x": {
+"accessories": 3937.0,
+"computers": 933.0,
+"semis": 5366.0,
+"telecom": 2765.0
+}
+},
+"2000-11": {
+"m": {
+"accessories": 6411.0,
+"computers": 1195.0,
+"semis": 4138.0,
+"telecom": 3339.0
+},
+"src": "2000-12 prev",
+"x": {
+"accessories": 3656.0,
+"computers": 925.0,
+"semis": 5212.0,
+"telecom": 2745.0
+}
+},
+"2000-12": {
+"m": {
+"accessories": 6085.0,
+"computers": 915.0,
+"semis": 4261.0,
+"telecom": 3698.0
+},
+"src": "2001-01 prev",
+"x": {
+"accessories": 3705.0,
+"computers": 992.0,
+"semis": 4975.0,
+"telecom": 2575.0
+}
+},
+"2001-01": {
+"m": {
+"accessories": 6039.0,
+"computers": 1036.0,
+"semis": 3938.0,
+"telecom": 2728.0
+},
+"src": "2001-02 prev",
+"x": {
+"accessories": 3821.0,
+"computers": 995.0,
+"semis": 5177.0,
+"telecom": 2758.0
+}
+},
+"2001-02": {
+"m": {
+"accessories": 5895.0,
+"computers": 1002.0,
+"semis": 3562.0,
+"telecom": 2312.0
+},
+"src": "2001-03 prev",
+"x": {
+"accessories": 3661.0,
+"computers": 990.0,
+"semis": 4700.0,
+"telecom": 2815.0
+}
+},
+"2001-03": {
+"m": {
+"accessories": 5987.0,
+"computers": 1226.0,
+"semis": 3338.0,
+"telecom": 2498.0
+},
+"src": "2001-04 prev",
+"x": {
+"accessories": 3467.0,
+"computers": 1048.0,
+"semis": 4414.0,
+"telecom": 2393.0
+}
+},
+"2001-04": {
+"m": {
+"accessories": 5445.0,
+"computers": 1186.0,
+"semis": 2774.0,
+"telecom": 2129.0
+},
+"src": "2001-04 cur",
+"x": {
+"accessories": 3141.0,
+"computers": 1022.0,
+"semis": 4050.0,
+"telecom": 2490.0
+}
+},
+"2002-12": {
+"m": {
+"accessories": 5009.0,
+"computers": 1263.0,
+"semis": 2014.0,
+"telecom": 2125.0
+},
+"src": "2003-01 prev",
+"x": {
+"accessories": 2468.0,
+"computers": 717.0,
+"semis": 3343.0,
+"telecom": 1521.0
+}
+},
+"2003-01": {
+"m": {
+"accessories": 4876.0,
+"computers": 1833.0,
+"semis": 2006.0,
+"telecom": 1894.0
+},
+"src": "2003-02 prev",
+"x": {
+"accessories": 2549.0,
+"computers": 784.0,
+"semis": 3239.0,
+"telecom": 1672.0
+}
+},
+"2003-02": {
+"m": {
+"accessories": 4513.0,
+"computers": 1499.0,
+"semis": 2012.0,
+"telecom": 1995.0
+},
+"src": "2003-02 cur",
+"x": {
+"accessories": 2435.0,
+"computers": 668.0,
+"semis": 3351.0,
+"telecom": 1788.0
+}
+},
+"2003-03": {
+"m": {
+"accessories": 4332.0,
+"computers": 1455.0,
+"semis": 2062.0,
+"telecom": 1910.0
+},
+"src": "2003-04 prev",
+"x": {
+"accessories": 2463.0,
+"computers": 718.0,
+"semis": 3761.0,
+"telecom": 1653.0
+}
+},
+"2003-04": {
+"m": {
+"accessories": 4631.0,
+"computers": 1608.0,
+"semis": 2042.0,
+"telecom": 2010.0
+},
+"src": "2003-05 prev",
+"x": {
+"accessories": 2255.0,
+"computers": 751.0,
+"semis": 3740.0,
+"telecom": 1707.0
+}
+},
+"2003-05": {
+"m": {
+"accessories": 4656.0,
+"computers": 1654.0,
+"semis": 2063.0,
+"telecom": 2073.0
+},
+"src": "2003-06 prev",
+"x": {
+"accessories": 2349.0,
+"computers": 705.0,
+"semis": 3791.0,
+"telecom": 1702.0
+}
+},
+"2003-06": {
+"m": {
+"accessories": 4684.0,
+"computers": 1555.0,
+"semis": 2047.0,
+"telecom": 2052.0
+},
+"src": "2003-07 prev",
+"x": {
+"accessories": 2580.0,
+"computers": 668.0,
+"semis": 3787.0,
+"telecom": 1608.0
+}
+},
+"2003-07": {
+"m": {
+"accessories": 4653.0,
+"computers": 1738.0,
+"semis": 2053.0,
+"telecom": 2054.0
+},
+"src": "2003-08 prev",
+"x": {
+"accessories": 2617.0,
+"computers": 780.0,
+"semis": 3988.0,
+"telecom": 1631.0
+}
+},
+"2003-08": {
+"m": {
+"accessories": 4527.0,
+"computers": 1654.0,
+"semis": 2026.0,
+"telecom": 1919.0
+},
+"src": "2003-09 prev",
+"x": {
+"accessories": 2551.0,
+"computers": 727.0,
+"semis": 3724.0,
+"telecom": 1794.0
+}
+},
+"2003-09": {
+"m": {
+"accessories": 4870.0,
+"computers": 1715.0,
+"semis": 2118.0,
+"telecom": 2110.0
+},
+"src": "2003-10 prev",
+"x": {
+"accessories": 2801.0,
+"computers": 717.0,
+"semis": 4009.0,
+"telecom": 1710.0
+}
+},
+"2003-10": {
+"m": {
+"accessories": 4745.0,
+"computers": 1918.0,
+"semis": 2031.0,
+"telecom": 2079.0
+},
+"src": "2003-11 prev",
+"x": {
+"accessories": 2856.0,
+"computers": 712.0,
+"semis": 4041.0,
+"telecom": 1827.0
+}
+},
+"2003-11": {
+"m": {
+"accessories": 4700.0,
+"computers": 1938.0,
+"semis": 2006.0,
+"telecom": 2236.0
+},
+"src": "2003-12 prev",
+"x": {
+"accessories": 2880.0,
+"computers": 706.0,
+"semis": 4064.0,
+"telecom": 1821.0
+}
+},
+"2003-12": {
+"m": {
+"accessories": 5151.0,
+"computers": 1869.0,
+"semis": 2116.0,
+"telecom": 2420.0
+},
+"src": "2004-01 prev",
+"x": {
+"accessories": 2905.0,
+"computers": 744.0,
+"semis": 4287.0,
+"telecom": 1983.0
+}
+},
+"2004-01": {
+"m": {
+"accessories": 5089.0,
+"computers": 2062.0,
+"semis": 2161.0,
+"telecom": 2362.0
+},
+"src": "2004-02 prev",
+"x": {
+"accessories": 2845.0,
+"computers": 779.0,
+"semis": 4024.0,
+"telecom": 2049.0
+}
+},
+"2004-02": {
+"m": {
+"accessories": 4841.0,
+"computers": 1793.0,
+"semis": 2210.0,
+"telecom": 2289.0
+},
+"src": "2004-03 prev",
+"x": {
+"accessories": 2680.0,
+"computers": 764.0,
+"semis": 4191.0,
+"telecom": 1771.0
+}
+},
+"2004-03": {
+"m": {
+"accessories": 5105.0,
+"computers": 1852.0,
+"semis": 2249.0,
+"telecom": 2375.0
+},
+"src": "2004-04 prev",
+"x": {
+"accessories": 2762.0,
+"computers": 697.0,
+"semis": 4267.0,
+"telecom": 2116.0
+}
+},
+"2004-04": {
+"m": {
+"accessories": 5311.0,
+"computers": 1844.0,
+"semis": 2297.0,
+"telecom": 2544.0
+},
+"src": "2004-05 prev",
+"x": {
+"accessories": 2749.0,
+"computers": 706.0,
+"semis": 4191.0,
+"telecom": 2085.0
+}
+},
+"2004-05": {
+"m": {
+"accessories": 5360.0,
+"computers": 2044.0,
+"semis": 2206.0,
+"telecom": 2408.0
+},
+"src": "2004-06 prev",
+"x": {
+"accessories": 2813.0,
+"computers": 750.0,
+"semis": 4252.0,
+"telecom": 2170.0
+}
+},
+"2004-06": {
+"m": {
+"accessories": 5353.0,
+"computers": 2017.0,
+"semis": 2328.0,
+"telecom": 2646.0
+},
+"src": "2004-07 prev",
+"x": {
+"accessories": 2727.0,
+"computers": 709.0,
+"semis": 3811.0,
+"telecom": 2168.0
+}
+},
+"2004-07": {
+"m": {
+"accessories": 5471.0,
+"computers": 2177.0,
+"semis": 2312.0,
+"telecom": 2416.0
+},
+"src": "2004-08 prev",
+"x": {
+"accessories": 2658.0,
+"computers": 851.0,
+"semis": 3754.0,
+"telecom": 1987.0
+}
+},
+"2004-08": {
+"m": {
+"accessories": 5471.0,
+"computers": 2177.0,
+"semis": 2312.0,
+"telecom": 2416.0
+},
+"src": "2004-09 prev",
+"x": {
+"accessories": 2658.0,
+"computers": 851.0,
+"semis": 3754.0,
+"telecom": 1987.0
+}
+},
+"2004-09": {
+"m": {
+"accessories": 5312.0,
+"computers": 2216.0,
+"semis": 2253.0,
+"telecom": 2381.0
+},
+"src": "2004-10 prev",
+"x": {
+"accessories": 2861.0,
+"computers": 761.0,
+"semis": 3955.0,
+"telecom": 1922.0
+}
+},
+"2004-10": {
+"m": {
+"accessories": 5345.0,
+"computers": 2246.0,
+"semis": 2262.0,
+"telecom": 2381.0
+},
+"src": "2004-11 prev",
+"x": {
+"accessories": 2792.0,
+"computers": 775.0,
+"semis": 3873.0,
+"telecom": 1984.0
+}
+},
+"2004-11": {
+"m": {
+"accessories": 5372.0,
+"computers": 2190.0,
+"semis": 2107.0,
+"telecom": 2520.0
+},
+"src": "2004-12 prev",
+"x": {
+"accessories": 2769.0,
+"computers": 762.0,
+"semis": 3885.0,
+"telecom": 1885.0
+}
+},
+"2004-12": {
+"m": {
+"accessories": 5287.0,
+"computers": 2505.0,
+"semis": 1996.0,
+"telecom": 2687.0
+},
+"src": "2005-01 prev",
+"x": {
+"accessories": 2987.0,
+"computers": 820.0,
+"semis": 3725.0,
+"telecom": 2106.0
+}
+},
+"2005-01": {
+"m": {
+"accessories": 5472.0,
+"computers": 2135.0,
+"semis": 2146.0,
+"telecom": 2642.0
+},
+"src": "2005-02 prev",
+"x": {
+"accessories": 2939.0,
+"computers": 824.0,
+"semis": 3661.0,
+"telecom": 2177.0
+}
+},
+"2005-02": {
+"m": {
+"accessories": 5284.0,
+"computers": 2302.0,
+"semis": 2024.0,
+"telecom": 2583.0
+},
+"src": "2005-03 prev",
+"x": {
+"accessories": 2812.0,
+"computers": 818.0,
+"semis": 3641.0,
+"telecom": 1940.0
+}
+},
+"2005-03": {
+"m": {
+"accessories": 5178.0,
+"computers": 2360.0,
+"semis": 2040.0,
+"telecom": 2702.0
+},
+"src": "2005-04 prev",
+"x": {
+"accessories": 2862.0,
+"computers": 813.0,
+"semis": 3630.0,
+"telecom": 2077.0
+}
+},
+"2005-04": {
+"m": {
+"accessories": 5167.0,
+"computers": 2402.0,
+"semis": 2166.0,
+"telecom": 3306.0
+},
+"src": "2005-05 prev",
+"x": {
+"accessories": 2971.0,
+"computers": 865.0,
+"semis": 3813.0,
+"telecom": 2100.0
+}
+},
+"2005-05": {
+"m": {
+"accessories": 5211.0,
+"computers": 2532.0,
+"semis": 2068.0,
+"telecom": 3122.0
+},
+"src": "2005-06 prev",
+"x": {
+"accessories": 2981.0,
+"computers": 883.0,
+"semis": 3875.0,
+"telecom": 1994.0
+}
+},
+"2005-06": {
+"m": {
+"accessories": 5392.0,
+"computers": 2721.0,
+"semis": 2104.0,
+"telecom": 3236.0
+},
+"src": "2005-07 prev",
+"x": {
+"accessories": 2926.0,
+"computers": 821.0,
+"semis": 3779.0,
+"telecom": 2295.0
+}
+},
+"2005-07": {
+"m": {
+"accessories": 5410.0,
+"computers": 2532.0,
+"semis": 2251.0,
+"telecom": 3178.0
+},
+"src": "2005-08 prev",
+"x": {
+"accessories": 3015.0,
+"computers": 842.0,
+"semis": 3969.0,
+"telecom": 2067.0
+}
+},
+"2005-08": {
+"m": {
+"accessories": 5356.0,
+"computers": 2496.0,
+"semis": 2109.0,
+"telecom": 3331.0
+},
+"src": "2005-09 prev",
+"x": {
+"accessories": 3009.0,
+"computers": 868.0,
+"semis": 4150.0,
+"telecom": 2138.0
+}
+},
+"2005-09": {
+"m": {
+"accessories": 5327.0,
+"computers": 2418.0,
+"semis": 2160.0,
+"telecom": 3272.0
+},
+"src": "2005-10 prev",
+"x": {
+"accessories": 3076.0,
+"computers": 860.0,
+"semis": 4071.0,
+"telecom": 2232.0
+}
+},
+"2005-10": {
+"m": {
+"accessories": 5390.0,
+"computers": 2284.0,
+"semis": 2221.0,
+"telecom": 3222.0
+},
+"src": "2005-11 prev",
+"x": {
+"accessories": 2837.0,
+"computers": 934.0,
+"semis": 4139.0,
+"telecom": 2148.0
+}
+},
+"2005-11": {
+"m": {
+"accessories": 5341.0,
+"computers": 2489.0,
+"semis": 2206.0,
+"telecom": 3222.0
+},
+"src": "2005-12 prev",
+"x": {
+"accessories": 2890.0,
+"computers": 846.0,
+"semis": 4152.0,
+"telecom": 2076.0
+}
+},
+"2005-12": {
+"m": {
+"accessories": 5193.0,
+"computers": 2765.0,
+"semis": 2261.0,
+"telecom": 3188.0
+},
+"src": "2006-01 prev",
+"x": {
+"accessories": 2990.0,
+"computers": 862.0,
+"semis": 4393.0,
+"telecom": 2343.0
+}
+},
+"2006-01": {
+"m": {
+"accessories": 5528.0,
+"computers": 2599.0,
+"semis": 2265.0,
+"telecom": 3287.0
+},
+"src": "2006-02 prev",
+"x": {
+"accessories": 3078.0,
+"computers": 911.0,
+"semis": 4222.0,
+"telecom": 2276.0
+}
+},
+"2006-02": {
+"m": {
+"accessories": 5316.0,
+"computers": 2631.0,
+"semis": 2243.0,
+"telecom": 3068.0
+},
+"src": "2006-03 prev",
+"x": {
+"accessories": 2918.0,
+"computers": 839.0,
+"semis": 4180.0,
+"telecom": 2217.0
+}
+},
+"2006-03": {
+"m": {
+"accessories": 5698.0,
+"computers": 3115.0,
+"semis": 2251.0,
+"telecom": 3281.0
+},
+"src": "2006-04 prev",
+"x": {
+"accessories": 3006.0,
+"computers": 938.0,
+"semis": 4236.0,
+"telecom": 2218.0
+}
+},
+"2006-04": {
+"m": {
+"accessories": 5699.0,
+"computers": 3002.0,
+"semis": 2361.0,
+"telecom": 3303.0
+},
+"src": "2006-05 prev",
+"x": {
+"accessories": 2894.0,
+"computers": 904.0,
+"semis": 4597.0,
+"telecom": 2342.0
+}
+},
+"2006-05": {
+"m": {
+"accessories": 5572.0,
+"computers": 2853.0,
+"semis": 2240.0,
+"telecom": 3288.0
+},
+"src": "2006-06 prev",
+"x": {
+"accessories": 2902.0,
+"computers": 973.0,
+"semis": 4603.0,
+"telecom": 2435.0
+}
+},
+"2006-06": {
+"m": {
+"accessories": 5596.0,
+"computers": 2638.0,
+"semis": 2140.0,
+"telecom": 3128.0
+},
+"src": "2006-07 prev",
+"x": {
+"accessories": 3179.0,
+"computers": 1098.0,
+"semis": 4512.0,
+"telecom": 2292.0
+}
+},
+"2006-07": {
+"m": {
+"accessories": 5765.0,
+"computers": 2886.0,
+"semis": 2338.0,
+"telecom": 3334.0
+},
+"src": "2006-08 prev",
+"x": {
+"accessories": 2917.0,
+"computers": 910.0,
+"semis": 4484.0,
+"telecom": 2433.0
+}
+},
+"2006-08": {
+"m": {
+"accessories": 5882.0,
+"computers": 2934.0,
+"semis": 2459.0,
+"telecom": 3689.0
+},
+"src": "2006-09 prev",
+"x": {
+"accessories": 3002.0,
+"computers": 1022.0,
+"semis": 4576.0,
+"telecom": 2537.0
+}
+},
+"2006-09": {
+"m": {
+"accessories": 5871.0,
+"computers": 2772.0,
+"semis": 2341.0,
+"telecom": 3399.0
+},
+"src": "2006-10 prev",
+"x": {
+"accessories": 3077.0,
+"computers": 916.0,
+"semis": 4352.0,
+"telecom": 2595.0
+}
+},
+"2006-10": {
+"m": {
+"accessories": 5648.0,
+"computers": 2740.0,
+"semis": 2295.0,
+"telecom": 3471.0
+},
+"src": "2006-11 prev",
+"x": {
+"accessories": 3085.0,
+"computers": 1057.0,
+"semis": 4251.0,
+"telecom": 2524.0
+}
+},
+"2006-11": {
+"m": {
+"accessories": 5592.0,
+"computers": 3055.0,
+"semis": 2250.0,
+"telecom": 3556.0
+},
+"src": "2006-12 prev",
+"x": {
+"accessories": 3082.0,
+"computers": 988.0,
+"semis": 4302.0,
+"telecom": 2663.0
+}
+},
+"2006-12": {
+"m": {
+"accessories": 5622.0,
+"computers": 2558.0,
+"semis": 2218.0,
+"telecom": 3418.0
+},
+"src": "2007-01 prev",
+"x": {
+"accessories": 2963.0,
+"computers": 879.0,
+"semis": 4037.0,
+"telecom": 2459.0
+}
+},
+"2007-01": {
+"m": {
+"accessories": 5597.0,
+"computers": 3808.0,
+"semis": 2290.0,
+"telecom": 3435.0
+},
+"src": "2007-02 prev",
+"x": {
+"accessories": 2968.0,
+"computers": 1108.0,
+"semis": 4183.0,
+"telecom": 2526.0
+}
+},
+"2007-02": {
+"m": {
+"accessories": 5569.0,
+"computers": 3401.0,
+"semis": 2276.0,
+"telecom": 3769.0
+},
+"src": "2007-03 prev",
+"x": {
+"accessories": 2551.0,
+"computers": 1199.0,
+"semis": 3995.0,
+"telecom": 2418.0
+}
+},
+"2007-03": {
+"m": {
+"accessories": 5396.0,
+"computers": 3209.0,
+"semis": 2185.0,
+"telecom": 3522.0
+},
+"src": "2007-04 prev",
+"x": {
+"accessories": 2492.0,
+"computers": 963.0,
+"semis": 4201.0,
+"telecom": 2530.0
+}
+},
+"2007-04": {
+"m": {
+"accessories": 5271.0,
+"computers": 3213.0,
+"semis": 2188.0,
+"telecom": 3243.0
+},
+"src": "2007-05 prev",
+"x": {
+"accessories": 2285.0,
+"computers": 1090.0,
+"semis": 3992.0,
+"telecom": 2440.0
+}
+},
+"2007-05": {
+"m": {
+"accessories": 5219.0,
+"computers": 3319.0,
+"semis": 2188.0,
+"telecom": 3647.0
+},
+"src": "2007-06 prev",
+"x": {
+"accessories": 2447.0,
+"computers": 1099.0,
+"semis": 4122.0,
+"telecom": 2504.0
+}
+},
+"2007-06": {
+"m": {
+"accessories": 5119.0,
+"computers": 3546.0,
+"semis": 2133.0,
+"telecom": 3601.0
+},
+"src": "2007-07 prev",
+"x": {
+"accessories": 2460.0,
+"computers": 1087.0,
+"semis": 4330.0,
+"telecom": 2537.0
+}
+},
+"2007-07": {
+"m": {
+"accessories": 4986.0,
+"computers": 3078.0,
+"semis": 2105.0,
+"telecom": 3641.0
+},
+"src": "2007-08 prev",
+"x": {
+"accessories": 2485.0,
+"computers": 1123.0,
+"semis": 4016.0,
+"telecom": 2808.0
+}
+},
+"2007-08": {
+"m": {
+"accessories": 5143.0,
+"computers": 3346.0,
+"semis": 2306.0,
+"telecom": 3657.0
+},
+"src": "2007-09 prev",
+"x": {
+"accessories": 2470.0,
+"computers": 1176.0,
+"semis": 3896.0,
+"telecom": 2819.0
+}
+},
+"2007-09": {
+"m": {
+"accessories": 5416.0,
+"computers": 3451.0,
+"semis": 2230.0,
+"telecom": 3792.0
+},
+"src": "2007-10 prev",
+"x": {
+"accessories": 2349.0,
+"computers": 1240.0,
+"semis": 4211.0,
+"telecom": 2604.0
+}
+},
+"2007-10": {
+"m": {
+"accessories": 5125.0,
+"computers": 3354.0,
+"semis": 2262.0,
+"telecom": 3892.0
+},
+"src": "2007-11 prev",
+"x": {
+"accessories": 2329.0,
+"computers": 1112.0,
+"semis": 4278.0,
+"telecom": 2720.0
+}
+},
+"2007-11": {
+"m": {
+"accessories": 5100.0,
+"computers": 3323.0,
+"semis": 2259.0,
+"telecom": 4097.0
+},
+"src": "2007-12 prev",
+"x": {
+"accessories": 2318.0,
+"computers": 1202.0,
+"semis": 4233.0,
+"telecom": 2549.0
+}
+},
+"2007-12": {
+"m": {
+"accessories": 5127.0,
+"computers": 3841.0,
+"semis": 2232.0,
+"telecom": 3867.0
+},
+"src": "2008-01 prev",
+"x": {
+"accessories": 2282.0,
+"computers": 1119.0,
+"semis": 4658.0,
+"telecom": 2902.0
+}
+},
+"2008-01": {
+"m": {
+"accessories": 5058.0,
+"computers": 3783.0,
+"semis": 2195.0,
+"telecom": 3870.0
+},
+"src": "2008-02 prev",
+"x": {
+"accessories": 2493.0,
+"computers": 1178.0,
+"semis": 4542.0,
+"telecom": 2766.0
+}
+},
+"2008-02": {
+"m": {
+"accessories": 5322.0,
+"computers": 3438.0,
+"semis": 2219.0,
+"telecom": 3926.0
+},
+"src": "2008-03 prev",
+"x": {
+"accessories": 2439.0,
+"computers": 1250.0,
+"semis": 4375.0,
+"telecom": 2570.0
+}
+},
+"2008-03": {
+"m": {
+"accessories": 5563.0,
+"computers": 3417.0,
+"semis": 2194.0,
+"telecom": 3653.0
+},
+"src": "2008-04 prev",
+"x": {
+"accessories": 2437.0,
+"computers": 1154.0,
+"semis": 4261.0,
+"telecom": 2945.0
+}
+},
+"2008-04": {
+"m": {
+"accessories": 5444.0,
+"computers": 3566.0,
+"semis": 2287.0,
+"telecom": 3829.0
+},
+"src": "2008-05 prev",
+"x": {
+"accessories": 2649.0,
+"computers": 1324.0,
+"semis": 4188.0,
+"telecom": 2776.0
+}
+},
+"2008-05": {
+"m": {
+"accessories": 5622.0,
+"computers": 3853.0,
+"semis": 2283.0,
+"telecom": 3887.0
+},
+"src": "2008-06 prev",
+"x": {
+"accessories": 2618.0,
+"computers": 1298.0,
+"semis": 4189.0,
+"telecom": 2782.0
+}
+},
+"2008-06": {
+"m": {
+"accessories": 5511.0,
+"computers": 3347.0,
+"semis": 2142.0,
+"telecom": 3853.0
+},
+"src": "2008-07 prev",
+"x": {
+"accessories": 2603.0,
+"computers": 1297.0,
+"semis": 4448.0,
+"telecom": 2728.0
+}
+},
+"2008-07": {
+"m": {
+"accessories": 5302.0,
+"computers": 3642.0,
+"semis": 2252.0,
+"telecom": 3859.0
+},
+"src": "2008-08 prev",
+"x": {
+"accessories": 2782.0,
+"computers": 1444.0,
+"semis": 4440.0,
+"telecom": 2741.0
+}
+},
+"2008-08": {
+"m": {
+"accessories": 5095.0,
+"computers": 3532.0,
+"semis": 2095.0,
+"telecom": 3893.0
+},
+"src": "2008-09 prev",
+"x": {
+"accessories": 2572.0,
+"computers": 1311.0,
+"semis": 4459.0,
+"telecom": 2582.0
+}
+},
+"2008-09": {
+"m": {
+"accessories": 5057.0,
+"computers": 3192.0,
+"semis": 2176.0,
+"telecom": 4006.0
+},
+"src": "2008-10 prev",
+"x": {
+"accessories": 2365.0,
+"computers": 1150.0,
+"semis": 4450.0,
+"telecom": 2760.0
+}
+},
+"2008-10": {
+"m": {
+"accessories": 4431.0,
+"computers": 3537.0,
+"semis": 2144.0,
+"telecom": 3689.0
+},
+"src": "2008-11 prev",
+"x": {
+"accessories": 2303.0,
+"computers": 1160.0,
+"semis": 4134.0,
+"telecom": 2812.0
+}
+},
+"2008-11": {
+"m": {
+"accessories": 4197.0,
+"computers": 2963.0,
+"semis": 1905.0,
+"telecom": 3420.0
+},
+"src": "2008-12 prev",
+"x": {
+"accessories": 2090.0,
+"computers": 1100.0,
+"semis": 3852.0,
+"telecom": 2695.0
+}
+},
+"2008-12": {
+"m": {
+"accessories": 3709.0,
+"computers": 2804.0,
+"semis": 1721.0,
+"telecom": 3187.0
+},
+"src": "2009-01 prev",
+"x": {
+"accessories": 2021.0,
+"computers": 1067.0,
+"semis": 3085.0,
+"telecom": 2656.0
+}
+},
+"2009-01": {
+"m": {
+"accessories": 3682.0,
+"computers": 2827.0,
+"semis": 1547.0,
+"telecom": 2736.0
+},
+"src": "2009-02 prev",
+"x": {
+"accessories": 1989.0,
+"computers": 962.0,
+"semis": 2607.0,
+"telecom": 2369.0
+}
+},
+"2009-02": {
+"m": {
+"accessories": 3642.0,
+"computers": 2905.0,
+"semis": 1532.0,
+"telecom": 2870.0
+},
+"src": "2009-03 prev",
+"x": {
+"accessories": 2029.0,
+"computers": 981.0,
+"semis": 2894.0,
+"telecom": 2563.0
+}
+},
+"2009-03": {
+"m": {
+"accessories": 3831.0,
+"computers": 2933.0,
+"semis": 1612.0,
+"telecom": 2860.0
+},
+"src": "2009-04 prev",
+"x": {
+"accessories": 1980.0,
+"computers": 1048.0,
+"semis": 2800.0,
+"telecom": 2326.0
+}
+},
+"2009-04": {
+"m": {
+"accessories": 3634.0,
+"computers": 3072.0,
+"semis": 1644.0,
+"telecom": 2767.0
+},
+"src": "2009-05 prev",
+"x": {
+"accessories": 2011.0,
+"computers": 921.0,
+"semis": 2837.0,
+"telecom": 2298.0
+}
+},
+"2009-05": {
+"m": {
+"accessories": 4025.0,
+"computers": 2947.0,
+"semis": 1722.0,
+"telecom": 3019.0
+},
+"src": "2009-06 prev",
+"x": {
+"accessories": 2025.0,
+"computers": 984.0,
+"semis": 2848.0,
+"telecom": 2273.0
+}
+},
+"2009-06": {
+"m": {
+"accessories": 4087.0,
+"computers": 3334.0,
+"semis": 1730.0,
+"telecom": 2873.0
+},
+"src": "2009-07 prev",
+"x": {
+"accessories": 1994.0,
+"computers": 938.0,
+"semis": 3074.0,
+"telecom": 2392.0
+}
+},
+"2009-07": {
+"m": {
+"accessories": 4517.0,
+"computers": 3399.0,
+"semis": 1765.0,
+"telecom": 3035.0
+},
+"src": "2009-08 prev",
+"x": {
+"accessories": 2166.0,
+"computers": 1095.0,
+"semis": 3210.0,
+"telecom": 2413.0
+}
+},
+"2009-08": {
+"m": {
+"accessories": 4817.0,
+"computers": 3029.0,
+"semis": 1902.0,
+"telecom": 3109.0
+},
+"src": "2009-09 prev",
+"x": {
+"accessories": 2043.0,
+"computers": 1012.0,
+"semis": 3231.0,
+"telecom": 2479.0
+}
+},
+"2009-09": {
+"m": {
+"accessories": 4870.0,
+"computers": 3131.0,
+"semis": 1884.0,
+"telecom": 3169.0
+},
+"src": "2009-10 prev",
+"x": {
+"accessories": 2048.0,
+"computers": 989.0,
+"semis": 3182.0,
+"telecom": 2331.0
+}
+},
+"2009-10": {
+"m": {
+"accessories": 5005.0,
+"computers": 3844.0,
+"semis": 2038.0,
+"telecom": 3110.0
+},
+"src": "2009-11 prev",
+"x": {
+"accessories": 2273.0,
+"computers": 1027.0,
+"semis": 3465.0,
+"telecom": 2381.0
+}
+},
+"2009-11": {
+"m": {
+"accessories": 5212.0,
+"computers": 4412.0,
+"semis": 1941.0,
+"telecom": 3593.0
+},
+"src": "2009-12 prev",
+"x": {
+"accessories": 2308.0,
+"computers": 1122.0,
+"semis": 3728.0,
+"telecom": 2433.0
+}
+},
+"2009-12": {
+"m": {
+"accessories": 5400.0,
+"computers": 4745.0,
+"semis": 1924.0,
+"telecom": 3830.0
+},
+"src": "2010-01 prev",
+"x": {
+"accessories": 2375.0,
+"computers": 1104.0,
+"semis": 3526.0,
+"telecom": 2479.0
+}
+},
+"2010-01": {
+"m": {
+"accessories": 5276.0,
+"computers": 4194.0,
+"semis": 1909.0,
+"telecom": 3602.0
+},
+"src": "2010-02 prev",
+"x": {
+"accessories": 2442.0,
+"computers": 1177.0,
+"semis": 3588.0,
+"telecom": 2634.0
+}
+},
+"2010-02": {
+"m": {
+"accessories": 5282.0,
+"computers": 4711.0,
+"semis": 1932.0,
+"telecom": 3545.0
+},
+"src": "2010-03 prev",
+"x": {
+"accessories": 2345.0,
+"computers": 1147.0,
+"semis": 3802.0,
+"telecom": 2619.0
+}
+},
+"2010-03": {
+"m": {
+"accessories": 5336.0,
+"computers": 3600.0,
+"semis": 1983.0,
+"telecom": 3635.0
+},
+"src": "2010-04 prev",
+"x": {
+"accessories": 2294.0,
+"computers": 1060.0,
+"semis": 4098.0,
+"telecom": 2622.0
+}
+},
+"2010-04": {
+"m": {
+"accessories": 5457.0,
+"computers": 4422.0,
+"semis": 2190.0,
+"telecom": 3758.0
+},
+"src": "2010-05 prev",
+"x": {
+"accessories": 2462.0,
+"computers": 1208.0,
+"semis": 4200.0,
+"telecom": 2553.0
+}
+},
+"2010-05": {
+"m": {
+"accessories": 5678.0,
+"computers": 5342.0,
+"semis": 2125.0,
+"telecom": 3764.0
+},
+"src": "2010-06 prev",
+"x": {
+"accessories": 2552.0,
+"computers": 1308.0,
+"semis": 4215.0,
+"telecom": 2677.0
+}
+},
+"2010-06": {
+"m": {
+"accessories": 5665.0,
+"computers": 4708.0,
+"semis": 2195.0,
+"telecom": 4116.0
+},
+"src": "2010-07 prev",
+"x": {
+"accessories": 2406.0,
+"computers": 1089.0,
+"semis": 3896.0,
+"telecom": 2544.0
+}
+},
+"2010-07": {
+"m": {
+"accessories": 5292.0,
+"computers": 4483.0,
+"semis": 2336.0,
+"telecom": 4101.0
+},
+"src": "2010-08 prev",
+"x": {
+"accessories": 2399.0,
+"computers": 1277.0,
+"semis": 3865.0,
+"telecom": 2710.0
+}
+},
+"2010-08": {
+"m": {
+"accessories": 5209.0,
+"computers": 4309.0,
+"semis": 2864.0,
+"telecom": 4096.0
+},
+"src": "2010-09 prev",
+"x": {
+"accessories": 2399.0,
+"computers": 1359.0,
+"semis": 4030.0,
+"telecom": 2720.0
+}
+},
+"2010-09": {
+"m": {
+"accessories": 4843.0,
+"computers": 5248.0,
+"semis": 2887.0,
+"telecom": 4347.0
+},
+"src": "2010-10 prev",
+"x": {
+"accessories": 2349.0,
+"computers": 1224.0,
+"semis": 3743.0,
+"telecom": 2619.0
+}
+},
+"2010-10": {
+"m": {
+"accessories": 4573.0,
+"computers": 4640.0,
+"semis": 2826.0,
+"telecom": 4159.0
+},
+"src": "2010-11 prev",
+"x": {
+"accessories": 2453.0,
+"computers": 1301.0,
+"semis": 3592.0,
+"telecom": 2662.0
+}
+},
+"2010-11": {
+"m": {
+"accessories": 4810.0,
+"computers": 5224.0,
+"semis": 3049.0,
+"telecom": 4345.0
+},
+"src": "2010-12 prev",
+"x": {
+"accessories": 2593.0,
+"computers": 1366.0,
+"semis": 3804.0,
+"telecom": 2709.0
+}
+},
+"2010-12": {
+"m": {
+"accessories": 4684.0,
+"computers": 4518.0,
+"semis": 3067.0,
+"telecom": 4104.0
+},
+"src": "2011-01 prev",
+"x": {
+"accessories": 2502.0,
+"computers": 1227.0,
+"semis": 3860.0,
+"telecom": 2796.0
+}
+},
+"2011-01": {
+"m": {
+"accessories": 4944.0,
+"computers": 4634.0,
+"semis": 3317.0,
+"telecom": 4330.0
+},
+"src": "2011-02 prev",
+"x": {
+"accessories": 2603.0,
+"computers": 1413.0,
+"semis": 4266.0,
+"telecom": 3050.0
+}
+},
+"2011-02": {
+"m": {
+"accessories": 4647.0,
+"computers": 4250.0,
+"semis": 3201.0,
+"telecom": 3830.0
+},
+"src": "2011-03 prev",
+"x": {
+"accessories": 2590.0,
+"computers": 1324.0,
+"semis": 3930.0,
+"telecom": 2973.0
+}
+},
+"2011-03": {
+"m": {
+"accessories": 4705.0,
+"computers": 5023.0,
+"semis": 2989.0,
+"telecom": 4172.0
+},
+"src": "2011-04 prev",
+"x": {
+"accessories": 2580.0,
+"computers": 1266.0,
+"semis": 3744.0,
+"telecom": 2902.0
+}
+},
+"2011-04": {
+"m": {
+"accessories": 4680.0,
+"computers": 5124.0,
+"semis": 3180.0,
+"telecom": 4238.0
+},
+"src": "2011-05 prev",
+"x": {
+"accessories": 2635.0,
+"computers": 1518.0,
+"semis": 3564.0,
+"telecom": 3102.0
+}
+},
+"2011-05": {
+"m": {
+"accessories": 4819.0,
+"computers": 5937.0,
+"semis": 3217.0,
+"telecom": 4043.0
+},
+"src": "2011-06 prev",
+"x": {
+"accessories": 2756.0,
+"computers": 1424.0,
+"semis": 3729.0,
+"telecom": 2892.0
+}
+},
+"2011-06": {
+"m": {
+"accessories": 4690.0,
+"computers": 5624.0,
+"semis": 3261.0,
+"telecom": 4024.0
+},
+"src": "2011-07 prev",
+"x": {
+"accessories": 2635.0,
+"computers": 1284.0,
+"semis": 3538.0,
+"telecom": 2910.0
+}
+},
+"2011-07": {
+"m": {
+"accessories": 4585.0,
+"computers": 5559.0,
+"semis": 3157.0,
+"telecom": 4099.0
+},
+"src": "2011-08 prev",
+"x": {
+"accessories": 2766.0,
+"computers": 1395.0,
+"semis": 3634.0,
+"telecom": 3116.0
+}
+},
+"2011-08": {
+"m": {
+"accessories": 4476.0,
+"computers": 5881.0,
+"semis": 2997.0,
+"telecom": 4084.0
+},
+"src": "2011-09 prev",
+"x": {
+"accessories": 2699.0,
+"computers": 1545.0,
+"semis": 3536.0,
+"telecom": 3003.0
+}
+},
+"2011-09": {
+"m": {
+"accessories": 4364.0,
+"computers": 5460.0,
+"semis": 3053.0,
+"telecom": 3980.0
+},
+"src": "2011-10 prev",
+"x": {
+"accessories": 2694.0,
+"computers": 1405.0,
+"semis": 3566.0,
+"telecom": 2975.0
+}
+},
+"2011-10": {
+"m": {
+"accessories": 4305.0,
+"computers": 5990.0,
+"semis": 3104.0,
+"telecom": 3833.0
+},
+"src": "2011-11 prev",
+"x": {
+"accessories": 2625.0,
+"computers": 1464.0,
+"semis": 3531.0,
+"telecom": 3063.0
+}
+},
+"2011-11": {
+"m": {
+"accessories": 4299.0,
+"computers": 5901.0,
+"semis": 3032.0,
+"telecom": 3928.0
+},
+"src": "2011-12 prev",
+"x": {
+"accessories": 2594.0,
+"computers": 1525.0,
+"semis": 3503.0,
+"telecom": 3044.0
+}
+},
+"2011-12": {
+"m": {
+"accessories": 4325.0,
+"computers": 5442.0,
+"semis": 3426.0,
+"telecom": 3842.0
+},
+"src": "2012-01 prev",
+"x": {
+"accessories": 2468.0,
+"computers": 1333.0,
+"semis": 3438.0,
+"telecom": 2958.0
+}
+},
+"2012-01": {
+"m": {
+"accessories": 4687.0,
+"computers": 5216.0,
+"semis": 3732.0,
+"telecom": 4039.0
+},
+"src": "2012-02 prev",
+"x": {
+"accessories": 2860.0,
+"computers": 1572.0,
+"semis": 3678.0,
+"telecom": 3050.0
+}
+},
+"2012-02": {
+"m": {
+"accessories": 4838.0,
+"computers": 5223.0,
+"semis": 3855.0,
+"telecom": 4115.0
+},
+"src": "2012-03 prev",
+"x": {
+"accessories": 2766.0,
+"computers": 1557.0,
+"semis": 3621.0,
+"telecom": 3080.0
+}
+},
+"2012-03": {
+"m": {
+"accessories": 4892.0,
+"computers": 6379.0,
+"semis": 3515.0,
+"telecom": 4563.0
+},
+"src": "2012-04 prev",
+"x": {
+"accessories": 2601.0,
+"computers": 1550.0,
+"semis": 3524.0,
+"telecom": 3080.0
+}
+},
+"2012-04": {
+"m": {
+"accessories": 5013.0,
+"computers": 5401.0,
+"semis": 3182.0,
+"telecom": 4324.0
+},
+"src": "2012-05 prev",
+"x": {
+"accessories": 2777.0,
+"computers": 1467.0,
+"semis": 3601.0,
+"telecom": 3039.0
+}
+},
+"2012-05": {
+"m": {
+"accessories": 5102.0,
+"computers": 5661.0,
+"semis": 3366.0,
+"telecom": 4516.0
+},
+"src": "2012-06 prev",
+"x": {
+"accessories": 2824.0,
+"computers": 1353.0,
+"semis": 3569.0,
+"telecom": 3336.0
+}
+},
+"2012-06": {
+"m": {
+"accessories": 4975.0,
+"computers": 5107.0,
+"semis": 3261.0,
+"telecom": 4426.0
+},
+"src": "2012-07 prev",
+"x": {
+"accessories": 2735.0,
+"computers": 1422.0,
+"semis": 3462.0,
+"telecom": 3431.0
+}
+},
+"2012-07": {
+"m": {
+"accessories": 4451.0,
+"computers": 4846.0,
+"semis": 3376.0,
+"telecom": 4552.0
+},
+"src": "2012-08 prev",
+"x": {
+"accessories": 2773.0,
+"computers": 1414.0,
+"semis": 3575.0,
+"telecom": 3160.0
+}
+},
+"2012-08": {
+"m": {
+"accessories": 4566.0,
+"computers": 5309.0,
+"semis": 3276.0,
+"telecom": 4415.0
+},
+"src": "2012-09 prev",
+"x": {
+"accessories": 2689.0,
+"computers": 1360.0,
+"semis": 3520.0,
+"telecom": 3140.0
+}
+},
+"2012-09": {
+"m": {
+"accessories": 4688.0,
+"computers": 4619.0,
+"semis": 3237.0,
+"telecom": 4545.0
+},
+"src": "2012-10 prev",
+"x": {
+"accessories": 2551.0,
+"computers": 1295.0,
+"semis": 3376.0,
+"telecom": 3166.0
+}
+},
+"2012-10": {
+"m": {
+"accessories": 4241.0,
+"computers": 5592.0,
+"semis": 3329.0,
+"telecom": 4293.0
+},
+"src": "2012-11 prev",
+"x": {
+"accessories": 2741.0,
+"computers": 1277.0,
+"semis": 3532.0,
+"telecom": 3154.0
+}
+},
+"2012-11": {
+"m": {
+"accessories": 4310.0,
+"computers": 6306.0,
+"semis": 3247.0,
+"telecom": 4395.0
+},
+"src": "2012-12 prev",
+"x": {
+"accessories": 2612.0,
+"computers": 1385.0,
+"semis": 3445.0,
+"telecom": 3515.0
+}
+},
+"2012-12": {
+"m": {
+"accessories": 4754.0,
+"computers": 5524.0,
+"semis": 3075.0,
+"telecom": 4416.0
+},
+"src": "2013-01 prev",
+"x": {
+"accessories": 2364.0,
+"computers": 1341.0,
+"semis": 3392.0,
+"telecom": 3193.0
+}
+},
+"2013-01": {
+"m": {
+"accessories": 4396.0,
+"computers": 5820.0,
+"semis": 3282.0,
+"telecom": 4722.0
+},
+"src": "2013-02 prev",
+"x": {
+"accessories": 2566.0,
+"computers": 1421.0,
+"semis": 3499.0,
+"telecom": 3315.0
+}
+},
+"2013-02": {
+"m": {
+"accessories": 4925.0,
+"computers": 6006.0,
+"semis": 3300.0,
+"telecom": 4535.0
+},
+"src": "2013-03 prev",
+"x": {
+"accessories": 2548.0,
+"computers": 1482.0,
+"semis": 3407.0,
+"telecom": 3246.0
+}
+},
+"2013-03": {
+"m": {
+"accessories": 4316.0,
+"computers": 4690.0,
+"semis": 3268.0,
+"telecom": 4385.0
+},
+"src": "2013-04 prev",
+"x": {
+"accessories": 2627.0,
+"computers": 1430.0,
+"semis": 3458.0,
+"telecom": 3171.0
+}
+},
+"2013-04": {
+"m": {
+"accessories": 4414.0,
+"computers": 5134.0,
+"semis": 3413.0,
+"telecom": 4719.0
+},
+"src": "2013-05 prev",
+"x": {
+"accessories": 2594.0,
+"computers": 1285.0,
+"semis": 3563.0,
+"telecom": 3533.0
+}
+},
+"2013-05": {
+"m": {
+"accessories": 4671.0,
+"computers": 5235.0,
+"semis": 3625.0,
+"telecom": 4487.0
+},
+"src": "2013-06 prev",
+"x": {
+"accessories": 2657.0,
+"computers": 1375.0,
+"semis": 3476.0,
+"telecom": 3161.0
+}
+},
+"2013-06": {
+"m": {
+"accessories": 4585.0,
+"computers": 5090.0,
+"semis": 3429.0,
+"telecom": 4491.0
+},
+"src": "2013-07 prev",
+"x": {
+"accessories": 2829.0,
+"computers": 1351.0,
+"semis": 3600.0,
+"telecom": 3482.0
+}
+},
+"2013-07": {
+"m": {
+"accessories": 4544.0,
+"computers": 4915.0,
+"semis": 3620.0,
+"telecom": 4624.0
+},
+"src": "2013-08 prev",
+"x": {
+"accessories": 2731.0,
+"computers": 1327.0,
+"semis": 3655.0,
+"telecom": 3346.0
+}
+},
+"2013-08": {
+"m": {
+"accessories": 4753.0,
+"computers": 5558.0,
+"semis": 3456.0,
+"telecom": 4533.0
+},
+"src": "2013-09 prev",
+"x": {
+"accessories": 2509.0,
+"computers": 1441.0,
+"semis": 3472.0,
+"telecom": 3114.0
+}
+},
+"2013-09": {
+"m": {
+"accessories": 5096.0,
+"computers": 5293.0,
+"semis": 3791.0,
+"telecom": 4601.0
+},
+"src": "2013-10 prev",
+"x": {
+"accessories": 2586.0,
+"computers": 1321.0,
+"semis": 3638.0,
+"telecom": 3253.0
+}
+},
+"2013-10": {
+"m": {
+"accessories": 4731.0,
+"computers": 5347.0,
+"semis": 3605.0,
+"telecom": 4698.0
+},
+"src": "2013-11 prev",
+"x": {
+"accessories": 2571.0,
+"computers": 1401.0,
+"semis": 3674.0,
+"telecom": 3384.0
+}
+},
+"2013-11": {
+"m": {
+"accessories": 5187.0,
+"computers": 6023.0,
+"semis": 3350.0,
+"telecom": 4339.0
+},
+"src": "2013-12 prev",
+"x": {
+"accessories": 2503.0,
+"computers": 1486.0,
+"semis": 3462.0,
+"telecom": 3253.0
+}
+},
+"2013-12": {
+"m": {
+"accessories": 5027.0,
+"computers": 5626.0,
+"semis": 3424.0,
+"telecom": 4265.0
+},
+"src": "2014-01 prev",
+"x": {
+"accessories": 2584.0,
+"computers": 1421.0,
+"semis": 3710.0,
+"telecom": 3429.0
+}
+},
+"2014-01": {
+"m": {
+"accessories": 4910.0,
+"computers": 5544.0,
+"semis": 3236.0,
+"telecom": 4872.0
+},
+"src": "2014-02 prev",
+"x": {
+"accessories": 2879.0,
+"computers": 1422.0,
+"semis": 3577.0,
+"telecom": 3417.0
+}
+},
+"2014-02": {
+"m": {
+"accessories": 4564.0,
+"computers": 4952.0,
+"semis": 3278.0,
+"telecom": 4657.0
+},
+"src": "2014-03 prev",
+"x": {
+"accessories": 2675.0,
+"computers": 1555.0,
+"semis": 3607.0,
+"telecom": 3414.0
+}
+},
+"2014-03": {
+"m": {
+"accessories": 4763.0,
+"computers": 4477.0,
+"semis": 3801.0,
+"telecom": 4604.0
+},
+"src": "2014-04 prev",
+"x": {
+"accessories": 2648.0,
+"computers": 1366.0,
+"semis": 3648.0,
+"telecom": 3433.0
+}
+},
+"2014-04": {
+"m": {
+"accessories": 4625.0,
+"computers": 5098.0,
+"semis": 3715.0,
+"telecom": 5002.0
+},
+"src": "2014-05 prev",
+"x": {
+"accessories": 2779.0,
+"computers": 1467.0,
+"semis": 3629.0,
+"telecom": 3292.0
+}
+},
+"2014-05": {
+"m": {
+"accessories": 4804.0,
+"computers": 5080.0,
+"semis": 3695.0,
+"telecom": 4983.0
+},
+"src": "2014-06 prev",
+"x": {
+"accessories": 2654.0,
+"computers": 1433.0,
+"semis": 3538.0,
+"telecom": 3254.0
+}
+},
+"2014-06": {
+"m": {
+"accessories": 4709.0,
+"computers": 5438.0,
+"semis": 3644.0,
+"telecom": 4844.0
+},
+"src": "2014-07 prev",
+"x": {
+"accessories": 2633.0,
+"computers": 1322.0,
+"semis": 3570.0,
+"telecom": 2976.0
+}
+},
+"2014-07": {
+"m": {
+"accessories": 4588.0,
+"computers": 5458.0,
+"semis": 3517.0,
+"telecom": 4896.0
+},
+"src": "2014-08 prev",
+"x": {
+"accessories": 2586.0,
+"computers": 1356.0,
+"semis": 3630.0,
+"telecom": 3125.0
+}
+},
+"2014-08": {
+"m": {
+"accessories": 4777.0,
+"computers": 5412.0,
+"semis": 3738.0,
+"telecom": 5000.0
+},
+"src": "2014-09 prev",
+"x": {
+"accessories": 2846.0,
+"computers": 1418.0,
+"semis": 3692.0,
+"telecom": 3692.0
+}
+},
+"2014-09": {
+"m": {
+"accessories": 4676.0,
+"computers": 5354.0,
+"semis": 3703.0,
+"telecom": 5063.0
+},
+"src": "2014-10 prev",
+"x": {
+"accessories": 2631.0,
+"computers": 1492.0,
+"semis": 3654.0,
+"telecom": 3508.0
+}
+},
+"2014-10": {
+"m": {
+"accessories": 4948.0,
+"computers": 6119.0,
+"semis": 3892.0,
+"telecom": 4860.0
+},
+"src": "2014-11 prev",
+"x": {
+"accessories": 2607.0,
+"computers": 1466.0,
+"semis": 3547.0,
+"telecom": 3396.0
+}
+},
+"2014-11": {
+"m": {
+"accessories": 5087.0,
+"computers": 5784.0,
+"semis": 3696.0,
+"telecom": 4812.0
+},
+"src": "2014-12 prev",
+"x": {
+"accessories": 2463.0,
+"computers": 1334.0,
+"semis": 3517.0,
+"telecom": 3370.0
+}
+},
+"2014-12": {
+"m": {
+"accessories": 5555.4513921252765,
+"computers": 5207.7864160243125,
+"semis": 3921.6053982896397,
+"telecom": 5072.143384017008
+},
+"src": "2015-01 prev",
+"x": {
+"accessories": 2619.292465268026,
+"computers": 1383.212443886426,
+"semis": 3864.2732687436796,
+"telecom": 3721.4725181889676
+}
+},
+"2015-01": {
+"m": {
+"accessories": 5011.058875349238,
+"computers": 5055.107202251554,
+"semis": 3461.5760560952785,
+"telecom": 5269.690987511559
+},
+"src": "2015-02 prev",
+"x": {
+"accessories": 2522.4031384507743,
+"computers": 1387.048559754125,
+"semis": 3781.6349226565953,
+"telecom": 3379.092752348312
+}
+},
+"2015-02": {
+"m": {
+"accessories": 4719.949817264991,
+"computers": 4483.39249308092,
+"semis": 3499.9500066598175,
+"telecom": 5090.289100568225
+},
+"src": "2015-03 prev",
+"x": {
+"accessories": 2500.5365979207522,
+"computers": 1383.744750918433,
+"semis": 3458.034111759799,
+"telecom": 3338.827221892787
+}
+},
+"2015-03": {
+"m": {
+"accessories": 5222.0,
+"computers": 5016.0,
+"semis": 3783.0,
+"telecom": 5575.0
+},
+"src": "2015-04 prev",
+"x": {
+"accessories": 2463.0,
+"computers": 1417.0,
+"semis": 3562.0,
+"telecom": 3428.0
+}
+},
+"2015-04": {
+"m": {
+"accessories": 4984.0,
+"computers": 5452.0,
+"semis": 3905.0,
+"telecom": 5194.0
+},
+"src": "2015-05 prev",
+"x": {
+"accessories": 2582.0,
+"computers": 1331.0,
+"semis": 3652.0,
+"telecom": 3979.0
+}
+},
+"2015-05": {
+"m": {
+"accessories": 4511.0,
+"computers": 5420.0,
+"semis": 3687.0,
+"telecom": 5439.0
+},
+"src": "2015-06 prev",
+"x": {
+"accessories": 2579.0,
+"computers": 1291.0,
+"semis": 3415.0,
+"telecom": 3654.0
+}
+},
+"2015-06": {
+"m": {
+"accessories": 4551.0,
+"computers": 4847.0,
+"semis": 3830.0,
+"telecom": 5404.0
+},
+"src": "2015-07 prev",
+"x": {
+"accessories": 2560.0,
+"computers": 1234.0,
+"semis": 3663.0,
+"telecom": 3341.0
+}
+},
+"2015-07": {
+"m": {
+"accessories": 4637.0,
+"computers": 5422.0,
+"semis": 3958.0,
+"telecom": 5423.0
+},
+"src": "2015-08 prev",
+"x": {
+"accessories": 2589.0,
+"computers": 1452.0,
+"semis": 3702.0,
+"telecom": 3494.0
+}
+},
+"2015-08": {
+"m": {
+"accessories": 4851.0,
+"computers": 5523.0,
+"semis": 3900.0,
+"telecom": 5828.0
+},
+"src": "2015-09 prev",
+"x": {
+"accessories": 2636.0,
+"computers": 1262.0,
+"semis": 3405.0,
+"telecom": 3527.0
+}
+},
+"2015-09": {
+"m": {
+"accessories": 4740.0,
+"computers": 6217.0,
+"semis": 3755.0,
+"telecom": 5445.0
+},
+"src": "2015-10 prev",
+"x": {
+"accessories": 2669.0,
+"computers": 1342.0,
+"semis": 3445.0,
+"telecom": 3251.0
+}
+},
+"2015-10": {
+"m": {
+"accessories": 4709.0,
+"computers": 5455.0,
+"semis": 3820.0,
+"telecom": 5800.0
+},
+"src": "2015-11 prev",
+"x": {
+"accessories": 2709.0,
+"computers": 1330.0,
+"semis": 3435.0,
+"telecom": 3816.0
+}
+},
+"2015-11": {
+"m": {
+"accessories": 4698.0,
+"computers": 5121.0,
+"semis": 4112.0,
+"telecom": 5848.0
+},
+"src": "2015-12 prev",
+"x": {
+"accessories": 2631.0,
+"computers": 1304.0,
+"semis": 3389.0,
+"telecom": 3279.0
+}
+},
+"2015-12": {
+"m": {
+"accessories": 4258.0,
+"computers": 4992.0,
+"semis": 4123.0,
+"telecom": 5881.0
+},
+"src": "2016-01 prev",
+"x": {
+"accessories": 2525.0,
+"computers": 1269.0,
+"semis": 3665.0,
+"telecom": 3433.0
+}
+},
+"2016-01": {
+"m": {
+"accessories": 4428.0,
+"computers": 4665.0,
+"semis": 4155.0,
+"telecom": 5477.0
+},
+"src": "2016-02 prev",
+"x": {
+"accessories": 2616.0,
+"computers": 1214.0,
+"semis": 3522.0,
+"telecom": 3064.0
+}
+},
+"2016-02": {
+"m": {
+"accessories": 4727.0,
+"computers": 5057.0,
+"semis": 4023.0,
+"telecom": 5561.0
+},
+"src": "2016-03 prev",
+"x": {
+"accessories": 2831.0,
+"computers": 1232.0,
+"semis": 3554.0,
+"telecom": 3445.0
+}
+},
+"2016-03": {
+"m": {
+"accessories": 3940.0,
+"computers": 5020.0,
+"semis": 4332.0,
+"telecom": 5632.0
+},
+"src": "2016-04 prev",
+"x": {
+"accessories": 2677.0,
+"computers": 1154.0,
+"semis": 3873.0,
+"telecom": 3239.0
+}
+},
+"2016-04": {
+"m": {
+"accessories": 4204.0,
+"computers": 5512.0,
+"semis": 4259.0,
+"telecom": 5502.0
+},
+"src": "2016-05 prev",
+"x": {
+"accessories": 2886.0,
+"computers": 1198.0,
+"semis": 3685.0,
+"telecom": 3319.0
+}
+},
+"2016-05": {
+"m": {
+"accessories": 4356.0,
+"computers": 5165.0,
+"semis": 4447.0,
+"telecom": 6016.0
+},
+"src": "2016-06 prev",
+"x": {
+"accessories": 2607.0,
+"computers": 1325.0,
+"semis": 3776.0,
+"telecom": 3436.0
+}
+},
+"2016-06": {
+"m": {
+"accessories": 4368.0,
+"computers": 5137.0,
+"semis": 4525.0,
+"telecom": 5954.0
+},
+"src": "2016-07 prev",
+"x": {
+"accessories": 2403.0,
+"computers": 1173.0,
+"semis": 3654.0,
+"telecom": 3371.0
+}
+},
+"2016-07": {
+"m": {
+"accessories": 4587.0,
+"computers": 5019.0,
+"semis": 4469.0,
+"telecom": 5948.0
+},
+"src": "2016-08 prev",
+"x": {
+"accessories": 2374.0,
+"computers": 1255.0,
+"semis": 3632.0,
+"telecom": 3526.0
+}
+},
+"2016-08": {
+"m": {
+"accessories": 4553.0,
+"computers": 5264.0,
+"semis": 4370.0,
+"telecom": 6277.0
+},
+"src": "2016-09 prev",
+"x": {
+"accessories": 2459.0,
+"computers": 1267.0,
+"semis": 3646.0,
+"telecom": 3610.0
+}
+},
+"2016-09": {
+"m": {
+"accessories": 4236.0,
+"computers": 5169.0,
+"semis": 4179.0,
+"telecom": 6050.0
+},
+"src": "2016-10 prev",
+"x": {
+"accessories": 2362.0,
+"computers": 1259.0,
+"semis": 3530.0,
+"telecom": 3372.0
+}
+},
+"2016-10": {
+"m": {
+"accessories": 4817.0,
+"computers": 4951.0,
+"semis": 4268.0,
+"telecom": 6367.0
+},
+"src": "2016-11 prev",
+"x": {
+"accessories": 2360.0,
+"computers": 1245.0,
+"semis": 3610.0,
+"telecom": 3437.0
+}
+},
+"2016-11": {
+"m": {
+"accessories": 4598.0,
+"computers": 4700.0,
+"semis": 4089.0,
+"telecom": 6380.0
+},
+"src": "2016-12 prev",
+"x": {
+"accessories": 2322.0,
+"computers": 1170.0,
+"semis": 3795.0,
+"telecom": 3897.0
+}
+},
+"2016-12": {
+"m": {
+"accessories": 4659.0,
+"computers": 4917.0,
+"semis": 4183.0,
+"telecom": 6395.0
+},
+"src": "2017-01 prev",
+"x": {
+"accessories": 2281.0,
+"computers": 1221.0,
+"semis": 3865.0,
+"telecom": 3296.0
+}
+},
+"2017-01": {
+"m": {
+"accessories": 4684.0,
+"computers": 4816.0,
+"semis": 4532.0,
+"telecom": 6490.0
+},
+"src": "2017-02 prev",
+"x": {
+"accessories": 2462.0,
+"computers": 1197.0,
+"semis": 3830.0,
+"telecom": 2992.0
+}
+},
+"2017-02": {
+"m": {
+"accessories": 4725.0,
+"computers": 5311.0,
+"semis": 4221.0,
+"telecom": 6222.0
+},
+"src": "2017-03 prev",
+"x": {
+"accessories": 2525.0,
+"computers": 1219.0,
+"semis": 4074.0,
+"telecom": 3095.0
+}
+},
+"2017-03": {
+"m": {
+"accessories": 4522.0,
+"computers": 5210.0,
+"semis": 4259.0,
+"telecom": 6135.0
+},
+"src": "2017-04 prev",
+"x": {
+"accessories": 2507.0,
+"computers": 1205.0,
+"semis": 3746.0,
+"telecom": 3559.0
+}
+},
+"2017-04": {
+"m": {
+"accessories": 4836.0,
+"computers": 5461.0,
+"semis": 3975.0,
+"telecom": 6246.0
+},
+"src": "2017-05 prev",
+"x": {
+"accessories": 2292.0,
+"computers": 1305.0,
+"semis": 3865.0,
+"telecom": 2976.0
+}
+},
+"2017-05": {
+"m": {
+"accessories": 4648.0,
+"computers": 5920.0,
+"semis": 4267.0,
+"telecom": 6155.0
+},
+"src": "2017-06 prev",
+"x": {
+"accessories": 2435.0,
+"computers": 1256.0,
+"semis": 3863.0,
+"telecom": 2852.0
+}
+},
+"2017-06": {
+"m": {
+"accessories": 4719.0,
+"computers": 5816.0,
+"semis": 4262.0,
+"telecom": 6147.0
+},
+"src": "2017-07 prev",
+"x": {
+"accessories": 2720.0,
+"computers": 1286.0,
+"semis": 3899.0,
+"telecom": 3040.0
+}
+},
+"2017-07": {
+"m": {
+"accessories": 5325.0,
+"computers": 6385.0,
+"semis": 3970.0,
+"telecom": 5949.0
+},
+"src": "2017-08 prev",
+"x": {
+"accessories": 2641.0,
+"computers": 1288.0,
+"semis": 3817.0,
+"telecom": 3230.0
+}
+},
+"2017-08": {
+"m": {
+"accessories": 5058.0,
+"computers": 6636.0,
+"semis": 4373.0,
+"telecom": 6014.0
+},
+"src": "2017-09 prev",
+"x": {
+"accessories": 2616.0,
+"computers": 1297.0,
+"semis": 4043.0,
+"telecom": 3601.0
+}
+},
+"2017-09": {
+"m": {
+"accessories": 4995.0,
+"computers": 5945.0,
+"semis": 4895.0,
+"telecom": 5770.0
+},
+"src": "2017-10 prev",
+"x": {
+"accessories": 2415.0,
+"computers": 1230.0,
+"semis": 4021.0,
+"telecom": 3281.0
+}
+},
+"2017-10": {
+"m": {
+"accessories": 5186.0,
+"computers": 5656.0,
+"semis": 4657.0,
+"telecom": 6053.0
+},
+"src": "2017-11 prev",
+"x": {
+"accessories": 2742.0,
+"computers": 1272.0,
+"semis": 4323.0,
+"telecom": 2966.0
+}
+},
+"2017-11": {
+"m": {
+"accessories": 5558.0,
+"computers": 5838.0,
+"semis": 5413.0,
+"telecom": 6612.0
+},
+"src": "2017-12 prev",
+"x": {
+"accessories": 2755.0,
+"computers": 1450.0,
+"semis": 4244.0,
+"telecom": 3407.0
+}
+},
+"2017-12": {
+"m": {
+"accessories": 5324.0,
+"computers": 5905.0,
+"semis": 5128.0,
+"telecom": 6474.0
+},
+"src": "2018-01 prev",
+"x": {
+"accessories": 2742.0,
+"computers": 1328.0,
+"semis": 4081.0,
+"telecom": 3171.0
+}
+},
+"2018-01": {
+"m": {
+"accessories": 5452.0,
+"computers": 6049.0,
+"semis": 4668.0,
+"telecom": 6314.0
+},
+"src": "2018-02 prev",
+"x": {
+"accessories": 2732.0,
+"computers": 1270.0,
+"semis": 4190.0,
+"telecom": 3147.0
+}
+},
+"2018-02": {
+"m": {
+"accessories": 5600.0,
+"computers": 6301.0,
+"semis": 4828.0,
+"telecom": 6556.0
+},
+"src": "2018-03 prev",
+"x": {
+"accessories": 2650.0,
+"computers": 1328.0,
+"semis": 4047.0,
+"telecom": 3219.0
+}
+},
+"2018-03": {
+"m": {
+"accessories": 5213.0,
+"computers": 6636.0,
+"semis": 4222.0,
+"telecom": 6020.0
+},
+"src": "2018-04 prev",
+"x": {
+"accessories": 2740.0,
+"computers": 1426.0,
+"semis": 3992.0,
+"telecom": 2926.0
+}
+},
+"2018-04": {
+"m": {
+"accessories": 5419.0,
+"computers": 6661.0,
+"semis": 4432.0,
+"telecom": 6007.0
+},
+"src": "2018-05 prev",
+"x": {
+"accessories": 2975.0,
+"computers": 1375.0,
+"semis": 4175.0,
+"telecom": 3036.0
+}
+},
+"2018-05": {
+"m": {
+"accessories": 5551.0,
+"computers": 7071.0,
+"semis": 4507.0,
+"telecom": 6652.0
+},
+"src": "2018-06 prev",
+"x": {
+"accessories": 2900.0,
+"computers": 1281.0,
+"semis": 3992.0,
+"telecom": 2906.0
+}
+},
+"2018-06": {
+"m": {
+"accessories": 5387.0,
+"computers": 6236.0,
+"semis": 4347.0,
+"telecom": 6178.0
+},
+"src": "2018-07 prev",
+"x": {
+"accessories": 2764.0,
+"computers": 1347.0,
+"semis": 4026.0,
+"telecom": 3174.0
+}
+},
+"2018-07": {
+"m": {
+"accessories": 5707.0,
+"computers": 6704.0,
+"semis": 4615.0,
+"telecom": 6125.0
+},
+"src": "2018-08 prev",
+"x": {
+"accessories": 2902.0,
+"computers": 1315.0,
+"semis": 3980.0,
+"telecom": 3233.0
+}
+},
+"2018-08": {
+"m": {
+"accessories": 5269.0,
+"computers": 6540.0,
+"semis": 4584.0,
+"telecom": 6262.0
+},
+"src": "2018-09 prev",
+"x": {
+"accessories": 2255.0,
+"computers": 1392.0,
+"semis": 4030.0,
+"telecom": 3340.0
+}
+},
+"2018-09": {
+"m": {
+"accessories": 5638.0,
+"computers": 6902.0,
+"semis": 4520.0,
+"telecom": 6793.0
+},
+"src": "2018-10 prev",
+"x": {
+"accessories": 2703.0,
+"computers": 1491.0,
+"semis": 3900.0,
+"telecom": 3004.0
+}
+},
+"2018-10": {
+"m": {
+"accessories": 4877.0,
+"computers": 6155.0,
+"semis": 4179.0,
+"telecom": 5831.0
+},
+"src": "2018-11 prev",
+"x": {
+"accessories": 2888.0,
+"computers": 1401.0,
+"semis": 4061.0,
+"telecom": 2866.0
+}
+},
+"2018-11": {
+"m": {
+"accessories": 5030.0,
+"computers": 5835.0,
+"semis": 4578.0,
+"telecom": 5886.0
+},
+"src": "2018-12 prev",
+"x": {
+"accessories": 2932.0,
+"computers": 1324.0,
+"semis": 4118.0,
+"telecom": 3246.0
+}
+},
+"2018-12": {
+"m": {
+"accessories": 5747.0,
+"computers": 6494.0,
+"semis": 4850.0,
+"telecom": 5774.0
+},
+"src": "2019-01 prev",
+"x": {
+"accessories": 2682.0,
+"computers": 1394.0,
+"semis": 4024.0,
+"telecom": 3008.0
+}
+},
+"2019-01": {
+"m": {
+"accessories": 4801.0,
+"computers": 6789.0,
+"semis": 4127.0,
+"telecom": 5301.0
+},
+"src": "2019-02 prev",
+"x": {
+"accessories": 3067.0,
+"computers": 1415.0,
+"semis": 3974.0,
+"telecom": 3200.0
+}
+},
+"2019-02": {
+"m": {
+"accessories": 4685.0,
+"computers": 6215.0,
+"semis": 4419.0,
+"telecom": 5166.0
+},
+"src": "2019-03 prev",
+"x": {
+"accessories": 2877.0,
+"computers": 1374.0,
+"semis": 4287.0,
+"telecom": 3152.0
+}
+},
+"2019-03": {
+"m": {
+"accessories": 4466.0,
+"computers": 6481.0,
+"semis": 4648.0,
+"telecom": 5034.0
+},
+"src": "2019-04 prev",
+"x": {
+"accessories": 2829.0,
+"computers": 1350.0,
+"semis": 3948.0,
+"telecom": 3001.0
+}
+},
+"2019-04": {
+"m": {
+"accessories": 4170.0,
+"computers": 6483.0,
+"semis": 3776.0,
+"telecom": 4987.0
+},
+"src": "2019-05 prev",
+"x": {
+"accessories": 2910.0,
+"computers": 1375.0,
+"semis": 3934.0,
+"telecom": 2901.0
+}
+},
+"2019-05": {
+"m": {
+"accessories": 4494.0,
+"computers": 6906.0,
+"semis": 4283.0,
+"telecom": 5111.0
+},
+"src": "2019-06 prev",
+"x": {
+"accessories": 2831.0,
+"computers": 1409.0,
+"semis": 3884.0,
+"telecom": 3265.0
+}
+},
+"2019-06": {
+"m": {
+"accessories": 4273.0,
+"computers": 7475.0,
+"semis": 4417.0,
+"telecom": 5148.0
+},
+"src": "2019-07 prev",
+"x": {
+"accessories": 2450.0,
+"computers": 1406.0,
+"semis": 4149.0,
+"telecom": 3046.0
+}
+},
+"2019-07": {
+"m": {
+"accessories": 4355.0,
+"computers": 6068.0,
+"semis": 4214.0,
+"telecom": 4986.0
+},
+"src": "2019-08 prev",
+"x": {
+"accessories": 2269.0,
+"computers": 1355.0,
+"semis": 4102.0,
+"telecom": 2880.0
+}
+},
+"2019-08": {
+"m": {
+"accessories": 4235.0,
+"computers": 6177.0,
+"semis": 5014.0,
+"telecom": 5183.0
+},
+"src": "2019-09 prev",
+"x": {
+"accessories": 2435.0,
+"computers": 1409.0,
+"semis": 4233.0,
+"telecom": 2989.0
+}
+},
+"2019-09": {
+"m": {
+"accessories": 4220.0,
+"computers": 6042.0,
+"semis": 4426.0,
+"telecom": 5278.0
+},
+"src": "2019-10 prev",
+"x": {
+"accessories": 2282.0,
+"computers": 1274.0,
+"semis": 4244.0,
+"telecom": 3032.0
+}
+},
+"2019-10": {
+"m": {
+"accessories": 4525.0,
+"computers": 6662.0,
+"semis": 5053.0,
+"telecom": 5417.0
+},
+"src": "2019-11 prev",
+"x": {
+"accessories": 2238.0,
+"computers": 1240.0,
+"semis": 4256.0,
+"telecom": 2985.0
+}
+},
+"2019-11": {
+"m": {
+"accessories": 4536.0,
+"computers": 6066.0,
+"semis": 4671.0,
+"telecom": 5406.0
+},
+"src": "2019-12 prev",
+"x": {
+"accessories": 2164.0,
+"computers": 1298.0,
+"semis": 4334.0,
+"telecom": 2854.0
+}
+},
+"2019-12": {
+"m": {
+"accessories": 4604.0,
+"computers": 6394.0,
+"semis": 5216.0,
+"telecom": 5443.0
+},
+"src": "2020-01 prev",
+"x": {
+"accessories": 2214.0,
+"computers": 1443.0,
+"semis": 4574.0,
+"telecom": 2714.0
+}
+},
+"2020-01": {
+"m": {
+"accessories": 4602.0,
+"computers": 6538.0,
+"semis": 5033.0,
+"telecom": 5103.0
+},
+"src": "2020-02 prev",
+"x": {
+"accessories": 2363.0,
+"computers": 1370.0,
+"semis": 4535.0,
+"telecom": 3103.0
+}
+},
+"2020-02": {
+"m": {
+"accessories": 4057.0,
+"computers": 5134.0,
+"semis": 4983.0,
+"telecom": 4462.0
+},
+"src": "2020-03 prev",
+"x": {
+"accessories": 2285.0,
+"computers": 1377.0,
+"semis": 4559.0,
+"telecom": 2672.0
+}
+},
+"2020-03": {
+"m": {
+"accessories": 4256.0,
+"computers": 6095.0,
+"semis": 5734.0,
+"telecom": 4722.0
+},
+"src": "2020-04 prev",
+"x": {
+"accessories": 2154.0,
+"computers": 1265.0,
+"semis": 4472.0,
+"telecom": 2697.0
+}
+},
+"2020-04": {
+"m": {
+"accessories": 4610.0,
+"computers": 7266.0,
+"semis": 4291.0,
+"telecom": 4381.0
+},
+"src": "2020-05 prev",
+"x": {
+"accessories": 2005.0,
+"computers": 1110.0,
+"semis": 4594.0,
+"telecom": 2267.0
+}
+},
+"2020-05": {
+"m": {
+"accessories": 4787.0,
+"computers": 6865.0,
+"semis": 4445.0,
+"telecom": 4407.0
+},
+"src": "2020-06 prev",
+"x": {
+"accessories": 1656.0,
+"computers": 1154.0,
+"semis": 4206.0,
+"telecom": 2129.0
+}
+},
+"2020-06": {
+"m": {
+"accessories": 4762.0,
+"computers": 7643.0,
+"semis": 4785.0,
+"telecom": 4849.0
+},
+"src": "2020-07 prev",
+"x": {
+"accessories": 2102.0,
+"computers": 1240.0,
+"semis": 4513.0,
+"telecom": 2677.0
+}
+},
+"2020-07": {
+"m": {
+"accessories": 4783.0,
+"computers": 7418.0,
+"semis": 4423.0,
+"telecom": 5123.0
+},
+"src": "2020-08 prev",
+"x": {
+"accessories": 2188.0,
+"computers": 1398.0,
+"semis": 5344.0,
+"telecom": 2487.0
+}
+},
+"2020-08": {
+"m": {
+"accessories": 4599.0,
+"computers": 8093.0,
+"semis": 4828.0,
+"telecom": 4580.0
+},
+"src": "2020-09 prev",
+"x": {
+"accessories": 1842.0,
+"computers": 1379.0,
+"semis": 4125.0,
+"telecom": 2248.0
+}
+},
+"2020-09": {
+"m": {
+"accessories": 4669.0,
+"computers": 8705.0,
+"semis": 5005.0,
+"telecom": 5121.0
+},
+"src": "2020-10 prev",
+"x": {
+"accessories": 2063.0,
+"computers": 1519.0,
+"semis": 4300.0,
+"telecom": 2630.0
+}
+},
+"2020-10": {
+"m": {
+"accessories": 5223.0,
+"computers": 8213.0,
+"semis": 4691.0,
+"telecom": 5326.0
+},
+"src": "2020-11 prev",
+"x": {
+"accessories": 2189.0,
+"computers": 1392.0,
+"semis": 4684.0,
+"telecom": 2684.0
+}
+},
+"2020-11": {
+"m": {
+"accessories": 4910.0,
+"computers": 7879.0,
+"semis": 5022.0,
+"telecom": 5234.0
+},
+"src": "2020-12 prev",
+"x": {
+"accessories": 2238.0,
+"computers": 1303.0,
+"semis": 4607.0,
+"telecom": 2596.0
+}
+},
+"2020-12": {
+"m": {
+"accessories": 5283.0,
+"computers": 8719.0,
+"semis": 4927.0,
+"telecom": 5195.0
+},
+"src": "2021-01 prev",
+"x": {
+"accessories": 2172.0,
+"computers": 1387.0,
+"semis": 5029.0,
+"telecom": 2702.0
+}
+},
+"2021-01": {
+"m": {
+"accessories": 5279.0,
+"computers": 9033.0,
+"semis": 5023.0,
+"telecom": 5329.0
+},
+"src": "2021-02 prev",
+"x": {
+"accessories": 2283.0,
+"computers": 1462.0,
+"semis": 5245.0,
+"telecom": 2750.0
+}
+},
+"2021-02": {
+"m": {
+"accessories": 5079.0,
+"computers": 8612.0,
+"semis": 5024.0,
+"telecom": 5263.0
+},
+"src": "2021-03 prev",
+"x": {
+"accessories": 2179.0,
+"computers": 1455.0,
+"semis": 4833.0,
+"telecom": 2699.0
+}
+},
+"2021-03": {
+"m": {
+"accessories": 5308.0,
+"computers": 9213.0,
+"semis": 6270.0,
+"telecom": 5690.0
+},
+"src": "2021-04 prev",
+"x": {
+"accessories": 2357.0,
+"computers": 1599.0,
+"semis": 5246.0,
+"telecom": 2747.0
+}
+},
+"2021-04": {
+"m": {
+"accessories": 5420.0,
+"computers": 8669.0,
+"semis": 5521.0,
+"telecom": 5850.0
+},
+"src": "2021-05 prev",
+"x": {
+"accessories": 2365.0,
+"computers": 1417.0,
+"semis": 5540.0,
+"telecom": 2889.0
+}
+},
+"2021-05": {
+"m": {
+"accessories": 5444.0,
+"computers": 7383.0,
+"semis": 5944.0,
+"telecom": 5272.0
+},
+"src": "2021-06 prev",
+"x": {
+"accessories": 2384.0,
+"computers": 1500.0,
+"semis": 6008.0,
+"telecom": 2936.0
+}
+},
+"2021-06": {
+"m": {
+"accessories": 5765.0,
+"computers": 6856.0,
+"semis": 5917.0,
+"telecom": 5258.0
+},
+"src": "2021-07 prev",
+"x": {
+"accessories": 2507.0,
+"computers": 1373.0,
+"semis": 5790.0,
+"telecom": 2822.0
+}
+},
+"2021-07": {
+"m": {
+"accessories": 5753.0,
+"computers": 8209.0,
+"semis": 5862.0,
+"telecom": 5237.0
+},
+"src": "2021-08 prev",
+"x": {
+"accessories": 2460.0,
+"computers": 1366.0,
+"semis": 5904.0,
+"telecom": 2583.0
+}
+},
+"2021-08": {
+"m": {
+"accessories": 6312.0,
+"computers": 7374.0,
+"semis": 5897.0,
+"telecom": 5068.0
+},
+"src": "2021-09 prev",
+"x": {
+"accessories": 2669.0,
+"computers": 1377.0,
+"semis": 5683.0,
+"telecom": 2745.0
+}
+},
+"2021-09": {
+"m": {
+"accessories": 6406.0,
+"computers": 8575.0,
+"semis": 6018.0,
+"telecom": 5305.0
+},
+"src": "2021-10 prev",
+"x": {
+"accessories": 2444.0,
+"computers": 1378.0,
+"semis": 5356.0,
+"telecom": 2612.0
+}
+},
+"2021-10": {
+"m": {
+"accessories": 6289.0,
+"computers": 8770.0,
+"semis": 5435.0,
+"telecom": 5612.0
+},
+"src": "2021-11 prev",
+"x": {
+"accessories": 2441.0,
+"computers": 1582.0,
+"semis": 5630.0,
+"telecom": 2805.0
+}
+},
+"2021-11": {
+"m": {
+"accessories": 6037.0,
+"computers": 8541.0,
+"semis": 6110.0,
+"telecom": 5822.0
+},
+"src": "2021-12 prev",
+"x": {
+"accessories": 2568.0,
+"computers": 1475.0,
+"semis": 5457.0,
+"telecom": 2531.0
+}
+},
+"2021-12": {
+"m": {
+"accessories": 6443.0,
+"computers": 9022.0,
+"semis": 6438.0,
+"telecom": 6398.0
+},
+"src": "2022-01 prev",
+"x": {
+"accessories": 2503.0,
+"computers": 1478.0,
+"semis": 5576.0,
+"telecom": 2546.0
+}
+},
+"2022-01": {
+"m": {
+"accessories": 6658.0,
+"computers": 9161.0,
+"semis": 5881.0,
+"telecom": 6738.0
+},
+"src": "2022-02 prev",
+"x": {
+"accessories": 2523.0,
+"computers": 1544.0,
+"semis": 5693.0,
+"telecom": 2741.0
+}
+},
+"2022-02": {
+"m": {
+"accessories": 6189.0,
+"computers": 9255.0,
+"semis": 6399.0,
+"telecom": 5964.0
+},
+"src": "2022-03 prev",
+"x": {
+"accessories": 2509.0,
+"computers": 1599.0,
+"semis": 5493.0,
+"telecom": 2831.0
+}
+},
+"2022-03": {
+"m": {
+"accessories": 7592.0,
+"computers": 10514.0,
+"semis": 6350.0,
+"telecom": 6376.0
+},
+"src": "2022-04 prev",
+"x": {
+"accessories": 2465.0,
+"computers": 1471.0,
+"semis": 5728.0,
+"telecom": 2794.0
+}
+},
+"2022-04": {
+"m": {
+"accessories": 7020.0,
+"computers": 8581.0,
+"semis": 6671.0,
+"telecom": 6589.0
+},
+"src": "2022-05 prev",
+"x": {
+"accessories": 2702.0,
+"computers": 1509.0,
+"semis": 5478.0,
+"telecom": 2756.0
+}
+},
+"2022-05": {
+"m": {
+"accessories": 6666.0,
+"computers": 7417.0,
+"semis": 6492.0,
+"telecom": 6246.0
+},
+"src": "2022-06 prev",
+"x": {
+"accessories": 2428.0,
+"computers": 1538.0,
+"semis": 5487.0,
+"telecom": 2848.0
+}
+},
+"2022-06": {
+"m": {
+"accessories": 6768.0,
+"computers": 8826.0,
+"semis": 6810.0,
+"telecom": 6254.0
+},
+"src": "2022-07 prev",
+"x": {
+"accessories": 2331.0,
+"computers": 1430.0,
+"semis": 5537.0,
+"telecom": 2535.0
+}
+},
+"2022-07": {
+"m": {
+"accessories": 6669.0,
+"computers": 9259.0,
+"semis": 6364.0,
+"telecom": 6668.0
+},
+"src": "2022-08 prev",
+"x": {
+"accessories": 2725.0,
+"computers": 1639.0,
+"semis": 5579.0,
+"telecom": 2884.0
+}
+},
+"2022-08": {
+"m": {
+"accessories": 6368.0,
+"computers": 9542.0,
+"semis": 5816.0,
+"telecom": 6645.0
+},
+"src": "2022-09 prev",
+"x": {
+"accessories": 2649.0,
+"computers": 1485.0,
+"semis": 5275.0,
+"telecom": 2598.0
+}
+},
+"2022-09": {
+"m": {
+"accessories": 6152.0,
+"computers": 8811.0,
+"semis": 6872.0,
+"telecom": 7307.0
+},
+"src": "2022-10 prev",
+"x": {
+"accessories": 2779.0,
+"computers": 1643.0,
+"semis": 5658.0,
+"telecom": 3189.0
+}
+},
+"2022-10": {
+"m": {
+"accessories": 6199.0,
+"computers": 8223.0,
+"semis": 6758.0,
+"telecom": 7327.0
+},
+"src": "2022-11 prev",
+"x": {
+"accessories": 2991.0,
+"computers": 1601.0,
+"semis": 5609.0,
+"telecom": 3195.0
+}
+},
+"2022-11": {
+"m": {
+"accessories": 6046.0,
+"computers": 7051.0,
+"semis": 6674.0,
+"telecom": 6608.0
+},
+"src": "2022-12 prev",
+"x": {
+"accessories": 2747.0,
+"computers": 1568.0,
+"semis": 5581.0,
+"telecom": 2939.0
+}
+},
+"2022-12": {
+"m": {
+"accessories": 5393.0,
+"computers": 7382.0,
+"semis": 6417.0,
+"telecom": 6116.0
+},
+"src": "2023-01 prev",
+"x": {
+"accessories": 2600.0,
+"computers": 1393.0,
+"semis": 5204.0,
+"telecom": 3226.0
+}
+},
+"2023-01": {
+"m": {
+"accessories": 4921.0,
+"computers": 7047.0,
+"semis": 6594.0,
+"telecom": 6792.0
+},
+"src": "2023-02 prev",
+"x": {
+"accessories": 2541.0,
+"computers": 1552.0,
+"semis": 5095.0,
+"telecom": 3503.0
+}
+},
+"2023-02": {
+"m": {
+"accessories": 5446.0,
+"computers": 7785.0,
+"semis": 6723.0,
+"telecom": 6983.0
+},
+"src": "2023-03 prev",
+"x": {
+"accessories": 2365.0,
+"computers": 1744.0,
+"semis": 4788.0,
+"telecom": 3248.0
+}
+},
+"2023-03": {
+"m": {
+"accessories": 5467.0,
+"computers": 7401.0,
+"semis": 6136.0,
+"telecom": 6776.0
+},
+"src": "2023-04 prev",
+"x": {
+"accessories": 2559.0,
+"computers": 1555.0,
+"semis": 4781.0,
+"telecom": 3436.0
+}
+},
+"2023-04": {
+"m": {
+"accessories": 5208.0,
+"computers": 7026.0,
+"semis": 5907.0,
+"telecom": 6563.0
+},
+"src": "2023-05 prev",
+"x": {
+"accessories": 2472.0,
+"computers": 1606.0,
+"semis": 4362.0,
+"telecom": 3140.0
+}
+},
+"2023-05": {
+"m": {
+"accessories": 5458.0,
+"computers": 8332.0,
+"semis": 5788.0,
+"telecom": 6405.0
+},
+"src": "2023-06 prev",
+"x": {
+"accessories": 2329.0,
+"computers": 1590.0,
+"semis": 4618.0,
+"telecom": 3002.0
+}
+},
+"2023-06": {
+"m": {
+"accessories": 5379.0,
+"computers": 6760.0,
+"semis": 5717.0,
+"telecom": 6356.0
+},
+"src": "2023-07 prev",
+"x": {
+"accessories": 2331.0,
+"computers": 1708.0,
+"semis": 4693.0,
+"telecom": 3269.0
+}
+},
+"2023-07": {
+"m": {
+"accessories": 5407.0,
+"computers": 7049.0,
+"semis": 6494.0,
+"telecom": 6320.0
+},
+"src": "2023-08 prev",
+"x": {
+"accessories": 2218.0,
+"computers": 1662.0,
+"semis": 4494.0,
+"telecom": 3564.0
+}
+},
+"2023-08": {
+"m": {
+"accessories": 5644.0,
+"computers": 7075.0,
+"semis": 5778.0,
+"telecom": 6290.0
+},
+"src": "2023-09 prev",
+"x": {
+"accessories": 2672.0,
+"computers": 1698.0,
+"semis": 4764.0,
+"telecom": 3228.0
+}
+},
+"2023-09": {
+"m": {
+"accessories": 6072.0,
+"computers": 7307.0,
+"semis": 5871.0,
+"telecom": 6211.0
+},
+"src": "2023-10 prev",
+"x": {
+"accessories": 2324.0,
+"computers": 1499.0,
+"semis": 5144.0,
+"telecom": 3080.0
+}
+},
+"2023-10": {
+"m": {
+"accessories": 6165.0,
+"computers": 8011.0,
+"semis": 5965.0,
+"telecom": 6335.0
+},
+"src": "2023-11 prev",
+"x": {
+"accessories": 2219.0,
+"computers": 1675.0,
+"semis": 5006.0,
+"telecom": 3508.0
+}
+},
+"2023-11": {
+"m": {
+"accessories": 6306.0,
+"computers": 7811.0,
+"semis": 5863.0,
+"telecom": 6270.0
+},
+"src": "2023-12 prev",
+"x": {
+"accessories": 2362.0,
+"computers": 1763.0,
+"semis": 4633.0,
+"telecom": 3090.0
+}
+},
+"2023-12": {
+"m": {
+"accessories": 5666.0,
+"computers": 7127.0,
+"semis": 5949.0,
+"telecom": 6446.0
+},
+"src": "2024-01 prev",
+"x": {
+"accessories": 2773.0,
+"computers": 1740.0,
+"semis": 4732.0,
+"telecom": 3225.0
+}
+},
+"2024-01": {
+"m": {
+"accessories": 6436.0,
+"computers": 7737.0,
+"semis": 6526.0,
+"telecom": 6743.0
+},
+"src": "2024-02 prev",
+"x": {
+"accessories": 2624.0,
+"computers": 1616.0,
+"semis": 4848.0,
+"telecom": 3502.0
+}
+},
+"2024-02": {
+"m": {
+"accessories": 5901.0,
+"computers": 9345.0,
+"semis": 5989.0,
+"telecom": 7138.0
+},
+"src": "2024-03 prev",
+"x": {
+"accessories": 2876.0,
+"computers": 1953.0,
+"semis": 4669.0,
+"telecom": 3273.0
+}
+},
+"2024-03": {
+"m": {
+"accessories": 6881.0,
+"computers": 9138.0,
+"semis": 6192.0,
+"telecom": 6245.0
+},
+"src": "2024-04 prev",
+"x": {
+"accessories": 3152.0,
+"computers": 1937.0,
+"semis": 4492.0,
+"telecom": 3371.0
+}
+},
+"2024-04": {
+"m": {
+"accessories": 7866.0,
+"computers": 9732.0,
+"semis": 6671.0,
+"telecom": 6978.0
+},
+"src": "2024-05 prev",
+"x": {
+"accessories": 3083.0,
+"computers": 2210.0,
+"semis": 4856.0,
+"telecom": 3357.0
+}
+},
+"2024-05": {
+"m": {
+"accessories": 7863.0,
+"computers": 9893.0,
+"semis": 6752.0,
+"telecom": 6713.0
+},
+"src": "2024-06 prev",
+"x": {
+"accessories": 3287.0,
+"computers": 2391.0,
+"semis": 5018.0,
+"telecom": 3236.0
+}
+},
+"2024-06": {
+"m": {
+"accessories": 8015.0,
+"computers": 10230.0,
+"semis": 7386.0,
+"telecom": 7258.0
+},
+"src": "2024-07 prev",
+"x": {
+"accessories": 3305.0,
+"computers": 2998.0,
+"semis": 5354.0,
+"telecom": 3281.0
+}
+},
+"2024-07": {
+"m": {
+"accessories": 10376.0,
+"computers": 10076.0,
+"semis": 7280.0,
+"telecom": 7256.0
+},
+"src": "2024-08 prev",
+"x": {
+"accessories": 3822.0,
+"computers": 2304.0,
+"semis": 7029.0,
+"telecom": 3381.0
+}
+},
+"2024-08": {
+"m": {
+"accessories": 9131.0,
+"computers": 11050.0,
+"semis": 6972.0,
+"telecom": 7010.0
+},
+"src": "2024-09 prev",
+"x": {
+"accessories": 4203.0,
+"computers": 2562.0,
+"semis": 6270.0,
+"telecom": 3879.0
+}
+},
+"2024-09": {
+"m": {
+"accessories": 8756.0,
+"computers": 12069.0,
+"semis": 7760.0,
+"telecom": 7469.0
+},
+"src": "2024-10 prev",
+"x": {
+"accessories": 4380.0,
+"computers": 2447.0,
+"semis": 5652.0,
+"telecom": 3449.0
+}
+},
+"2024-10": {
+"m": {
+"accessories": 9456.0,
+"computers": 8343.0,
+"semis": 6131.0,
+"telecom": 7512.0
+},
+"src": "2024-11 prev",
+"x": {
+"accessories": 3142.0,
+"computers": 2659.0,
+"semis": 5591.0,
+"telecom": 3339.0
+}
+},
+"2024-11": {
+"m": {
+"accessories": 9100.0,
+"computers": 8836.0,
+"semis": 7323.0,
+"telecom": 7037.0
+},
+"src": "2024-12 prev",
+"x": {
+"accessories": 3252.0,
+"computers": 2908.0,
+"semis": 5548.0,
+"telecom": 3576.0
+}
+},
+"2024-12": {
+"m": {
+"accessories": 9998.0,
+"computers": 10025.0,
+"semis": 7099.0,
+"telecom": 7157.0
+},
+"src": "2025-01 prev",
+"x": {
+"accessories": 3188.0,
+"computers": 1998.0,
+"semis": 5507.0,
+"telecom": 3418.0
+}
+},
+"2025-01": {
+"m": {
+"accessories": 11207.0,
+"computers": 12992.0,
+"semis": 6272.0,
+"telecom": 8277.0
+},
+"src": "2025-02 prev",
+"x": {
+"accessories": 3316.0,
+"computers": 2514.0,
+"semis": 6210.0,
+"telecom": 3584.0
+}
+},
+"2025-02": {
+"m": {
+"accessories": 11157.0,
+"computers": 13647.0,
+"semis": 6176.0,
+"telecom": 8449.0
+},
+"src": "2025-03 prev",
+"x": {
+"accessories": 4192.0,
+"computers": 2424.0,
+"semis": 5954.0,
+"telecom": 3721.0
+}
+},
+"2025-03": {
+"m": {
+"accessories": 13275.0,
+"computers": 13547.0,
+"semis": 6735.0,
+"telecom": 9095.0
+},
+"src": "2025-04 prev",
+"x": {
+"accessories": 4919.0,
+"computers": 2458.0,
+"semis": 5688.0,
+"telecom": 3795.0
+}
+},
+"2025-04": {
+"m": {
+"accessories": 13281.0,
+"computers": 13638.0,
+"semis": 5943.0,
+"telecom": 9324.0
+},
+"src": "2025-05 prev",
+"x": {
+"accessories": 4575.0,
+"computers": 3431.0,
+"semis": 5979.0,
+"telecom": 4261.0
+}
+},
+"2025-05": {
+"m": {
+"accessories": 10526.0,
+"computers": 18049.0,
+"semis": 6048.0,
+"telecom": 9556.0
+},
+"src": "2025-06 prev",
+"x": {
+"accessories": 5343.0,
+"computers": 3851.0,
+"semis": 5368.0,
+"telecom": 3836.0
+}
+},
+"2025-06": {
+"m": {
+"accessories": 10590.0,
+"computers": 17962.0,
+"semis": 6442.0,
+"telecom": 9324.0
+},
+"src": "2025-07 prev",
+"x": {
+"accessories": 4127.0,
+"computers": 3847.0,
+"semis": 5684.0,
+"telecom": 3755.0
+}
+},
+"2025-07": {
+"m": {
+"accessories": 10728.0,
+"computers": 19426.0,
+"semis": 5625.0,
+"telecom": 10246.0
+},
+"src": "2025-08 prev",
+"x": {
+"accessories": 4986.0,
+"computers": 4148.0,
+"semis": 5180.0,
+"telecom": 3869.0
+}
+},
+"2025-08": {
+"m": {
+"accessories": 9446.0,
+"computers": 21705.0,
+"semis": 5216.0,
+"telecom": 9159.0
+},
+"src": "2025-09 prev",
+"x": {
+"accessories": 4353.0,
+"computers": 6431.0,
+"semis": 5611.0,
+"telecom": 3751.0
+}
+},
+"2025-09": {
+"m": {
+"accessories": 11147.0,
+"computers": 17110.0,
+"semis": 5679.0,
+"telecom": 8853.0
+},
+"src": "2025-10 prev",
+"x": {
+"accessories": 4551.0,
+"computers": 4123.0,
+"semis": 5244.0,
+"telecom": 3759.0
+}
+},
+"2025-10": {
+"m": {
+"accessories": 14843.0,
+"computers": 18238.0,
+"semis": 5773.0,
+"telecom": 10717.0
+},
+"src": "2025-11 prev",
+"x": {
+"accessories": 4374.0,
+"computers": 3192.0,
+"semis": 5228.0,
+"telecom": 4090.0
+}
+},
+"2025-11": {
+"m": {
+"accessories": 11791.0,
+"computers": 25019.0,
+"semis": 7696.0,
+"telecom": 10048.0
+},
+"src": "2025-12 prev",
+"x": {
+"accessories": 5553.0,
+"computers": 3967.0,
+"semis": 5469.0,
+"telecom": 4195.0
+}
+},
+"2025-12": {
+"m": {
+"accessories": 15208.0,
+"computers": 24316.0,
+"semis": 8201.0,
+"telecom": 11388.0
+},
+"src": "2026-01 prev",
+"x": {
+"accessories": 5698.0,
+"computers": 4446.0,
+"semis": 6382.0,
+"telecom": 3949.0
+}
+},
+"2026-01": {
+"m": {
+"accessories": 14640.0,
+"computers": 28245.0,
+"semis": 8495.0,
+"telecom": 12703.0
+},
+"src": "2026-02 prev",
+"x": {
+"accessories": 7296.0,
+"computers": 7061.0,
+"semis": 6735.0,
+"telecom": 3855.0
+}
+},
+"2026-02": {
+"m": {
+"accessories": 16138.0,
+"computers": 33604.0,
+"semis": 9633.0,
+"telecom": 12176.0
+},
+"src": "2026-03 prev",
+"x": {
+"accessories": 6564.0,
+"computers": 3840.0,
+"semis": 8308.0,
+"telecom": 4576.0
+}
+},
+"2026-03": {
+"m": {
+"accessories": 17569.0,
+"computers": 31992.0,
+"semis": 9125.0,
+"telecom": 12659.0
+},
+"src": "2026-04 prev",
+"x": {
+"accessories": 6985.0,
+"computers": 4946.0,
+"semis": 7329.0,
+"telecom": 4158.0
+}
+},
+"2026-04": {
+"m": {
+"accessories": 18160.0,
+"computers": 34171.0,
+"semis": 10869.0,
+"telecom": 14246.0
+},
+"src": "2026-05 prev",
+"x": {
+"accessories": 7879.0,
+"computers": 7428.0,
+"semis": 6946.0,
+"telecom": 4084.0
+}
+},
+"2026-05": {
+"m": {
+"accessories": 19410.0,
+"computers": 30739.0,
+"semis": 11894.0,
+"telecom": 13874.0
+},
+"src": "2026-06 prev",
+"x": {
+"accessories": 5862.0,
+"computers": 5310.0,
+"semis": 6709.0,
+"telecom": 4505.0
+}
+},
+"2026-06": {
+"m": {
+"accessories": 20146.0,
+"computers": 27708.0,
+"semis": 11833.0,
+"telecom": 14973.0
+},
+"src": "2026-07 prev",
+"x": {
+"accessories": 6119.0,
+"computers": 4245.0,
+"semis": 6649.0,
+"telecom": 4641.0
+}
+},
+"2026-07": {
+"m": {
+"accessories": 26792.0,
+"computers": 34600.0,
+"semis": 13041.0,
+"telecom": 15329.0
+},
+"src": "2026-08 prev",
+"x": {
+"accessories": 6345.0,
+"computers": 4586.0,
+"semis": 6831.0,
+"telecom": 4509.0
+}
+},
+"2026-08": {
+"m": {
+"accessories": 25197.0,
+"computers": 34166.0,
+"semis": 15429.0,
+"telecom": 15986.0
+},
+"src": "2026-09 prev",
+"x": {
+"accessories": 7234.0,
+"computers": 5507.0,
+"semis": 7797.0,
+"telecom": 4655.0
+}
+},
+"2026-09": {
+"m": {
+"accessories": 30911.0,
+"computers": 41757.0,
+"semis": 14268.0,
+"telecom": 16134.0
+},
+"src": "2026-10 prev",
+"x": {
+"accessories": 8046.0,
+"computers": 6784.0,
+"semis": 7984.0,
+"telecom": 4980.0
+}
+},
+"2026-10": {
+"m": {
+"accessories": 37706.0,
+"computers": 43014.0,
+"semis": 16456.0,
+"telecom": 17646.0
+},
+"src": "2026-10 cur",
+"x": {
+"accessories": 8694.0,
+"computers": 7519.0,
+"semis": 8135.0,
+"telecom": 4901.0
+}
+}
+}
+}

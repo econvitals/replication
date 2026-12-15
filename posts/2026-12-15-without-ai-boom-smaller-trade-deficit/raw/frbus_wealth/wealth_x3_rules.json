@@ -1,0 +1,304 @@
+[
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "mcap",
+   "fed": "actual",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.057573,
+    0.010324,
+    0.00184,
+    0.000326
+   ],
+   "stock_converged": true
+  },
+  "secs": 82.2,
+  "tradebal": 1.1174365220153837,
+  "exports": 0.16036376254361073,
+  "imports": -0.9570727594717733,
+  "dollar": -1.0859066763587093,
+  "gdp": -0.8405818936908763,
+  "ffr": 0.0,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "mcap",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.076583,
+    0.01829,
+    0.004349,
+    0.001027,
+    0.000242
+   ],
+   "stock_converged": true
+  },
+  "secs": 109.2,
+  "tradebal": 1.1080512075132083,
+  "exports": 0.18471423329262038,
+  "imports": -0.9233369742205889,
+  "dollar": -1.4946853072911992,
+  "gdp": -0.4241504507076425,
+  "ffr": -0.36597760510153615,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "mcap",
+   "fed": "balanced",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.080982,
+    0.020958,
+    0.005341,
+    0.001354,
+    0.000343
+   ],
+   "stock_converged": true
+  },
+  "secs": 109.3,
+  "tradebal": 1.0979357458812442,
+  "exports": 0.1956443974479042,
+  "imports": -0.9022913484333408,
+  "dollar": -1.7244905066896685,
+  "gdp": -0.20307395593291608,
+  "ffr": -0.5118046380249406,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "mcap",
+   "fed": "taylor93",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.069566,
+    0.015722,
+    0.003485,
+    0.00077,
+    0.00017
+   ],
+   "stock_converged": true
+  },
+  "secs": 109.1,
+  "tradebal": 1.099224083029225,
+  "exports": 0.17875296441702085,
+  "imports": -0.9204711186122049,
+  "dollar": -1.4268277949644286,
+  "gdp": -0.3145501356386915,
+  "ffr": -0.5515664255007776,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "mcap",
+   "fed": "firstdiff",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.089277,
+    0.024579,
+    0.006652,
+    0.001791,
+    0.000481
+   ],
+   "stock_converged": true
+  },
+  "secs": 82.9,
+  "tradebal": 1.099991352144026,
+  "exports": 0.21007554219479965,
+  "imports": -0.8899158099492279,
+  "dollar": -1.9584586729485156,
+  "gdp": -0.1521797485136145,
+  "ffr": -0.390741627470608,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.05767,
+    0.001606,
+    4.3e-05
+   ],
+   "stock_converged": true
+  },
+  "secs": 2.8,
+  "tradebal": 1.1851808802331536,
+  "exports": 0.09433365541464707,
+  "imports": -1.090847224818507,
+  "dollar": 0.9654942211011264,
+  "gdp": -1.5287200139238122,
+  "ffr": 0.0,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.05835,
+    0.00423,
+    0.000241
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.1,
+  "tradebal": 1.122034989954044,
+  "exports": 0.12228450428763733,
+  "imports": -0.9997504856664085,
+  "dollar": -0.28627364090190915,
+  "gdp": -1.2122287974404362,
+  "ffr": -0.6854428560700833,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.080718,
+    0.014854,
+    0.002426,
+    0.000331
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.2,
+  "tradebal": 1.093450932992198,
+  "exports": 0.14244647838293112,
+  "imports": -0.9510044546092686,
+  "dollar": -0.8903306593816515,
+  "gdp": -0.9456121195875355,
+  "ffr": -0.9457963784837045,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.040908,
+    0.003626,
+    0.000325
+   ],
+   "stock_converged": true
+  },
+  "secs": 2.9,
+  "tradebal": 1.1271709488278756,
+  "exports": 0.1232692387272755,
+  "imports": -1.003901710100602,
+  "dollar": -0.20589743586241957,
+  "gdp": -1.182129826812502,
+  "ffr": -0.6090743310002278,
+  "wealth": 3.0
+ },
+ {
+  "job": {
+   "case": "2 wealth x3",
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.405697,
+    0.117432,
+    0.032693,
+    0.007579,
+    0.00129,
+    0.000155
+   ],
+   "stock_converged": true
+  },
+  "secs": 2.8,
+  "tradebal": 1.0531481637131714,
+  "exports": 0.16270108921940954,
+  "imports": -0.8904470744937628,
+  "dollar": -1.5710293774807556,
+  "gdp": -0.7179552368907549,
+  "ffr": -1.2804517977757162,
+  "wealth": 3.0
+ }
+]

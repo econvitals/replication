@@ -1,0 +1,14 @@
+{
+ "source": "Census Bureau international trade API, exports by HS commodity (7108 + 7115), January\u2013September 2026, fetched 2026-12-15",
+ "total_bn": 88.627805309,
+ "by_country_bn": {
+  "Switzerland": 40.150187087,
+  "United Kingdom": 20.924619381,
+  "Hong Kong": 13.100615848,
+  "Singapore": 3.451079828,
+  "India": 2.305836281,
+  "Canada": 2.103155492,
+  "United Arab Emirates": 1.660899492,
+  "Italy": 1.125109562
+ }
+}

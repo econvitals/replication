@@ -1,0 +1,844 @@
+[
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.018961,
+    0.000583,
+    2e-05
+   ],
+   "stock_converged": true
+  },
+  "secs": 4.3,
+  "tradebal": 0.7475838378220603,
+  "exports": 0.12801552549449546,
+  "imports": -0.6195683123275657,
+  "dollar": 0.7527648122790979,
+  "gdp": -1.1382846632986239,
+  "ffr": 0.0
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.018322,
+    0.000599,
+    2e-05
+   ],
+   "stock_converged": true
+  },
+  "secs": 4.1,
+  "tradebal": 0.7326907996603861,
+  "exports": 0.14543090859632635,
+  "imports": -0.5872598910640612,
+  "dollar": 0.0,
+  "gdp": -1.1253020991747815,
+  "ffr": 0.0
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.019062,
+    0.001649,
+    0.000112
+   ],
+   "stock_converged": true
+  },
+  "secs": 4.3,
+  "tradebal": 0.6656618117982521,
+  "exports": 0.14603485961152352,
+  "imports": -0.5196269521867295,
+  "dollar": -0.5041333184452249,
+  "gdp": -0.8321901577117244,
+  "ffr": -0.7501777752733071
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.019534,
+    0.001708,
+    0.000116
+   ],
+   "stock_converged": true
+  },
+  "secs": 4.2,
+  "tradebal": 0.6644570211020788,
+  "exports": 0.11855698370419177,
+  "imports": -0.5459000373978883,
+  "dollar": 0.0,
+  "gdp": -0.8643739045340807,
+  "ffr": -0.7640796924125306
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.026738,
+    0.00561,
+    0.001107,
+    0.000184
+   ],
+   "stock_converged": true
+  },
+  "secs": 4.3,
+  "tradebal": 0.5705801217020926,
+  "exports": 0.1617196693507109,
+  "imports": -0.4088604523513831,
+  "dollar": -1.1938793241174823,
+  "gdp": -0.3939404738017127,
+  "ffr": -0.9249255052253159
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.028627,
+    0.006491,
+    0.001328,
+    0.00023
+   ],
+   "stock_converged": true
+  },
+  "secs": 4.4,
+  "tradebal": 0.5565907434378382,
+  "exports": 0.0800013938770423,
+  "imports": -0.4765893495607963,
+  "dollar": 0.0,
+  "gdp": -0.47330323496268534,
+  "ffr": -1.0161463725549253
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.014029,
+    0.001462,
+    0.00016
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.3,
+  "tradebal": 0.5876372780928122,
+  "exports": 0.15369982245449107,
+  "imports": -0.4339374556383226,
+  "dollar": -0.90390536437888,
+  "gdp": -0.5027792115818497,
+  "ffr": -0.7810331231625005
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.014493,
+    0.00155,
+    0.000173
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.3,
+  "tradebal": 0.5796601881286133,
+  "exports": 0.08897615115661672,
+  "imports": -0.4906840369719987,
+  "dollar": 0.0,
+  "gdp": -0.5736228177282624,
+  "ffr": -0.8257626559206317
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.037891,
+    0.012214,
+    0.003399,
+    0.000704,
+    0.000103
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.5,
+  "tradebal": 0.5515642155438433,
+  "exports": 0.1715959358523834,
+  "imports": -0.3799682796914616,
+  "dollar": -2.183727033167223,
+  "gdp": -0.36979106099148673,
+  "ffr": -1.7531220236205314
+ },
+ {
+  "job": {
+   "case": 3,
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": true,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.043349,
+    0.015218,
+    0.004245,
+    0.000852,
+    0.000121
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.5,
+  "tradebal": 0.5594977890537715,
+  "exports": 0.07710961599323696,
+  "imports": -0.48238817306053566,
+  "dollar": 0.0,
+  "gdp": -0.45078082536202563,
+  "ffr": -1.8748113719276478
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.018679,
+    0.000586,
+    2e-05
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.3,
+  "tradebal": 1.0030425203073106,
+  "exports": 0.03970538523365619,
+  "imports": -0.9633371350736564,
+  "dollar": 0.5443940372172366,
+  "gdp": -0.6901372039253562,
+  "ffr": 0.0
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.018257,
+    0.000601,
+    2e-05
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.2,
+  "tradebal": 0.9951548026636802,
+  "exports": 0.0568699813156505,
+  "imports": -0.9382848213480314,
+  "dollar": 0.0,
+  "gdp": -0.6710443571153394,
+  "ffr": 0.0
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.018737,
+    0.001584,
+    0.000106
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.3,
+  "tradebal": 0.9720418510127297,
+  "exports": 0.04978606054647017,
+  "imports": -0.9222557904662606,
+  "dollar": 0.01488586003076294,
+  "gdp": -0.542807666506521,
+  "ffr": -0.29045665559294215
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.019311,
+    0.00166,
+    0.000111
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.2,
+  "tradebal": 0.9660325066198703,
+  "exports": 0.04552528967320354,
+  "imports": -0.920507216946668,
+  "dollar": 0.0,
+  "gdp": -0.5497291716114164,
+  "ffr": -0.29628929727493114
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.025344,
+    0.005264,
+    0.000996,
+    0.00016
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.4,
+  "tradebal": 0.9566751006256048,
+  "exports": 0.05712284727268013,
+  "imports": -0.8995522533529261,
+  "dollar": -0.26670043621248957,
+  "gdp": -0.4229231798257997,
+  "ffr": -0.42227241295527024
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.027466,
+    0.006152,
+    0.001211,
+    0.000204
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.3,
+  "tradebal": 0.9439136004184348,
+  "exports": 0.03652814964707455,
+  "imports": -0.9073854507713618,
+  "dollar": 0.0,
+  "gdp": -0.44411093726781276,
+  "ffr": -0.4491890361361344
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.013065,
+    0.001335,
+    0.00014
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.2,
+  "tradebal": 0.9734626552226215,
+  "exports": 0.050224341773709234,
+  "imports": -0.9232383134489138,
+  "dollar": 0.03188299600882516,
+  "gdp": -0.5286751827392725,
+  "ffr": -0.27113473457610526
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.013665,
+    0.001461,
+    0.000154
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.2,
+  "tradebal": 0.9644912602973131,
+  "exports": 0.04474380648511911,
+  "imports": -0.9197474538121954,
+  "dollar": 0.0,
+  "gdp": -0.5371600831647005,
+  "ffr": -0.27759081410511816
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.036173,
+    0.011336,
+    0.003098,
+    0.000627,
+    8.9e-05
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.5,
+  "tradebal": 0.9391066122069827,
+  "exports": 0.06412054677890448,
+  "imports": -0.8749860654280788,
+  "dollar": -0.513856023457615,
+  "gdp": -0.32556869847237085,
+  "ffr": -0.5342931717010805
+ },
+ {
+  "job": {
+   "case": 2,
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": true,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.041733,
+    0.01428,
+    0.003897,
+    0.000761,
+    0.000104
+   ],
+   "stock_converged": true
+  },
+  "secs": 3.3,
+  "tradebal": 0.9220986411494415,
+  "exports": 0.02854911656282925,
+  "imports": -0.893549524586612,
+  "dollar": 0.0,
+  "gdp": -0.35699627087114977,
+  "ffr": -0.6034513576136825
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 0.1,
+  "tradebal": 0.9158974404102961,
+  "exports": 0.01412933589434573,
+  "imports": -0.9017681045159508,
+  "dollar": 0.33928883599908904,
+  "gdp": -0.28742808041079354,
+  "ffr": 0.0
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": true,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 0.1,
+  "tradebal": 0.9100617374028226,
+  "exports": 0.023957634146877165,
+  "imports": -0.8861041032559468,
+  "dollar": 0.0,
+  "gdp": -0.277185078670424,
+  "ffr": 0.0
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.9,
+  "tradebal": 0.9009557936403715,
+  "exports": 0.015572180196924043,
+  "imports": -0.8853836134434481,
+  "dollar": 0.15882436957334414,
+  "gdp": -0.22323149697922226,
+  "ffr": -0.10083183468913222
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": true,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.8,
+  "tradebal": 0.8961475125737719,
+  "exports": 0.01863749734923263,
+  "imports": -0.8775100152245408,
+  "dollar": 0.0,
+  "gdp": -0.2206610954409327,
+  "ffr": -0.10138758913659673
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.8,
+  "tradebal": 0.8919785957773438,
+  "exports": 0.016796836284017996,
+  "imports": -0.8751817594933264,
+  "dollar": 0.030457449716451517,
+  "gdp": -0.174242511216031,
+  "ffr": -0.1732466994057149
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "balanced",
+   "fixfx": true,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.9,
+  "tradebal": 0.886407559598538,
+  "exports": 0.014712281498887,
+  "imports": -0.871695278099652,
+  "dollar": 0.0,
+  "gdp": -0.17531734385826114,
+  "ffr": -0.17551298827349746
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 0.1,
+  "tradebal": 0.900507376496822,
+  "exports": 0.01578291665534337,
+  "imports": -0.8847244598414802,
+  "dollar": 0.14372907240364588,
+  "gdp": -0.216646740981515,
+  "ffr": -0.10975931731025756
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "taylor93",
+   "fixfx": true,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 0.1,
+  "tradebal": 0.8953449270441022,
+  "exports": 0.01823774416770559,
+  "imports": -0.8771071828763978,
+  "dollar": 0.0,
+  "gdp": -0.21475897263145693,
+  "ffr": -0.10901313502537031
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.3,
+  "tradebal": 0.8854089954895183,
+  "exports": 0.017396043906617347,
+  "imports": -0.8680129515829021,
+  "dollar": -0.006720114892100337,
+  "gdp": -0.14004024285287167,
+  "ffr": -0.18002055835997396
+ },
+ {
+  "job": {
+   "case": 1,
+   "exp": "var",
+   "fed": "firstdiff",
+   "fixfx": true,
+   "stock": false,
+   "tariffs": false,
+   "capital_price": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.3,
+  "tradebal": 0.8777246378840022,
+  "exports": 0.011694947665547536,
+  "imports": -0.8660296902184553,
+  "dollar": 0.0,
+  "gdp": -0.1419824584786585,
+  "ffr": -0.1910395452300726
+ },
+ {
+  "job": {
+   "case": "2 on tariff model",
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": true,
+   "tariffs": false,
+   "capital_price": true
+  },
+  "ok": true,
+  "info": {
+   "stock_iterations": [
+    0.117841,
+    0.018895,
+    0.001611,
+    0.000108
+   ],
+   "stock_converged": true
+  },
+  "secs": 0.5,
+  "tradebal": 0.9723809091595094,
+  "exports": 0.05025089857897432,
+  "imports": -0.9221300105805366,
+  "dollar": 0.016001087986565004,
+  "gdp": -0.5411341573884084,
+  "ffr": -0.28994053190435204
+ },
+ {
+  "job": {
+   "case": "tariffs only",
+   "exp": "var",
+   "fed": "inertial",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": true,
+   "capital_price": true,
+   "dc": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.3,
+  "tradebal": -0.3148302255335171,
+  "exports": 0.09615747690592909,
+  "imports": 0.4109877024394451,
+  "dollar": -0.5190599971884943,
+  "gdp": -0.28265397310609136,
+  "ffr": -0.4566217055775305
+ },
+ {
+  "job": {
+   "case": "tariffs only",
+   "exp": "var",
+   "fed": "actual",
+   "fixfx": false,
+   "stock": false,
+   "tariffs": true,
+   "capital_price": true,
+   "dc": false
+  },
+  "ok": true,
+  "info": {},
+  "secs": 2.3,
+  "tradebal": -0.26053575127924056,
+  "exports": 0.09024535042137849,
+  "imports": 0.35078110170061727,
+  "dollar": 0.20456647233897396,
+  "gdp": -0.44421733720490336,
+  "ffr": 0.0
+ }
+]

@@ -1,0 +1,1610 @@
+{
+ "actual": 2.7162206908598794,
+ "methods": {
+  "static": {
+   "label": "Static, all else equal",
+   "combos": [
+    {
+     "base": "2015–19 average",
+     "definition": "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+     "excess": 1.4711800000000002,
+     "deficit": 1.2450406908598792
+    },
+    {
+     "base": "2015–19 average",
+     "definition": "Excluding telecommunications equipment",
+     "excess": 1.2654480243625397,
+     "deficit": 1.4507726664973397
+    },
+    {
+     "base": "2015–19 average",
+     "definition": "Computers and accessories only",
+     "excess": 1.1311636911638465,
+     "deficit": 1.5850569996960329
+    },
+    {
+     "base": "2017–19 average",
+     "definition": "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+     "excess": 1.4562,
+     "deficit": 1.2600206908598794
+    },
+    {
+     "base": "2017–19 average",
+     "definition": "Excluding telecommunications equipment",
+     "excess": 1.2551043374516369,
+     "deficit": 1.4611163534082425
+    },
+    {
+     "base": "2017–19 average",
+     "definition": "Computers and accessories only",
+     "excess": 1.1200196701029512,
+     "deficit": 1.5962010207569282
+    },
+    {
+     "base": "2019",
+     "definition": "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+     "excess": 1.5412000000000001,
+     "deficit": 1.1750206908598793
+    },
+    {
+     "base": "2019",
+     "definition": "Excluding telecommunications equipment",
+     "excess": 1.2982817986032988,
+     "deficit": 1.4179388922565805
+    },
+    {
+     "base": "2019",
+     "definition": "Computers and accessories only",
+     "excess": 1.156493562523912,
+     "deficit": 1.5597271283359673
+    },
+    {
+     "base": "2022",
+     "definition": "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+     "excess": 1.3435000000000001,
+     "deficit": 1.3727206908598792
+    },
+    {
+     "base": "2022",
+     "definition": "Excluding telecommunications equipment",
+     "excess": 1.1506990932688401,
+     "deficit": 1.5655215975910393
+    },
+    {
+     "base": "2022",
+     "definition": "Computers and accessories only",
+     "excess": 1.0320206140948103,
+     "deficit": 1.684200076765069
+    },
+    {
+     "base": "2023–24 average",
+     "definition": "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+     "excess": 1.4126500000000002,
+     "deficit": 1.3035706908598792
+    },
+    {
+     "base": "2023–24 average",
+     "definition": "Excluding telecommunications equipment",
+     "excess": 1.1941652039757649,
+     "deficit": 1.5220554868841145
+    },
+    {
+     "base": "2023–24 average",
+     "definition": "Computers and accessories only",
+     "excess": 1.0904387093914734,
+     "deficit": 1.625781981468406
+    }
+   ],
+   "default": {
+    "base": "2015–19 average",
+    "definition": "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+    "excess": 1.4711800000000002,
+    "deficit": 1.2450406908598792
+   },
+   "dials": {
+    "base": [
+     "2015–19 average",
+     "2017–19 average",
+     "2019",
+     "2022",
+     "2023–24 average"
+    ],
+    "definition": [
+     "Four lines (computers, accessories and parts, semiconductors, telecommunications equipment)",
+     "Excluding telecommunications equipment",
+     "Computers and accessories only"
+    ]
+   }
+  },
+  "trade": {
+   "label": "Exports and imports",
+   "combos": [
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0,
+     "elasticity": "less responsive",
+     "deficit": 1.0718122781566801
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 0.9511969043657672
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0,
+     "elasticity": "more responsive",
+     "deficit": 0.6945768608176004
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0.6,
+     "elasticity": "less responsive",
+     "deficit": 1.0038099432780534
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0.6,
+     "elasticity": "central",
+     "deficit": 0.8831945694871404
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0.6,
+     "elasticity": "more responsive",
+     "deficit": 0.6265745259389736
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 1,
+     "elasticity": "less responsive",
+     "deficit": 0.9584750533589688
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 1,
+     "elasticity": "central",
+     "deficit": 0.8378596795680557
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 1,
+     "elasticity": "more responsive",
+     "deficit": 0.5812396360198889
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 2,
+     "elasticity": "less responsive",
+     "deficit": 0.8451378285612572
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 0.7245224547703443
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 2,
+     "elasticity": "more responsive",
+     "deficit": 0.46790241122217746
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 0,
+     "elasticity": "less responsive",
+     "deficit": 1.1584264845082797
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 1.0981187976128233
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 0,
+     "elasticity": "more responsive",
+     "deficit": 0.9698087758387398
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 0.6,
+     "elasticity": "less responsive",
+     "deficit": 1.0904241496296527
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 0.6,
+     "elasticity": "central",
+     "deficit": 1.0301164627341963
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 0.6,
+     "elasticity": "more responsive",
+     "deficit": 0.901806440960113
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 1,
+     "elasticity": "less responsive",
+     "deficit": 1.0450892597105683
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 1,
+     "elasticity": "central",
+     "deficit": 0.9847815728151117
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 1,
+     "elasticity": "more responsive",
+     "deficit": 0.8564715510410283
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 2,
+     "elasticity": "less responsive",
+     "deficit": 0.9317520349128567
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 0.8714443480174003
+    },
+    {
+     "dollar_change_pct": -2,
+     "income_gap_pct": 2,
+     "elasticity": "more responsive",
+     "deficit": 0.7431343262433169
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0,
+     "elasticity": "less responsive",
+     "deficit": 1.2450406908598792
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 1.2450406908598792
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0,
+     "elasticity": "more responsive",
+     "deficit": 1.2450406908598792
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0.6,
+     "elasticity": "less responsive",
+     "deficit": 1.1770383559812523
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0.6,
+     "elasticity": "central",
+     "deficit": 1.1770383559812523
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0.6,
+     "elasticity": "more responsive",
+     "deficit": 1.1770383559812523
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 1,
+     "elasticity": "less responsive",
+     "deficit": 1.1317034660621679
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 1,
+     "elasticity": "central",
+     "deficit": 1.1317034660621679
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 1,
+     "elasticity": "more responsive",
+     "deficit": 1.1317034660621679
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 2,
+     "elasticity": "less responsive",
+     "deficit": 1.0183662412644563
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 1.0183662412644563
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 2,
+     "elasticity": "more responsive",
+     "deficit": 1.0183662412644563
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 0,
+     "elasticity": "less responsive",
+     "deficit": 1.3316548972114788
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 1.3919625841069352
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 0,
+     "elasticity": "more responsive",
+     "deficit": 1.5202726058810185
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 0.6,
+     "elasticity": "less responsive",
+     "deficit": 1.2636525623328518
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 0.6,
+     "elasticity": "central",
+     "deficit": 1.3239602492283085
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 0.6,
+     "elasticity": "more responsive",
+     "deficit": 1.4522702710023918
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 1,
+     "elasticity": "less responsive",
+     "deficit": 1.2183176724137672
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 1,
+     "elasticity": "central",
+     "deficit": 1.2786253593092238
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 1,
+     "elasticity": "more responsive",
+     "deficit": 1.4069353810833072
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 2,
+     "elasticity": "less responsive",
+     "deficit": 1.1049804476160558
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 1.1652881345115123
+    },
+    {
+     "dollar_change_pct": 2,
+     "income_gap_pct": 2,
+     "elasticity": "more responsive",
+     "deficit": 1.2935981562855958
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0,
+     "elasticity": "less responsive",
+     "deficit": 1.4182691035630783
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 1.5388844773539914
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0,
+     "elasticity": "more responsive",
+     "deficit": 1.795504520902158
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0.6,
+     "elasticity": "less responsive",
+     "deficit": 1.3502667686844514
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0.6,
+     "elasticity": "central",
+     "deficit": 1.4708821424753644
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0.6,
+     "elasticity": "more responsive",
+     "deficit": 1.7275021860235311
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 1,
+     "elasticity": "less responsive",
+     "deficit": 1.3049318787653668
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 1,
+     "elasticity": "central",
+     "deficit": 1.4255472525562798
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 1,
+     "elasticity": "more responsive",
+     "deficit": 1.6821672961044465
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 2,
+     "elasticity": "less responsive",
+     "deficit": 1.1915946539676554
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 1.3122100277585682
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 2,
+     "elasticity": "more responsive",
+     "deficit": 1.5688300713067351
+    }
+   ],
+   "range_combos": [
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 0.9511969043657672
+    },
+    {
+     "dollar_change_pct": -4,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 0.7245224547703443
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 1.2450406908598792
+    },
+    {
+     "dollar_change_pct": 0,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 1.0183662412644563
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 0,
+     "elasticity": "central",
+     "deficit": 1.5388844773539914
+    },
+    {
+     "dollar_change_pct": 4,
+     "income_gap_pct": 2,
+     "elasticity": "central",
+     "deficit": 1.3122100277585682
+    }
+   ],
+   "default": {
+    "dollar_change_pct": 4,
+    "income_gap_pct": 0,
+    "elasticity": "central",
+    "deficit": 1.5388844773539914
+   },
+   "per_pct_dollar": {
+    "less responsive": 0.04330710317579976,
+    "central": 0.073460946623528,
+    "more responsive": 0.1376159575105697
+   },
+   "income_import_share": 0.11333722479771147
+  },
+  "si": {
+   "label": "Saving and investment",
+   "combos": [
+    {
+     "wealth_cents": 1,
+     "business_offset": true,
+     "crowd_in": 0,
+     "dS": 0.0,
+     "dI": -0.9370631921148131,
+     "dSI": 0.9370631921148131,
+     "deficit": 1.7791574987450662
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": true,
+     "crowd_in": 0.15,
+     "dS": 0.0,
+     "dI": -0.8132693027019258,
+     "dSI": 0.8132693027019258,
+     "deficit": 1.9029513881579536
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": true,
+     "crowd_in": 0.3,
+     "dS": 0.0,
+     "dI": -0.6897690863716548,
+     "dSI": 0.6897690863716548,
+     "deficit": 2.0264516044882246
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": false,
+     "crowd_in": 0,
+     "dS": 0.19886,
+     "dI": -0.9370631921148131,
+     "dSI": 1.1359231921148132,
+     "deficit": 1.5802974987450662
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": false,
+     "crowd_in": 0.15,
+     "dS": 0.19886,
+     "dI": -0.8132693027019258,
+     "dSI": 1.0121293027019258,
+     "deficit": 1.7040913881579536
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": false,
+     "crowd_in": 0.3,
+     "dS": 0.19886,
+     "dI": -0.6897690863716548,
+     "dSI": 0.8886290863716548,
+     "deficit": 1.8275916044882246
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": true,
+     "crowd_in": 0,
+     "dS": 0.39771999999999996,
+     "dI": -0.9370631921148131,
+     "dSI": 1.3347831921148132,
+     "deficit": 1.3814374987450662
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": true,
+     "crowd_in": 0.15,
+     "dS": 0.39771999999999996,
+     "dI": -0.8132693027019258,
+     "dSI": 1.2109893027019258,
+     "deficit": 1.5052313881579535
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": true,
+     "crowd_in": 0.3,
+     "dS": 0.39771999999999996,
+     "dI": -0.6897690863716548,
+     "dSI": 1.0874890863716549,
+     "deficit": 1.6287316044882245
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": false,
+     "crowd_in": 0,
+     "dS": 0.59658,
+     "dI": -0.9370631921148131,
+     "dSI": 1.533643192114813,
+     "deficit": 1.1825774987450663
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": false,
+     "crowd_in": 0.15,
+     "dS": 0.59658,
+     "dI": -0.8132693027019258,
+     "dSI": 1.4098493027019257,
+     "deficit": 1.3063713881579537
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": false,
+     "crowd_in": 0.3,
+     "dS": 0.59658,
+     "dI": -0.6897690863716548,
+     "dSI": 1.2863490863716547,
+     "deficit": 1.4298716044882247
+    }
+   ],
+   "range_combos": [
+    {
+     "wealth_cents": 1,
+     "business_offset": true,
+     "crowd_in": 0,
+     "dS": 0.0,
+     "dI": -0.9370631921148131,
+     "dSI": 0.9370631921148131,
+     "deficit": 1.7791574987450662
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": true,
+     "crowd_in": 0.15,
+     "dS": 0.0,
+     "dI": -0.8132693027019258,
+     "dSI": 0.8132693027019258,
+     "deficit": 1.9029513881579536
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": true,
+     "crowd_in": 0.3,
+     "dS": 0.0,
+     "dI": -0.6897690863716548,
+     "dSI": 0.6897690863716548,
+     "deficit": 2.0264516044882246
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": false,
+     "crowd_in": 0,
+     "dS": 0.19886,
+     "dI": -0.9370631921148131,
+     "dSI": 1.1359231921148132,
+     "deficit": 1.5802974987450662
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": false,
+     "crowd_in": 0.15,
+     "dS": 0.19886,
+     "dI": -0.8132693027019258,
+     "dSI": 1.0121293027019258,
+     "deficit": 1.7040913881579536
+    },
+    {
+     "wealth_cents": 1,
+     "business_offset": false,
+     "crowd_in": 0.3,
+     "dS": 0.19886,
+     "dI": -0.6897690863716548,
+     "dSI": 0.8886290863716548,
+     "deficit": 1.8275916044882246
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": true,
+     "crowd_in": 0,
+     "dS": 0.39771999999999996,
+     "dI": -0.9370631921148131,
+     "dSI": 1.3347831921148132,
+     "deficit": 1.3814374987450662
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": true,
+     "crowd_in": 0.15,
+     "dS": 0.39771999999999996,
+     "dI": -0.8132693027019258,
+     "dSI": 1.2109893027019258,
+     "deficit": 1.5052313881579535
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": true,
+     "crowd_in": 0.3,
+     "dS": 0.39771999999999996,
+     "dI": -0.6897690863716548,
+     "dSI": 1.0874890863716549,
+     "deficit": 1.6287316044882245
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": false,
+     "crowd_in": 0,
+     "dS": 0.59658,
+     "dI": -0.9370631921148131,
+     "dSI": 1.533643192114813,
+     "deficit": 1.1825774987450663
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": false,
+     "crowd_in": 0.15,
+     "dS": 0.59658,
+     "dI": -0.8132693027019258,
+     "dSI": 1.4098493027019257,
+     "deficit": 1.3063713881579537
+    },
+    {
+     "wealth_cents": 3,
+     "business_offset": false,
+     "crowd_in": 0.3,
+     "dS": 0.59658,
+     "dI": -0.6897690863716548,
+     "dSI": 1.2863490863716547,
+     "deficit": 1.4298716044882247
+    }
+   ],
+   "business_offset": 0.19886,
+   "default": {
+    "wealth_cents": 1,
+    "business_offset": true,
+    "crowd_in": 0.15,
+    "dS": 0.0,
+    "dI": -0.8132693027019258,
+    "dSI": 0.8132693027019258,
+    "deficit": 1.9029513881579536
+   },
+   "dc_invest_excess_vs_2015_19": 0.9883500000000001,
+   "dc_invest_2015_19": 1.23665,
+   "dc_invest_2026": 2.225,
+   "H": 19.886
+  },
+  "global": {
+   "label": "Global trade balance",
+   "combos": [
+    {
+     "china": "included",
+     "period": "estimated through 2026",
+     "ai_rise_pp": 1.81195,
+     "us_share": 0.5,
+     "deficit": 1.8102456908598794
+    },
+    {
+     "china": "included",
+     "period": "estimated through 2026",
+     "ai_rise_pp": 1.81195,
+     "us_share": 0.75,
+     "deficit": 1.3572581908598793
+    },
+    {
+     "china": "included",
+     "period": "estimated through 2026",
+     "ai_rise_pp": 1.81195,
+     "us_share": 1.0,
+     "deficit": 0.9042706908598794
+    },
+    {
+     "china": "excluded",
+     "period": "estimated through 2026",
+     "ai_rise_pp": 1.64967,
+     "us_share": 0.5,
+     "deficit": 1.8913856908598794
+    },
+    {
+     "china": "excluded",
+     "period": "estimated through 2026",
+     "ai_rise_pp": 1.64967,
+     "us_share": 0.75,
+     "deficit": 1.4789681908598795
+    },
+    {
+     "china": "excluded",
+     "period": "estimated through 2026",
+     "ai_rise_pp": 1.64967,
+     "us_share": 1.0,
+     "deficit": 1.0665506908598794
+    }
+   ],
+   "rise": {
+    "included|measured through 2025": 0.86655,
+    "excluded|measured through 2025": 0.7042700000000001,
+    "included|estimated through 2026": 1.81195,
+    "excluded|estimated through 2026": 1.64967
+   },
+   "tk_2026_jump": 0.9453999999999999,
+   "default": {
+    "china": "included",
+    "period": "estimated through 2026",
+    "ai_rise_pp": 1.81195,
+    "us_share": 0.75,
+    "deficit": 1.3572581908598793
+   }
+  },
+  "frbus": {
+   "label": "FRB/US",
+   "combos": [
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar free, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.0030425203073106,
+     "deficit": 1.7131781705525688
+    },
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar fixed, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9951548026636802,
+     "deficit": 1.721065888196199
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar free, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9720418510127297,
+     "deficit": 1.7441788398471498
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar fixed, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9660325066198703,
+     "deficit": 1.750188184240009
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar free, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9566751006256048,
+     "deficit": 1.7595455902342745
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar fixed, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9439136004184348,
+     "deficit": 1.7723070904414446
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar free, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9734626552226215,
+     "deficit": 1.7427580356372578
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar fixed, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9644912602973131,
+     "deficit": 1.7517294305625661
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar free, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9391066122069827,
+     "deficit": 1.7771140786528967
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar fixed, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9220986411494415,
+     "deficit": 1.7941220497104378
+    },
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar free, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.947293145305976,
+     "deficit": 1.7689275455539035
+    },
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar fixed, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9475314902017665,
+     "deficit": 1.768689200658113
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar free, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9466395167919132,
+     "deficit": 1.7695811740679663
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar fixed, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9170118221880625,
+     "deficit": 1.7992088686718168
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar free, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9410202209391265,
+     "deficit": 1.7752004699207529
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar fixed, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.8954979869654213,
+     "deficit": 1.8207227038944582
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar free, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9396091575824483,
+     "deficit": 1.776611533277431
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar fixed, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9137639448265683,
+     "deficit": 1.802456746033311
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar free, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9424360708100633,
+     "deficit": 1.773784620049816
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar fixed, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.8809728564749238,
+     "deficit": 1.8352478343849556
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar free, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.1174365220153837,
+     "deficit": 1.5987841688444957
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar free, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.1080512075132083,
+     "deficit": 1.608169483346671
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar free, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.0979357458812442,
+     "deficit": 1.6182849449786352
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar free, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.099224083029225,
+     "deficit": 1.6169966078306544
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar free, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.099991352144026,
+     "deficit": 1.6162293387158533
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar free, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.1851808802331536,
+     "deficit": 1.5310398106267258
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar free, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.122034989954044,
+     "deficit": 1.5941857009058353
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar free, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.093450932992198,
+     "deficit": 1.6227697578676814
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar free, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.1271709488278756,
+     "deficit": 1.5890497420320038
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar free, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.0531481637131714,
+     "deficit": 1.663072527146708
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar fixed, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 1.1014000538950677,
+     "deficit": 1.6148206369648117
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar fixed, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 1.0195101937666446,
+     "deficit": 1.6967104970932347
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar fixed, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9738094841607602,
+     "deficit": 1.7424112066991193
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar fixed, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 1.0132691412874981,
+     "deficit": 1.7029515495723813
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar fixed, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.944021937241429,
+     "deficit": 1.7721987536184503
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar fixed, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.1734157637382783,
+     "deficit": 1.542804927121601
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar fixed, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.1133375131539014,
+     "deficit": 1.602883177705978
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar fixed, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.0655251223110185,
+     "deficit": 1.650695568548861
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar fixed, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.1101727480393058,
+     "deficit": 1.6060479428205736
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar fixed, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.016572606967357,
+     "deficit": 1.6996480838925223
+    }
+   ],
+   "range_combos": [
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar free, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.0030425203073106,
+     "deficit": 1.7131781705525688
+    },
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar fixed, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9951548026636802,
+     "deficit": 1.721065888196199
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar free, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9720418510127297,
+     "deficit": 1.7441788398471498
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar fixed, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9660325066198703,
+     "deficit": 1.750188184240009
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar free, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9566751006256048,
+     "deficit": 1.7595455902342745
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar fixed, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9439136004184348,
+     "deficit": 1.7723070904414446
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar free, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9734626552226215,
+     "deficit": 1.7427580356372578
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar fixed, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9644912602973131,
+     "deficit": 1.7517294305625661
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar free, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 0.9391066122069827,
+     "deficit": 1.7771140786528967
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar fixed, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 0.9220986411494415,
+     "deficit": 1.7941220497104378
+    },
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar free, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.947293145305976,
+     "deficit": 1.7689275455539035
+    },
+    {
+     "source": "Base",
+     "run": "Fed on its actual path, dollar fixed, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9475314902017665,
+     "deficit": 1.768689200658113
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar free, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9466395167919132,
+     "deficit": 1.7695811740679663
+    },
+    {
+     "source": "Base",
+     "run": "inertial rule, dollar fixed, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9170118221880625,
+     "deficit": 1.7992088686718168
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar free, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9410202209391265,
+     "deficit": 1.7752004699207529
+    },
+    {
+     "source": "Base",
+     "run": "balanced-approach rule, dollar fixed, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.8954979869654213,
+     "deficit": 1.8207227038944582
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar free, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9396091575824483,
+     "deficit": 1.776611533277431
+    },
+    {
+     "source": "Base",
+     "run": "Taylor (1993) rule, dollar fixed, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9137639448265683,
+     "deficit": 1.802456746033311
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar free, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 0.9424360708100633,
+     "deficit": 1.773784620049816
+    },
+    {
+     "source": "Base",
+     "run": "first-difference rule, dollar fixed, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.8809728564749238,
+     "deficit": 1.8352478343849556
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar free, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.1174365220153837,
+     "deficit": 1.5987841688444957
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar free, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.1080512075132083,
+     "deficit": 1.608169483346671
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar free, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.0979357458812442,
+     "deficit": 1.6182849449786352
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar free, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.099224083029225,
+     "deficit": 1.6169966078306544
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar free, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "free",
+     "effect": 1.099991352144026,
+     "deficit": 1.6162293387158533
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar free, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.1851808802331536,
+     "deficit": 1.5310398106267258
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar free, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.122034989954044,
+     "deficit": 1.5941857009058353
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar free, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.093450932992198,
+     "deficit": 1.6227697578676814
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar free, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.1271709488278756,
+     "deficit": 1.5890497420320038
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar free, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "free",
+     "effect": 1.0531481637131714,
+     "deficit": 1.663072527146708
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar fixed, forward-looking",
+     "fed": "actual",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 1.1014000538950677,
+     "deficit": 1.6148206369648117
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar fixed, forward-looking",
+     "fed": "inertial",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 1.0195101937666446,
+     "deficit": 1.6967104970932347
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar fixed, forward-looking",
+     "fed": "balanced",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.9738094841607602,
+     "deficit": 1.7424112066991193
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar fixed, forward-looking",
+     "fed": "taylor93",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 1.0132691412874981,
+     "deficit": 1.7029515495723813
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar fixed, forward-looking",
+     "fed": "firstdiff",
+     "expectations": "forward-looking",
+     "dollar": "fixed",
+     "effect": 0.944021937241429,
+     "deficit": 1.7721987536184503
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Fed on its actual path, dollar fixed, backward-looking",
+     "fed": "actual",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.1734157637382783,
+     "deficit": 1.542804927121601
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "inertial rule, dollar fixed, backward-looking",
+     "fed": "inertial",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.1133375131539014,
+     "deficit": 1.602883177705978
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "balanced-approach rule, dollar fixed, backward-looking",
+     "fed": "balanced",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.0655251223110185,
+     "deficit": 1.650695568548861
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "Taylor (1993) rule, dollar fixed, backward-looking",
+     "fed": "taylor93",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.1101727480393058,
+     "deficit": 1.6060479428205736
+    },
+    {
+     "source": "Larger wealth effect",
+     "run": "first-difference rule, dollar fixed, backward-looking",
+     "fed": "firstdiff",
+     "expectations": "backward-looking",
+     "dollar": "fixed",
+     "effect": 1.016572606967357,
+     "deficit": 1.6996480838925223
+    }
+   ],
+   "default": {
+    "source": "Base",
+    "run": "inertial rule, dollar free, backward-looking",
+    "fed": "inertial",
+    "expectations": "backward-looking",
+    "dollar": "free",
+    "effect": 0.9720418510127297,
+    "deficit": 1.7441788398471498
+   },
+   "import_share_note": {
+    "50 percent imported": 1.9623506908598793,
+    "85 percent imported": 1.6636806908598794
+   }
+  }
+ },
+ "summary": {
+  "static": {
+   "label": "Static, all else equal",
+   "min": 1.1750206908598793,
+   "max": 1.684200076765069,
+   "default": 1.2450406908598792,
+   "n": 15
+  },
+  "trade": {
+   "label": "Exports and imports",
+   "min": 0.7245224547703443,
+   "max": 1.5388844773539914,
+   "default": 1.5388844773539914,
+   "n": 6
+  },
+  "si": {
+   "label": "Saving and investment",
+   "min": 1.1825774987450663,
+   "max": 2.0264516044882246,
+   "default": 1.9029513881579536,
+   "n": 12
+  },
+  "global": {
+   "label": "Global trade balance",
+   "min": 0.9042706908598794,
+   "max": 1.8913856908598794,
+   "default": 1.3572581908598793,
+   "n": 6
+  },
+  "frbus": {
+   "label": "FRB/US",
+   "min": 1.5310398106267258,
+   "max": 1.8352478343849556,
+   "default": 1.7441788398471498,
+   "n": 40
+  }
+ }
+}

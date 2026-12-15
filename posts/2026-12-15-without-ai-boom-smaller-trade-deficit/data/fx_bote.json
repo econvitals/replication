@@ -1,0 +1,37 @@
+{
+ "X_nonDC": 10.928165131114183,
+ "M_nonDC": 11.333722479771147,
+ "X": 11.808832308783728,
+ "M": 14.034027728917314,
+ "target_pp": 1.3435318252921231,
+ "cases": {
+  "more responsive": {
+   "eps_x": 1.0,
+   "eps_m": 1.5,
+   "passthrough": 0.5,
+   "dNX_per_10pct": 1.376159575105697,
+   "exports_part": 1.0928165131114183,
+   "imports_part": 0.28334306199427867,
+   "needed_appreciation_pct": 9.762907220908101
+  },
+  "central": {
+   "eps_x": 0.75,
+   "eps_m": 0.75,
+   "passthrough": 0.3,
+   "dNX_per_10pct": 0.73460946623528,
+   "exports_part": 0.8196123848335637,
+   "imports_part": -0.08500291859828361,
+   "needed_appreciation_pct": 18.289062243881
+  },
+  "less responsive": {
+   "eps_x": 0.5,
+   "eps_m": 0.5,
+   "passthrough": 0.2,
+   "dNX_per_10pct": 0.43307103175799766,
+   "exports_part": 0.5464082565557091,
+   "imports_part": -0.11333722479771147,
+   "needed_appreciation_pct": 31.023359374517014
+  }
+ },
+ "imf_note": "IMF WEO Oct 2015 ch. 3: 10% real effective depreciation \u2192 ~1.5% of GDP rise in real net exports on average (economies far more open than the U.S.)."
+}
