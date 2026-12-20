@@ -1,12 +1,14 @@
 """U.S. Fiscal Explorer — rebuilds the baseline budget the Explorer starts from
 (econvitals.org/tools/fiscal-explorer/), plus four worked examples of the arithmetic on top:
-the fiscal gap, the interest-rate dial, the Productivity scenarios tab's four lines and a plan
-put together on the Budget options tab.
+the fiscal gap, the interest-rate dial, the Productivity scenarios tab's four lines, a plan
+put together on the Budget options tab, and the comparison with an earlier CBO forecast.
 
     python replicate.py      # needs FRED_API_KEY; writes output/baseline.csv, fiscal_gap.csv,
                              # rate_scenario.csv, productivity_scenarios.csv,
-                             # productivity_summary.csv, budget_options_plan.csv and
-                             # budget_options_summary.csv
+                             # productivity_summary.csv, budget_options_plan.csv,
+                             # budget_options_summary.csv and forecast_comparison.csv
+    python replicate.py --page FILE   # also hold section 7 to a built page on disk (its
+                                      # fingerprint.json beside it), before that page is live
 
 The baseline is federal revenues, outlays, net interest, the deficit and debt held by the public,
 fiscal years 1901-2056, in billions of dollars and as a percent of GDP:
@@ -428,7 +430,94 @@ print(f"\nBudget options, a plan of {len(PLAN)}: ${policy:,.0f} billion of savin
 print(opt_summary.round(2).to_string())
 
 
-# ---------------------------------------------------------------- 7. self-check against the live page
+# ---------------------------------------------------------------- 7. worked example: an earlier CBO forecast
+# The Explorer's "Compare with an earlier CBO forecast" menu: one of CBO's earlier long-term
+# forecasts is drawn beside the lines, and with the delta dial on every line is measured from
+# it instead of from the baseline,
+#     delta[v][y] = line[v][y] - CBO's published forecast[v][y], percent of GDP,
+# in each year the forecast covers. The forecasts are CBO's extended baselines as CBO published
+# them (inputs/cbo_earlier_forecasts.csv: a share of the GDP CBO expected at the time, one per
+# year from September 2013 to January 2025; CBO's file and cells are named on every row). It
+# applies to nine variables: debt, the deficit, the primary deficit, revenues, outlays, primary
+# outlays, net interest, Social Security and Medicare.
+#
+# Two lines here, against CBO's January 2025 forecast: CBO's February 2026 baseline (sections 1
+# and 2; Social Security and Medicare are the Explorer's copy of CBO's baseline, the table
+# section 5 reads, from 2026), and that baseline with the expiring tax cuts extended (the
+# current-policy alternative of section 5, at full strength and nothing else). The alternative
+# changes revenues only; the debt it adds pays CBO's average interest rate on the debt,
+#     extra debt[y] = extra debt[y-1] x (1 + r[y]) + (outlays added - revenues lost)[y],
+# with GDP unchanged. CBO's own February 2026 extended baseline (cbo_2026_02 in the same file)
+# is used only to check that CBO's published shares and the rebuilt baseline agree.
+FORECASTS = pd.read_csv(HERE / "inputs" / "cbo_earlier_forecasts.csv")
+FC = {(k, v): dict(zip(g["fiscal_year"], g["pct_gdp"])) for (k, v), g in FORECASTS.groupby(["forecast", "variable"])}
+COMPARE, OWN = "cbo_2025_01", "cbo_2026_02"
+CMP_VARS = ["debt_held_public", "deficit", "primary_deficit", "revenues_total", "outlays_total",
+            "primary_outlays", "net_interest", "social_security", "medicare_net"]
+base_bn = {"debt_held_public": b["debt"], "deficit": b["deficit"], "primary_deficit": b["primary_deficit"],
+           "revenues_total": b["revenues"], "outlays_total": b["outlays"],
+           "primary_outlays": b["outlays"] - b["net_interest"], "net_interest": b["net_interest"],
+           "social_security": comp["baseline_social_security"], "medicare_net": comp["baseline_medicare"]}
+# CBO prints the extended baseline's primary deficit and noninterest outlays as shares of GDP of
+# their own, rounded to three decimals like the rest, so for 2037-2056 the deficit less net
+# interest misses them by up to 0.001 point. The Explorer takes CBO's printed shares; so does this.
+for v, col, sign in (("primary_deficit", "primary_deficit_neg_pct", -1), ("primary_outlays", "noninterest_outlays_pct", 1)):
+    base_bn[v] = base_bn[v].copy()
+    base_bn[v].loc[2037:2056] = sign * lt[col] / 100 * gdp.loc[2037:2056]
+base_bn = {v: s.dropna() for v, s in base_bn.items()}
+TAX = "extend_expiring_tax_cuts"
+change = {v: {} for v in CMP_VARS}
+extra = 0.0
+for y in SIM:                                     # nothing changes before fiscal 2027 (2026 is closed)
+    lost, added = -alts.loc[y, f"{TAX}_revenues"], alts.loc[y, f"{TAX}_outlays"]
+    interest = rates.loc[y, "interest_rate_pct"] * extra
+    extra += added + lost + interest
+    for v, x in (("revenues_total", -lost), ("outlays_total", added + interest), ("primary_outlays", added),
+                 ("net_interest", interest), ("deficit", added + lost + interest),
+                 ("primary_deficit", added + lost), ("debt_held_public", extra),
+                 ("social_security", 0.0), ("medicare_net", 0.0)):
+        change[v][y] = x
+
+
+def comparison(key, start=2024, end=END):
+    """Both lines, the forecast and each line's delta from it, by variable and fiscal year: every
+    year in [start, end] the forecast covers and the rebuild has."""
+    rows = []
+    for v in CMP_VARS:
+        fc, base = FC[(key, v)], base_bn[v]
+        for y in range(start, end + 1):
+            if y not in fc or y not in base.index:
+                continue
+            line_base = 100 * base[y] / gdp[y]
+            line_tax = 100 * (base[y] + change[v].get(y, 0.0)) / gdp[y]
+            rows.append({"forecast": key, "variable": v, "fiscal_year": y, "forecast_pct": fc[y],
+                         "baseline_pct": line_base, "baseline_minus_forecast": line_base - fc[y],
+                         "tax_cuts_pct": line_tax, "tax_cuts_minus_forecast": line_tax - fc[y]})
+    return pd.DataFrame(rows)
+
+
+cmp = comparison(COMPARE)
+save(cmp.set_index("forecast"), HERE, "forecast_comparison")
+# CBO's published February 2026 extended baseline against the rebuild, 2027-2056: debt, revenues,
+# net interest, Social Security and Medicare (the deficit and outlays are left out on purpose: CBO's
+# extended-baseline tables omit the shifts in payment timing its ten-year tables include, so in
+# 2028-29 and 2033-35 they differ by up to 0.4 percent of GDP for that reason alone).
+own = comparison(OWN, start=2027)
+own = own[own["variable"].isin(["debt_held_public", "revenues_total", "net_interest", "social_security", "medicare_net"])]
+own_worst = own["baseline_minus_forecast"].abs().max()
+debt = cmp[cmp["variable"] == "debt_held_public"].set_index("fiscal_year")
+last_fc = int(debt.index.max())
+print(f"\nCompared with CBO's January 2025 forecast (debt held by the public, percent of GDP; the forecast "
+      f"ends in {last_fc}):")
+for y in (2035, last_fc):
+    print(f"  {y}: CBO's baseline {debt.loc[y, 'baseline_pct']:.1f} against {debt.loc[y, 'forecast_pct']:.1f}, "
+          f"a delta of {debt.loc[y, 'baseline_minus_forecast']:+.1f}; with the expiring tax cuts extended "
+          f"{debt.loc[y, 'tax_cuts_pct']:.1f}, a delta of {debt.loc[y, 'tax_cuts_minus_forecast']:+.1f}")
+print(f"CBO's own published February 2026 extended baseline against the rebuild ({len(own)} numbers, 2027-2056): "
+      f"largest difference {own_worst:.4f} point of GDP (CBO prints three decimals)")
+
+
+# ---------------------------------------------------------------- 8. self-check against the live page
 def worst_of(diffs, expected=None):
     """The largest absolute difference in `diffs`, or infinity when a comparison cannot stand: a
     value that is missing or not a finite number on either side, or fewer comparisons than
@@ -624,4 +713,96 @@ def check_options_record(rec):
     return 1 if worst > 0.0005 or worst_bn > 0.002 or not verdicts else 0
 
 
-sys.exit(check_live_page())
+RECORD = json.loads((HERE / "inputs" / "explorer_compare_record_2026-02.json").read_text())
+
+
+def check_compare_record():
+    """Section 7 against the record of what the Explorer's own engine gives with a forecast to
+    compare with (inputs/explorer_compare_record_2026-02.json): every line of both lines' levels
+    and deltas, for nine variables, against CBO's January 2025 and September 2013 forecasts, and
+    the forecast line the engine draws against CBO's published numbers. Needs no network: the
+    record says which engine and data it came from, and check_compare_page says whether the
+    live page runs them."""
+    d, drawn, n_drawn = [], [], 0
+    try:
+        for name, spec in RECORD["specs"].items():
+            key, delta = spec["compare"], spec["delta"]
+            ours = comparison(key, spec["start"], spec["end"]).set_index(["variable", "fiscal_year"])
+            for L in RECORD["results"][name]:
+                v, pts = L["varKey"], L["pts"]
+                if L["cmp"]:
+                    if not delta:   # the forecast as the engine draws it, against CBO's published numbers
+                        fc = FC[(key, v)]
+                        drawn += [pts.get(str(y), math.nan) - fc[y] for y in range(spec["start"], spec["end"] + 1) if y in fc]
+                        drawn += [math.nan] * (len(pts) != sum(1 for y in fc if spec["start"] <= y <= spec["end"]))
+                        n_drawn += sum(1 for y in fc if spec["start"] <= y <= spec["end"])
+                    continue
+                col = ("baseline" if L["base"] else "tax_cuts") + ("_minus_forecast" if delta else "_pct")
+                mine = ours.loc[v, col]
+                d += [mine[y] - pts.get(str(y), math.nan) for y in mine.index]
+    except (KeyError, TypeError) as exc:
+        print(f"Earlier CBO forecast: the engine's record is not laid out as expected ({type(exc).__name__}); "
+              "this check needs updating.")
+        return 1
+    n_years = {k: len(comparison(k, 2024, END)) for k in {s["compare"] for s in RECORD["specs"].values()}}
+    expected = sum(2 * n_years[s["compare"]] for s in RECORD["specs"].values())
+    worst, worst_drawn = worst_of(d, expected=expected), worst_of(drawn, expected=n_drawn or None)
+    print(f"Earlier CBO forecast against the record of the Explorer's own engine (engine {RECORD['engine_sha256'][:12]}, "
+          f"data {RECORD['bundle_sha256'][:12]}; both lines, levels and deltas, nine variables, the January 2025 and "
+          f"September 2013 forecasts; {len(d)} numbers): largest difference {worst:.6f} percentage point; the "
+          f"forecast as the engine draws it against CBO's published numbers ({len(drawn)}): {worst_drawn:.6f}")
+    own_ok = worst_of(own["baseline_minus_forecast"], expected=5 * 30) <= 0.051   # CBO's rounding
+    return 1 if worst > 0.0005 or worst_drawn > 1e-9 or not own_ok else 0
+
+
+def check_compare_page():
+    """The page's own copy of CBO's earlier forecasts, and whether it runs the engine the record is
+    of. Three outcomes, so a pass is never claimed for what was not compared: NOT YET LIVE (the
+    page carries no earlier forecasts: nothing to compare, exit status untouched); NOT COMPARED
+    (unreachable, another build, or an engine or data other than the record's: said, and the
+    record is to be re-cut); or compared, failing on any difference. `--page FILE` reads a built
+    page on disk, and the fingerprint.json beside it, instead of the live page."""
+    try:
+        if PAGE_FILE:
+            html, label = Path(PAGE_FILE).read_text(), f"the page at {PAGE_FILE}"
+            rec = json.loads((Path(PAGE_FILE).parent / "fingerprint.json").read_text())
+        else:
+            html, label = get("https://econvitals.org/tools/fiscal-explorer/", timeout=60), "the live page"
+            rec = json.loads(get("https://econvitals.org/tools/fiscal-explorer/fingerprint.json", timeout=60))
+        page, _ = json.JSONDecoder().raw_decode(html[re.search(r"const FISCAL_DATA\s*=\s*", html).end():])
+    except Exception as exc:  # noqa: BLE001 - the check is optional
+        print(f"Earlier CBO forecast on the page: NOT COMPARED, the page could not be read ({type(exc).__name__}).")
+        return 0
+    there = page.get("forecasts")
+    if not there:
+        print(f"Earlier CBO forecast on the page: NOT YET LIVE. {label[0].upper() + label[1:]} does not carry the "
+              "comparison yet, so nothing was compared (this is not a pass).")
+        return 0
+    if page["meta"].get("built") != VINTAGE:
+        print(f"Earlier CBO forecast on the page: NOT COMPARED, {label} was built on {page['meta'].get('built')}.")
+        return 0
+    ours = {k for k in FORECASTS["forecast"].unique() if k != OWN}
+    same_list = set(there["order"]) == ours == set(there["items"])
+    d = []
+    for k in ours & set(there["items"]):
+        ser = there["items"][k]["series"]
+        for v in {v for (kk, v) in FC if kk == k} | set(ser):
+            fc, pg = FC.get((k, v), {}), ser.get(v, {})
+            d += [fc.get(int(y), math.nan) - pg.get(str(y), math.nan) for y in set(map(str, fc)) | set(pg)]
+    worst = worst_of(d, expected=len(FORECASTS) - (FORECASTS["forecast"] == OWN).sum())
+    same_engine = (rec.get("engine_sha256"), rec.get("bundle_sha256")) == (RECORD["engine_sha256"], RECORD["bundle_sha256"])
+    print(f"Earlier CBO forecasts carried by {label} against CBO's published numbers ({len(there['items'])} forecasts, "
+          f"{len(d)} numbers): largest difference {worst:.6f} point of GDP"
+          + ("" if same_list else "; THE TWO DO NOT LIST THE SAME FORECASTS"))
+    if same_engine:
+        print(f"  Its fingerprint names the engine and data the record is of, so the comparison with the "
+              "record above holds for it.")
+    else:
+        print(f"  NOT COMPARED with the engine: {label} runs engine {str(rec.get('engine_sha256'))[:12]} on data "
+              f"{str(rec.get('bundle_sha256'))[:12]}, the record is of {RECORD['engine_sha256'][:12]} on "
+              f"{RECORD['bundle_sha256'][:12]}. Re-cut it: python inputs/cut_inputs.py --compare-record ENGINE_DIR.")
+    return 1 if worst > 1e-9 or not same_list else 0
+
+
+PAGE_FILE = sys.argv[sys.argv.index("--page") + 1] if "--page" in sys.argv else None
+sys.exit(1 if any([check_live_page(), check_compare_record(), check_compare_page()]) else 0)

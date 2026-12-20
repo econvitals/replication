@@ -28,6 +28,12 @@ carries them unchanged, and they are read from its page so that this folder hold
 table the Budget options tab runs on. One convention is the Explorer's and not CBO's: for 24 tax
 options (41 versions) CBO prints a single row, "Decrease (-) in the deficit", and no revenue row;
 the Explorer books the whole of it, sign reversed, as revenue (column cbo_scores says which).
+
+cbo_earlier_forecasts.csv (section 7) is CBO's earlier extended baselines, percent of GDP as CBO
+published them, cut by `python cut_inputs.py --earlier-forecasts TABLE` from a transcription of
+CBO's files that names the file and cells of every value (see earlier_forecasts below).
+explorer_compare_record_2026-02.json is what the Explorer's own engine gives with one of them to
+compare with: `python cut_inputs.py --compare-record ENGINE_DIR` (see compare_record below).
 """
 import json
 import re
@@ -261,9 +267,118 @@ def budget_options(page):
     print("wrote cbo_budget_options_2026-12.csv:", len(out), "versions of", len(opt["list"]), "options")
 
 
+# CBO's earlier long-term forecasts (section 7). The Explorer variable each of CBO's measures is
+# drawn as; the first seven are the headline totals every forecast must carry.
+FORECAST_MEASURES = {
+    "debt_held_by_public": "debt_held_public", "deficit_total": "deficit",
+    "deficit_primary": "primary_deficit", "revenues": "revenues_total",
+    "outlays_total": "outlays_total", "outlays_noninterest": "primary_outlays",
+    "net_interest": "net_interest",
+    "outlays_social_security": "social_security", "outlays_medicare": "medicare_net"}
+HEADLINE = list(FORECAST_MEASURES.values())[:7]
+FIRST_FORECAST, BASELINE_FORECAST, LAST_YEAR = "2013-09", "2026-02", 2056
+
+
+def earlier_forecasts(table: Path):
+    """8. cbo_earlier_forecasts.csv — CBO's earlier extended baselines, percent of GDP as CBO
+    published them, fiscal years: the forecasts the Explorer's "Compare with an earlier CBO
+    forecast" menu offers.
+
+    `table` is a transcription of CBO's files with one row per (publication, measure, year):
+    columns source_org, publication, pub_date, scenario, measure, year, period_basis, basis,
+    value, source_ref (the sheet and column in CBO's file) and doc_url (the file on cbo.gov).
+    Econvitals keeps one (its archive of long-term fiscal projections, data/forecasts.csv); every
+    row it supplies here names the CBO file and cell range it was read from, and the script
+    checks the values against the Explorer's own copy.
+
+    The rule, which is the Explorer's: from CBO's Budget and Economic Outlooks and Long-Term
+    Budget Outlooks (not its volumes of alternative scenarios), the extended baseline on a
+    fiscal-year basis, one forecast per calendar year, the year's FIRST publication that carries
+    all seven headline totals, from CBO's September 2013 long-term outlook (BEA's July 2013
+    revision raised measured GDP about 3 percent, so earlier shares are not comparable) to the
+    one before February 2026, the Explorer's own baseline. That baseline's own extended
+    baseline is kept too (key cbo_2026_02), only to check that CBO's published shares and the
+    Explorer's baseline agree.
+    """
+    raw = pd.read_csv(table, dtype=str)
+    raw = raw[(raw["source_org"] == "CBO") & (raw["scenario"] == "extended baseline")
+              & (raw["period_basis"] == "fiscal") & (raw["basis"] == "pct_gdp")
+              & raw["publication"].str.contains("Budget and Economic Outlook|Long-Term Budget Outlook")
+              & ~raw["publication"].str.contains("Alternative Scenarios")
+              & raw["measure"].isin(FORECAST_MEASURES)].copy()
+    raw["variable"] = raw["measure"].map(FORECAST_MEASURES)
+    raw["ym"] = raw["pub_date"].str[:7]
+    complete = [p for p, g in raw.groupby("pub_date") if set(HEADLINE) <= set(g["variable"])]
+    chosen = {}
+    for pub in sorted(complete):                       # earliest first: the year's first one wins
+        ym = pub[:7]
+        if FIRST_FORECAST <= ym < BASELINE_FORECAST:
+            chosen.setdefault(pub[:4], pub)
+    own = next(p for p in sorted(complete) if p[:7] == BASELINE_FORECAST)
+    keep = raw[raw["pub_date"].isin(list(chosen.values()) + [own])
+               & (raw["year"].astype(int) <= LAST_YEAR)].copy()
+    keep["forecast"] = "cbo_" + keep["ym"].str.replace("-", "_")
+    keep["fiscal_year"] = keep["year"].astype(int)
+    keep = keep.rename(columns={"value": "pct_gdp"})
+    keep = keep.sort_values(["pub_date", "variable", "fiscal_year"], ascending=[False, True, True])
+    keep[["forecast", "pub_date", "publication", "variable", "fiscal_year", "pct_gdp", "source_ref", "doc_url"]] \
+        .to_csv(HERE / "cbo_earlier_forecasts.csv", index=False)
+    print("wrote cbo_earlier_forecasts.csv:", len(keep), "values;", len(chosen), "earlier forecasts",
+          f"({min(chosen.values())} to {max(chosen.values())}) and the baseline's own ({own})")
+
+
+# What the Explorer's engine gives with a forecast to compare with (section 7): two lines (CBO's
+# baseline, and extending the expiring tax cuts) on all nine variables, as levels and as the delta
+# from the forecast.
+RECORD_SPECS = {
+    f"{key}-{kind}": {"variables": ["debt_held_public", "deficit", "primary_deficit", "revenues_total",
+                                    "outlays_total", "primary_outlays", "net_interest",
+                                    "social_security", "medicare_net"],
+                      "start": 2024, "end": 2056, "proj_start": 2026, "transform": "pct_gdp",
+                      "delta": kind == "delta", "baseline": None, "show_diff": False,
+                      "fiscal_gap": {"draw": False}, "timing_shift": False, "compare": key,
+                      "scenarios": [{"fiscal": {"type": "policy", "alts": ["extend_expiring_tax_cuts"]},
+                                     "econ": [], "endog_rate_bp": 0}]}
+    for key, kind in (("cbo_2025_01", "level"), ("cbo_2025_01", "delta"), ("cbo_2013_09", "delta"))}
+
+
+def compare_record(engine_dir: Path):
+    """9. explorer_compare_record_2026-02.json — the numbers the Explorer's reference engine
+    (engine.py, which the page's engine.js reproduces exactly; `engine_dir` holds it and its data
+    bundle, fiscal_data_lr.json) gives for RECORD_SPECS, with the sha256 of the engine block and
+    of the bundle as the page's fingerprint.json records them. The script compares its own
+    section 7 with these numbers, and holds them to the live page only when the page's
+    fingerprint carries the same two hashes."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("engine", engine_dir / "engine.py")
+    engine = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(engine)
+    fp = json.loads((engine_dir / "fingerprint" / "fingerprint.json").read_text())
+    results = {}
+    for name, s in RECORD_SPECS.items():
+        results[name] = [{"label": L["label"], "varKey": L["varKey"], "base": bool(L.get("base")),
+                          "cmp": bool(L.get("cmp")), "scen": bool(L.get("scen")),
+                          "pts": {str(y): v for (y, v, _p) in L["pts"]}} for L in engine.build_lines(s)]
+    rec = {"_about": "What the U.S. Fiscal Explorer's own engine gives with an earlier CBO forecast to "
+                     "compare with: written by inputs/cut_inputs.py --compare-record. Do not edit by hand.",
+           "vintage": engine.bundle()["meta"].get("vintage"),
+           "bundle_built": engine.bundle()["meta"].get("built"),
+           "engine_sha256": fp["engine_sha256"], "bundle_sha256": fp["bundle_sha256"],
+           "specs": RECORD_SPECS, "results": results}
+    (HERE / "explorer_compare_record_2026-02.json").write_text(
+        json.dumps(rec, indent=1, allow_nan=False, ensure_ascii=False) + "\n")
+    print("wrote explorer_compare_record_2026-02.json:", len(results), "specs; engine",
+          fp["engine_sha256"][:12], "bundle", fp["bundle_sha256"][:12])
+
+
 if __name__ == "__main__":
     if "--page" in sys.argv:
         PAGE = sys.argv.pop(sys.argv.index("--page") + 1); sys.argv.remove("--page")
-    if sys.argv[1] != "--explorer-tables":
-        main(Path(sys.argv[1]))
-    explorer_tables()
+    if sys.argv[1] == "--earlier-forecasts":
+        earlier_forecasts(Path(sys.argv[2]))
+    elif sys.argv[1] == "--compare-record":
+        compare_record(Path(sys.argv[2]))
+    else:
+        if sys.argv[1] != "--explorer-tables":
+            main(Path(sys.argv[1]))
+        explorer_tables()
