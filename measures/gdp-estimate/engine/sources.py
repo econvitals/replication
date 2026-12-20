@@ -122,6 +122,7 @@ MONTHLY = {
     "hours_other_emp":     ("bls", "CES8000000006"),           # other services, production and nonsupervisory
     "hours_other_awh":     ("bls", "CES8000000007"),
     "self_employed_at_work": ("bls", "LNU02033371"),           # unincorporated nonfarm self-employed at work, NSA
+    "rig_count":           ("rigs", "baker_hughes"),           # monthly mean of the weekly U.S. rotary rig count
     "ppi_capital_equipment": ("bls", "WPSFD41312"),           # private capital equipment
     "ppi_construction_inputs": ("bls", "WPUIP2300001"),        # inputs to construction industries
     "ppi_finished_goods":  ("bls", "WPSFD49207"),
@@ -208,6 +209,16 @@ def _bls_levels(ids: list[str], start_year: int = 1992) -> dict[str, pd.Series]:
         obs = sorted(got.get(sid) or [], key=lambda o: o.d)
         out[sid] = pd.Series([o.v for o in obs], index=[pd.Period(o.d, freq="M") for o in obs], name=sid, dtype=float)
     return out
+
+
+def _rig_count() -> pd.Series:
+    """Baker Hughes' weekly U.S. rotary rig count, averaged by month."""
+    from .public_doors import baker_hughes
+    obs = baker_hughes.us_rig_count()
+    w = pd.Series({pd.Timestamp(o.d): float(o.v) for o in obs if o.v is not None}).sort_index()
+    m = w.resample("ME").mean().dropna()
+    m.index = m.index.to_period("M")
+    return m
 
 
 def _fred_series(door: str, addr: str) -> pd.Series:
@@ -393,9 +404,9 @@ def refresh(bls_too: bool = True, names=None) -> dict:
             fetched[ds] = True
             latest[n] = f"ERR {type(e).__name__}: {str(e)[:80]}"
     for n, (door, a) in MONTHLY.items():
-        if door in ("fred", "provider", "c30", "exhibit") and pick(n):
+        if door in ("fred", "provider", "rigs", "c30", "exhibit") and pick(n):
             try:
-                s = _publisher_or_fred(n, lambda: _c30(a) if door == "c30" else _exhibit(a) if door == "exhibit"
+                s = _publisher_or_fred(n, lambda: _rig_count() if door == "rigs" else _c30(a) if door == "c30" else _exhibit(a) if door == "exhibit"
                                        else _fred_series(door, a))
                 _save_cache(n, {str(k): v for k, v in s.items()})
                 latest[n] = f"ERR {s.attrs['fallback']}" if s.attrs.get("fallback") else (
@@ -455,7 +466,7 @@ def monthly(name: str) -> pd.Series:
                                           "bls": lambda: _bls_levels([a])[a],
                                           "fred": lambda: _fred_series("fred", a),
                                           "provider": lambda: _fred_series("provider", a),
-                                          "c30": lambda: _c30(a), "exhibit": lambda: _exhibit(a)}[door])
+                                          "rigs": _rig_count, "c30": lambda: _c30(a), "exhibit": lambda: _exhibit(a)}[door])
             _save_cache(name, {str(k): v for k, v in s.items()})
             d = {str(k): v for k, v in s.items()}
         _MEM[name] = _to_series(d, "M")

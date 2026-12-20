@@ -27,10 +27,11 @@ THE TEN COMPONENTS:
                 revised history (R² 0.70) but a worse real-time back-test (last day 1.005 vs 0.942).
   structures    private nonresidential construction spending, NOMINAL — the bridge's intercept
                 carries average inflation (deflating by the PPI for construction inputs, a
-                commodity index, made the fit worse: R² 0.34 against 0.60 nominal, 2012-2026);
-                later months on the 12-month trend. The Baker Hughes rig count, for the oil and
-                gas wells VIP leaves out, was a second regressor 2026-10-19 to 10-28 and is gone:
-                the publisher blocks scripted downloads and EIA's copy runs months behind.
+                commodity index, made the fit worse: R² 0.34 against 0.60 nominal, 2012-2026) —
+                and the Baker Hughes rig count (monthly mean), for the oil and gas wells VIP leaves
+                out (real-time back-test 2026-12-20: last day 0.895 vs 0.909 without it; out
+                2026-10-28 to 12-20 while Baker Hughes blocked scripted downloads, back under its
+                written permission); later months on the 12-month trend.
   residential   private residential construction spending's nominal growth less the trend of
                 BEA's own residential deflator (the mean of its last four published quarters;
                 R² 0.44 against 0.37 with the construction-inputs PPI); later months
@@ -125,7 +126,11 @@ TREND_QUARTERS = 4
 import os as _os
 INV_SPLIT = _os.environ.get("GDP_NOWCAST_INV_SPLIT", "1") == "1"
 #: monthly sources a trend component adds as regressors: {component: {regressor: (sources summed)}}
-EXTRA_X = {"state_local": {"employment": ("emp_state", "emp_local"), "public": ("construction_public",)}}
+EXTRA_X = {"state_local": {"employment": ("emp_state", "emp_local"), "public": ("construction_public",)},
+           "structures": {"rigs": ("rig_count",)}}
+#: the rig count back in structures since 2026-12-20 (Baker Hughes' permission); 0 = the 2026-10-28..12-20 engine
+if _os.environ.get("GDP_NOWCAST_RIGS", "1") != "1":
+    del EXTRA_X["structures"]
 #: services months BEA has not printed: the trailing-12-month trend moved by service-sector hours'
 #: deviation from their own trend, at the monthly slope (2012-2026, 2020-21 out)
 SVC_HOURS = _os.environ.get("GDP_NOWCAST_SVC_HOURS", "1") == "1"

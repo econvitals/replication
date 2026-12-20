@@ -83,6 +83,7 @@ CARRIES = {
                      "construction_public", "construction_single_family", "construction_multifamily",
                      "construction_state_local"],
     "employment": ["emp_state", "emp_local", "hours_services"],
+    "rigs": ["rig_count"],
     "starts": ["housing_starts"], "new_home_sales": ["new_home_sales"],
     "trade": ["exports_goods_services", "imports_goods_services", "gold_exports", "gold_imports",
               "capgoods_imports", "capgoods_exports", "exports_goods", "imports_goods", "exports_services",
@@ -110,8 +111,15 @@ def _key() -> str | None:
     return None
 
 
+#: reports with no release schedule: {report: days after a month ends that its last week is in}
+SYNTHETIC = {"rigs": 7}
+
+
 def dates(report: str, refresh: bool = False) -> list[str]:
     """Every release date FRED lists for the report, ascending ISO strings; cached a day."""
+    if report in SYNTHETIC:
+        months = pd.period_range("1992-01", f"{dt.date.today().year + 1}-12", freq="M")
+        return [(m.to_timestamp(how="end").date() + dt.timedelta(days=SYNTHETIC[report])).isoformat() for m in months]
     rid = {**RELEASE_IDS, **DATES_ONLY_IDS}[report]
     if report in DAY_SPLIT:
         keep = DAY_SPLIT[report]
@@ -184,6 +192,10 @@ def month_map(report: str) -> dict:
     fp = first_prints(report)
     key = (report, len(ds), ds[-1] if ds else None, len(fp))
     if key in _MM:
+        return _MM[key]
+    if report in SYNTHETIC:
+        months = pd.period_range("1992-01", f"{dt.date.today().year + 1}-12", freq="M")
+        _MM[key] = {m: d for m, d in zip(months, ds)}
         return _MM[key]
     lag = LAG_MONTHS.get(report, 1)
     sched: dict = {}

@@ -9,6 +9,10 @@ the small readers below, which fetch the same numbers from the same public sourc
     bls_client   the BLS series the engine reads, from FRED, which republishes BLS's numbers unchanged
                  (BLS_ON_FRED gives each twin); needs FRED_API_KEY
     atlfed       the Atlanta Fed's GDPNow workbook: BEA's advance estimates and their release dates
+    baker_hughes the weekly U.S. rotary rig count (a regressor in the structures bridge), from the
+                 data file behind Econvitals' rig-count chart (RIG_COUNT). Baker Hughes publishes the
+                 count free at rigcount.bakerhughes.com but allows automated downloads only by
+                 arrangement; Econvitals has one, and posts the weekly series with its chart.
 
 The Census Bureau's APIs (EITS, international trade) and FRED's release calendars and archive
 (ALFRED) are read by the engine's own code, unchanged. `census_direct`, `census_ftd` and
@@ -164,10 +168,23 @@ def current_quarter() -> str:
     return str(sources.quarterly("gdp_growth").index[-1] + 1)
 
 
+# ---- the weekly rig count, from the data file behind Econvitals' rig-count chart ---------------------
+RIG_COUNT = "https://raw.githubusercontent.com/econvitals/econvitals-data/main/data/rig-count.json"
+
+
+def _us_rig_count(start=None) -> list:
+    """Weekly U.S. rotary rig count, ascending [Obs(date, rigs)], each week dated by its Monday."""
+    import json
+    rows = json.loads(econdata.get(RIG_COUNT))["data"]
+    out = [Obs(dt.date.fromisoformat(r["date"]), float(r["value"])) for r in rows if r.get("value") is not None]
+    return sorted(out, key=lambda o: o.d)
+
+
 # ---- the names the engine's code uses ------------------------------------------------------------
 bea = SimpleNamespace(series=_bea_series)
 fred = SimpleNamespace(series=_fred_series)
 bls_client = SimpleNamespace(fetch=_bls_fetch)
+baker_hughes = SimpleNamespace(us_rig_count=_us_rig_count)
 atlfed = SimpleNamespace(gdpnow_track_record=gdpnow_track_record, gdpnow_advance_dates=gdpnow_advance_dates)
 providers = SimpleNamespace(series=_not_here("a provider series"))
 census_direct = SimpleNamespace(series=_not_here("the trade report's Exhibit 1"))
