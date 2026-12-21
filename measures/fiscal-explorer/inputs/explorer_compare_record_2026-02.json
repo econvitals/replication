@@ -2,7 +2,7 @@
  "_about": "What the U.S. Fiscal Explorer's own engine gives with an earlier CBO forecast to compare with: written by inputs/cut_inputs.py --compare-record. Do not edit by hand.",
  "vintage": "CBO February 2026",
  "bundle_built": "2026-11-01",
- "engine_sha256": "f121db6a36aac5d5cf9b584e58b29005bcfee5de975a4c9056043465b28cb490",
+ "engine_sha256": "f00445ad083dccda55ecd3aea5cc66f8f36a54f7cbf57ae1fc086dad415aad3a",
  "bundle_sha256": "249f97413074b40cbbdf718c1a632b59d6a512f6c3532ef24c2d9e55a031d8a9",
  "specs": {
   "cbo_2025_01-level": {
