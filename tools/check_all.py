@@ -57,6 +57,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -200,12 +201,44 @@ def fingerprint(s: pd.Series) -> str:
     return hashlib.sha1(json.dumps(items).encode()).hexdigest()[:16]
 
 
+_COMMON_IMPORT = re.compile(r"^\s*(?:from\s+common\.(\w+)\s+import|import\s+common\.(\w+)|from\s+common\s+import\s+\(?([\w\s,]+))",
+                            re.M)
+
+
+def common_modules(folder: Path) -> list[Path]:
+    """The shared readers in common/ that the folder's scripts import, directly or through one another.
+    A form of import this cannot read (`from common import *`, a bare `import common`) counts every one."""
+    def imported(path: Path) -> set[str] | None:
+        text = path.read_text(errors="replace")
+        names: set[str] = set()
+        for a, b, c in _COMMON_IMPORT.findall(text):
+            names |= {a, b} if (a or b) else {n.strip() for n in c.split(",")}
+        names.discard("")
+        if "*" in text and re.search(r"from\s+common\s+import\s+\*", text) or re.search(r"^\s*import\s+common\s*$", text, re.M):
+            return None
+        return names
+    todo = [p for p in folder.rglob("*.py") if "__pycache__" not in p.parts]
+    seen: set[str] = set()
+    while todo:
+        names = imported(todo.pop())
+        if names is None:
+            return sorted((ROOT / "common").glob("*.py"))
+        for n in names - seen:
+            seen.add(n)
+            if (ROOT / "common" / f"{n}.py").exists():
+                todo.append(ROOT / "common" / f"{n}.py")
+    return sorted(p for p in (ROOT / "common").glob("*.py") if p.stem in seen or p.name == "__init__.py")
+
+
 def code_fingerprint(folder: Path) -> str:
     """What the folder's result depends on besides downloaded data: its scripts, check.json and
-    inputs/, and the shared readers in common/. A change to any of them is never a revision."""
+    inputs/, and the shared readers in common/ it imports. A change to any of them is never a
+    revision; a change to a shared reader it does not import is no change to it (2026-12-21: retiring
+    a measure in common/inflation.py turned the PCE tracking estimate, which never reads that file,
+    from waiting for the site into a failure)."""
     h = hashlib.sha1()
     files = sorted(folder.glob("*.py")) + [folder / "check.json"] + sorted(
-        p for p in (folder / "inputs").rglob("*") if p.is_file()) + sorted((ROOT / "common").glob("*.py"))
+        p for p in (folder / "inputs").rglob("*") if p.is_file()) + common_modules(folder)
     for p in files:
         if p.exists():
             h.update(str(p.relative_to(ROOT)).encode())

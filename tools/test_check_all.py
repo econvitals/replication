@@ -5,7 +5,7 @@
 Builds a throwaway copy of the checker with one made-up measure and replays nights against it with
 --compare-only: a match, an agency revision the site has not rebuilt from (waiting, not a failure),
 the site catching up (a match again), a site rebuild that still differs (a failure), a code change
-during a revision (a failure), and a site that never catches up (a failure after site_rebuild_days).
+during a revision (a failure; a shared reader in common/ counts only if the measure imports it), and a site that never catches up (a failure after site_rebuild_days).
 No network, no keys.
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATES = ["2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01"]
+SCRIPT = "from common.tracking import mom  # noqa: F401  (never run: the tests judge with --compare-only)\nprint('demo')\n"
 
 
 def _layout(tmp: Path) -> Path:
@@ -28,7 +29,7 @@ def _layout(tmp: Path) -> Path:
     m = tmp / "measures" / "demo"
     (m / "output").mkdir(parents=True)
     (m / "README.md").write_text("# Demo Measure\n")
-    (m / "replicate.py").write_text("print('demo')\n")
+    (m / "replicate.py").write_text(SCRIPT)
     (m / "check.json").write_text(json.dumps({"status": "reproduces", "compare": [
         {"output": "output/demo.csv", "output_column": "v", "published": "data/demo.json",
          "published_column": "v", "last_n": 10, "tolerance": 0.001}]}))
@@ -71,6 +72,17 @@ def test_revision_rule():
         assert rep["series"][0]["where"] == "latest"
         shutil.copy(tmp / "state.json", tmp / "waiting.json")
 
+        # A shared reader the measure does not import changes: still a revision, still waiting.
+        shutil.copy(tmp / "waiting.json", tmp / "other.json")
+        (tmp / "common" / "inflation.py").write_text((tmp / "common" / "inflation.py").read_text() + "\n# edited\n")
+        assert _night(tmp, "2026-11-25", "other.json")[:2] == (0, "WAITING FOR THE SITE")
+        # One it imports, even through another shared reader (tracking imports econdata): a failure.
+        econ = (tmp / "common" / "econdata.py").read_text()
+        (tmp / "common" / "econdata.py").write_text(econ + "\n# edited\n")
+        shutil.copy(tmp / "waiting.json", tmp / "used.json")
+        assert _night(tmp, "2026-11-25", "used.json")[:2] == (1, "DOES NOT MATCH")
+        (tmp / "common" / "econdata.py").write_text(econ)
+
         # Still waiting six days on; failing once the site has had seven days to catch up.
         shutil.copy(tmp / "waiting.json", tmp / "s6.json")
         assert _night(tmp, "2026-12-01", "s6.json")[:2] == (0, "WAITING FOR THE SITE")
@@ -94,7 +106,7 @@ def test_revision_rule():
         assert _night(tmp, "2026-11-25", "code.json")[:2] == (1, "DOES NOT MATCH")
 
         # A difference only further back is reported as history, not the latest values.
-        (m / "replicate.py").write_text("print('demo')\n")
+        (m / "replicate.py").write_text(SCRIPT)
         _ours(m, [1.5, 2.0, 3.0, 4.0]); _site(tmp, old)
         rep = _night(tmp, "2026-11-28", "fresh.json")[2]
         assert rep["series"][0]["where"] == "history", rep
