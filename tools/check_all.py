@@ -42,7 +42,7 @@ file nor the folder's code has changed since then, the only thing that moved is 
 script downloaded, and the folder is reported as WAITING FOR THE SITE, not as a mismatch. Once the
 site rebuilds its file, a difference that remains is a real one and fails the night; a site file
 that has not caught up within `site_rebuild_days` (check.json, default 7) fails it too. A changed
-script, check.json, input file or shared reader never counts as a revision.
+script, check.json, input file or shared reader the folder imports never counts as a revision.
 
     python tools/check_all.py --compare-only    # judge the outputs already written, rerunning nothing
 
