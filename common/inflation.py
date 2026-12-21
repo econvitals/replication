@@ -217,28 +217,6 @@ def pce_headline_indexes() -> pd.DataFrame:
     return bea_wide("T20804", "M", by="code")
 
 
-def core_pce_ex_housing_used_vehicles() -> pd.Series:
-    """Core PCE ex housing and used vehicles: used motor vehicles removed from BEA's core PCE ex
-    housing price index with a Törnqvist chain.
-
-    s_t = used-vehicle spending / (core spending - housing spending), and with s̄ = (s_t-1 + s_t)/2
-        Δln(index_t) = [Δln(core ex housing_t) - s̄ * Δln(used vehicles_t)] / (1 - s̄)
-    Only the changes matter; the level starts at core ex housing's first value.
-    """
-    exhou = pce_headline_indexes()["IA001176"]           # PCE excluding food, energy, and housing
-    prices, spend = pce_detail(by="code")
-    used_price = prices["DNPVRG"]                        # net purchases of used motor vehicles
-    used_spend = spend["DNPURC"] + spend["DUTRRC"]       # used autos + used light trucks
-    share = used_spend / (spend["DPCCRC"] - spend["DHSGRC"])  # core PCE spending less housing
-    d = pd.concat({"exhou": exhou, "used": used_price, "s": share}, axis=1).dropna()
-    s_bar = (d["s"] + d["s"].shift()) / 2
-    dlog = (np.log(d["exhou"] / d["exhou"].shift()) - s_bar * np.log(d["used"] / d["used"].shift())) / (1 - s_bar)
-    index = d["exhou"].iloc[0] * np.exp(dlog.fillna(0).cumsum())
-    # Econvitals stores this index to six decimals; rounding the same way makes the 1959-61
-    # changes (when the index is near 16) agree to the published fourth decimal.
-    return index.round(6)
-
-
 # ------------------------------------------------------------------------------ median and trimmed mean PCE
 ALPHA, BETA = 0.24, 0.31     # the Dallas Fed's trim: drop the lowest 24% and highest 31% of weight
 
@@ -320,11 +298,14 @@ def trimmed_mean_pce_official() -> pd.Series:
 # ------------------------------------------------------------------------------ the measure sets
 PCE_WINDOWS = [("1977-01-01", "2020-01-01"), ("1987-01-01", "2020-01-01"), ("2017-01-01", "2020-01-01")]
 CPI_WINDOWS = [("1996-01-01", "2020-01-01")]
-OPTIONAL_PCE = ("Core ex Housing and Used Cars",)   # rebuilt from detail; never holds the table back
+# Core ex Housing and Used Cars left the PCE table and the ecumenical on 2026-12-20 (Jason), and its
+# own chart was retired the same day. Kept as an empty tuple so a measure rebuilt from detail can
+# again be marked as never holding the table back.
+OPTIONAL_PCE = ()
 
 
 def pce_measures() -> dict:
-    """The eight PCE inflation measures, as index levels, in the order the site shows them."""
+    """The seven PCE inflation measures, as index levels, in the order the site shows them."""
     t = pce_headline_indexes()
     trim_est, med_est = pce_release_day_estimates()
     median = splice_release_day(median_pce_official(), med_est)
@@ -333,7 +314,6 @@ def pce_measures() -> dict:
         "Overall": t["DPCERG"].dropna(),
         "Core": t["DPCCRG"].dropna(),                     # PCE excluding food and energy
         "Core ex Housing": t["IA001176"].dropna(),
-        "Core ex Housing and Used Cars": core_pce_ex_housing_used_vehicles(),
         "Core Services ex Housing": t["IA001260"].dropna(),
         "Market Core": t["DPCXRG"].dropna(),              # market-based core, from 1987
         "Median": chain(median),

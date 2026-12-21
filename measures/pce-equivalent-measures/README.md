@@ -15,7 +15,6 @@ The constants as computed from the data available in November 2026:
 | PCE: overall | 0.00 | 1977–2020 |
 | PCE: core | 0.02 | 1977–2020 |
 | PCE: core ex housing | 0.23 | 1977–2020 |
-| PCE: core ex housing and used cars | 0.22 | 1977–2020 |
 | PCE: core services ex housing | −0.76 | 1977–2020 |
 | PCE: market-based core | 0.11 | 1987–2020 |
 | PCE: median | −0.50 | 1987–2020 |
@@ -28,7 +27,7 @@ The constants as computed from the data available in November 2026:
 | CPI: median | −0.67 | 1996–2020 |
 | CPI: trimmed mean | −0.36 | 1996–2020 |
 
-The adjustment is a historical average, so a measure whose gap to PCE has shifted will read a little high or low. The constants are Econvitals’ and fixed, not an agency’s. The Core Services ex Shelter row on the CPI side is itself an Econvitals aggregate ([its folder](../core-services-cpi-ex-shelter/)), and so is Core ex Housing and Used Cars on the PCE side ([its folder](../core-pce-ex-housing-used-vehicles/)).
+The adjustment is a historical average, so a measure whose gap to PCE has shifted will read a little high or low. The constants are Econvitals’ and fixed, not an agency’s. The Core Services ex Shelter row on the CPI side is itself an Econvitals aggregate ([its folder](../core-services-cpi-ex-shelter/)). (Core ex Housing and Used Cars was dropped from the PCE table on December 20, 2026.)
 
 **Run it.** `python replicate.py` (needs free `FRED_API_KEY` and `BEA_API_KEY`). Writes `output/adjusted_pce.csv` and `output/adjusted_cpi.csv` (one row per measure: `delta` is Adj., `h1`, `h3`, `h6`, `h12` the adjusted rates) and `output/adjustments.csv` (each constant to six decimals and the window it used). The measures are assembled in [`common/inflation.py`](../../common/inflation.py).
 

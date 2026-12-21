@@ -2,7 +2,7 @@
 
 **On econvitals.org:** [Inflation › Underlying](https://econvitals.org/inflation/#underlying) (the two tiles), [Inflation › PCE](https://econvitals.org/inflation/#pce) (the chart “Underlying PCE Inflation”) and [PCE inflation detail](https://econvitals.org/inflation/pcedetail/). The full CPI-based series behind the second tile is published as `data/underlying-inflation-cpi.json` in the [Econvitals data repository](https://github.com/econvitals/econvitals-data). Method note: [Methods](https://econvitals.org/methods/#ecumenical-underlying-inflation).
 
-**What it is.** A way to avoid taking a stance on the many time horizons or ways to measure inflation (Jason Furman started it in 2023). It takes eight PCE inflation measures (overall, core, core ex housing, core ex housing and used cars, core services ex housing, market-based core, median and trimmed mean) or seven CPI measures (overall, core, core ex shelter, core ex shelter and used cars, core services ex shelter, median and trimmed mean). Each is first put on a common footing by adding its long-run average gap to overall PCE inflation (the [PCE-equivalent step](../pce-equivalent-measures/)). Then each measure’s 3-, 6- and 12-month annualized rates are computed — 24 numbers for PCE, 21 for CPI — and the reading is their median. No single measure decides it, so a one-month swing in any one of them barely moves it.
+**What it is.** A way to avoid taking a stance on the many time horizons or ways to measure inflation (Jason Furman started it in 2023). It takes seven PCE inflation measures (overall, core, core ex housing, core services ex housing, market-based core, median and trimmed mean) or seven CPI measures (overall, core, core ex shelter, core ex shelter and used cars, core services ex shelter, median and trimmed mean). Each is first put on a common footing by adding its long-run average gap to overall PCE inflation (the [PCE-equivalent step](../pce-equivalent-measures/)). Then each measure’s 3-, 6- and 12-month annualized rates are computed — 21 numbers for each — and the reading is their median. No single measure decides it, so a one-month swing in any one of them barely moves it.
 
 The reading is computed only for a month every live measure has, from June 2017 on. A window that cannot be computed is left out rather than guessed: BLS collected no CPI for October 2025, so that month has no CPI-based reading, and a 3- or 6-month CPI change that starts in October 2025 drops out of the median. (A 12-month change whose base is October 2025 uses the geometric average of September and November 2025, Econvitals’ rule for that hole.) The second line on each chart is core inflation’s 6-month annualized rate in the same PCE-equivalent units.
 
@@ -15,7 +15,7 @@ The reading is computed only for a month every live measure has, from June 2017 
 | Overall | BEA table 2.8.4 `DPCERG` (FRED `PCEPI`) | BLS `CUSR0000SA0` |
 | Core | BEA `DPCCRG` (FRED `PCEPILFE`) | BLS `CUSR0000SA0L1E` |
 | Core ex housing / ex shelter | BEA `IA001176` | BLS `CUSR0000SA0L12E` |
-| … and used cars | Econvitals aggregate ([folder](../core-pce-ex-housing-used-vehicles/)) | BLS `CUSR0000SA0L12E4` |
+| … and used cars | — (dropped from the PCE basis on December 20, 2026) | BLS `CUSR0000SA0L12E4` |
 | Core services ex housing / ex shelter | BEA `IA001260` | Econvitals aggregate ([folder](../core-services-cpi-ex-shelter/)) |
 | Market-based core | BEA `DPCXRG` (from 1987) | — |
 | Median | Cleveland Fed median PCE (its full-history CSV) | Cleveland Fed median CPI (FRED `MEDCPIM157SFRBCLE`) |

@@ -41,7 +41,6 @@ Folders under [`posts/`](posts/) are the same kind of exception: each is the rep
 
 | Family | Measure | Matches |
 |:--:|:--:|:--:|
-| Inflation | [Core PCE ex Housing and Used Vehicles](measures/core-pce-ex-housing-used-vehicles/) | Exact |
 | Inflation | [Core Services CPI ex Shelter](measures/core-services-cpi-ex-shelter/) | Exact, with some recorded inputs |
 | Inflation | [Econvitals Ecumenical Underlying Inflation](measures/ecumenical-underlying-inflation/) | Exact, with some recorded inputs |
 | Inflation | [Econvitals Inflation Dispersion Index](measures/inflation-dispersion/) | Exact |

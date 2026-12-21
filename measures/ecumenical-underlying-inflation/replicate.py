@@ -3,7 +3,7 @@
     python replicate.py        # needs FRED_API_KEY and BEA_API_KEY; writes output/ecumenical_pce.csv
                                # and output/ecumenical_cpi.csv
 
-The ecumenical reading is the median of many underlying-inflation numbers: eight PCE measures
+The ecumenical reading is the median of many underlying-inflation numbers: seven PCE measures
 (or seven CPI measures), each at 3-, 6- and 12-month annualized rates, each first put in
 PCE-equivalent units by adding its fixed long-run gap to overall PCE inflation. The measures and
 the adjustment are built in common/inflation.py; this script takes the median.
