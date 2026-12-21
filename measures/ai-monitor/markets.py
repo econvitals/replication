@@ -137,13 +137,26 @@ NOTES: list[str] = []           # what the run had to do differently (a fallback
 
 # ------------------------------------------------------------------------------ downloads
 def fetch(url: str, headers: dict | None = None, timeout: int = 60) -> bytes:
-    """econdata.get's cache, with headers of our own (Nasdaq answers only a browser's User-Agent)."""
+    """econdata.get's cache, with headers of our own (Nasdaq answers only a browser)."""
     if not headers:
         return econdata.get(url, binary=True, timeout=timeout)
     path = econdata._cache_path(url, None)
     if path.exists() and time.time() - path.stat().st_mtime < econdata.CACHE_HOURS * 3600:
         return path.read_bytes()
-    r = requests.get(url, headers=headers, timeout=timeout)
+    r = None
+    if "api.nasdaq.com" in url:
+        # Since 2026-12-17 Nasdaq's service stalls a plain `requests` call until it times out while
+        # answering a Chrome-like handshake (curl_cffi) in under a second, as the page's builder found;
+        # without curl_cffi installed the plain call is still tried.
+        try:
+            from curl_cffi import requests as cffi_requests
+            r = cffi_requests.get(url, timeout=timeout, impersonate="chrome", headers={
+                "Accept": "application/json, text/plain, */*", "Origin": "https://www.nasdaq.com",
+                "Referer": "https://www.nasdaq.com/"})
+        except ImportError:
+            pass
+    if r is None:
+        r = requests.get(url, headers=headers, timeout=timeout)
     if r.status_code != 200 or not r.content:
         raise RuntimeError(f"HTTP {r.status_code} from {url}")
     econdata.CACHE.mkdir(parents=True, exist_ok=True)

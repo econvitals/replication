@@ -1,6 +1,7 @@
 pandas>=2.2
 numpy>=1.26
 requests>=2.31
+curl_cffi>=0.7    # Nasdaq's quote service answers only a browser-like handshake (the AI Monitor's prices)
 openpyxl>=3.1
 xlrd>=2.0       # the older .xls files (Robert Shiller's data, the New York Fed's recession and term premium files)
 statsmodels>=0.14   # only for the optional X-13 seasonal adjustment in the PCE tracking estimate
