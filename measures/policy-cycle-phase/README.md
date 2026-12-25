@@ -19,7 +19,7 @@ It is a heuristic, not a market-implied path, and the BIS series can trail a cen
 
 **Data.**
 
-- BIS, “Central bank policy rates” (dataset `WS_CBPOL`, daily, end of period), [stats.bis.org](https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?format=csv), areas US, XM, JP, GB, CA, AU, CH, SE, NO, NZ, CN, IN. The U.S. number is the midpoint of the target range; the euro-area number is the ECB’s deposit facility rate.
+- BIS, “Central bank policy rates” (dataset `WS_CBPOL`, daily, end of period), [stats.bis.org](https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.US?format=csv), areas US, XM, JP, GB, CA, AU, CH, SE, NO, NZ, CN, IN. When that service is down, the script (like the site’s builder) reads the same dataset from the BIS’s [bulk file](https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip). The U.S. number is the midpoint of the target range; the euro-area number is the ECB’s deposit facility rate.
 - Federal Reserve: FRED `DFEDTARU` and `DFEDTARL` (the target range; their midpoint).
 - ECB: the ECB Data Portal, series `FM.D.U2.EUR.4F.KR.DFR.LEV` (deposit facility rate).
 - Bank of England: its statistical database, series `IUDBEDR` (Bank Rate).

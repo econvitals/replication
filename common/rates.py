@@ -11,9 +11,12 @@ and identifies itself.
 """
 from __future__ import annotations
 
+import functools
 import io
 import json
 import math
+import sys
+import zipfile
 
 import numpy as np
 import pandas as pd
@@ -38,13 +41,49 @@ def published_anywhere(path: str) -> dict:
 BIS_URL = "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/D.{area}"
 
 
+# The same dataset as one download, from the BIS's separate file server. Read only when the data
+# service above does not answer (it was down for two days in December 2026).
+BIS_BULK_URL = "https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip"
+_bis_service_down = False
+
+
+@functools.lru_cache(maxsize=1)
+def _bis_bulk_daily() -> pd.DataFrame:
+    """Every daily policy rate in the BIS bulk file: columns area, TIME_PERIOD, OBS_VALUE."""
+    body = econdata.get(BIS_BULK_URL, timeout=300, binary=True)
+    keep = []
+    with zipfile.ZipFile(io.BytesIO(body)) as z, z.open(z.namelist()[0]) as f:
+        # Column headings read "CODE:Label", and so do the coded values ("D: Daily").
+        for part in pd.read_csv(f, dtype=str, chunksize=200_000,
+                                usecols=lambda c: c.split(":")[0] in
+                                ("FREQ", "REF_AREA", "TIME_PERIOD", "OBS_VALUE")):
+            part.columns = [c.split(":")[0] for c in part.columns]
+            part = part[part["FREQ"].str.split(":").str[0] == "D"]
+            keep.append(pd.DataFrame({"area": part["REF_AREA"].str.split(":").str[0],
+                                      "TIME_PERIOD": part["TIME_PERIOD"],
+                                      "OBS_VALUE": part["OBS_VALUE"]}))
+    return pd.concat(keep, ignore_index=True)
+
+
 def bis_policy_rate(area: str, start: str = "2015-01-01") -> pd.Series:
     """Daily central-bank policy rate (percent, end of day) from the BIS "Central bank policy
     rates" dataset. `area` is the BIS code: US, XM (euro area), JP, GB, CA, AU, CH, SE, NO, NZ,
-    CN, IN, ..."""
-    text = econdata.get(BIS_URL.format(area=area), {"startPeriod": start, "format": "csv"},
-                        timeout=120)
-    df = pd.read_csv(io.StringIO(text), usecols=["TIME_PERIOD", "OBS_VALUE"])
+    CN, IN, ... When the BIS data service is down, the same series is read from its bulk file."""
+    global _bis_service_down
+    try:
+        if _bis_service_down:       # one refusal is enough: do not retry it for every bank
+            raise RuntimeError("did not answer earlier in this run")
+        text = econdata.get(BIS_URL.format(area=area), {"startPeriod": start, "format": "csv"},
+                            timeout=120)
+        df = pd.read_csv(io.StringIO(text), usecols=["TIME_PERIOD", "OBS_VALUE"])
+    except RuntimeError as exc:
+        if not _bis_service_down:
+            print(f"BIS data service: {exc}; reading the bulk file instead", file=sys.stderr)
+        _bis_service_down = True
+        df = _bis_bulk_daily()
+        df = df[(df["area"] == area) & (df["TIME_PERIOD"] >= start)]
+        if df.empty:
+            raise RuntimeError(f"the BIS bulk file has no daily policy rate for {area}") from exc
     s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
                   index=pd.to_datetime(df["TIME_PERIOD"]), name=area)
     return s.dropna().sort_index()
