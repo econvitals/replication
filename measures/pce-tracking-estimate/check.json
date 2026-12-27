@@ -2,6 +2,8 @@
   "status": "close",
   "timeout_seconds": 900,
   "needs_keys": ["BEA_API_KEY"],
+  "site_rebuild_days": 21,
+  "site_rebuild_days_why": "The published series is a point-in-time record: a month's row is never rebuilt, and the next row arrives only with the next PCE release, about two weeks after the PPI re-estimates its seasonal factors. A week is too short for that wait. A change to the script still fails the same night.",
   "compare": [
     {"output": "output/pce_tracking.csv", "output_index": "record", "output_column": "core_before_offset",
      "published": "repo:history/pce-tracking.csv", "published_index": "record",
