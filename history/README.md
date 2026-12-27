@@ -33,7 +33,7 @@ Rebuild: `python measures/composite-gdp-tracker/history.py`.
 
 ## CPI tracking
 
-`cpi-tracking.csv`: every CPI tracking estimate, one row per month per day it was made, for twelve cuts (one-month and 12-month changes), beside BLS’s first print and the miss. `last_before_release` marks the final estimate. The estimate is made a few days before each CPI release and is not shown on the site beforehand; a month appears here only after BLS has published it.
+`cpi-tracking.csv`: every CPI tracking estimate, one row per month per day it was made, for twelve cuts (one-month and 12-month changes), beside BLS’s first print and the miss. `last_before_release` marks the final estimate. The estimate is made before each CPI release; since December 2026 the site shows headline and core once the month’s estimate is final, and the other cuts are not shown beforehand; a month appears here only after BLS has published it.
 
 `cpi-tracking-backtest.csv` (back-test): the estimate of every month since 2015, each made only from earlier data (with today’s seasonal factors, since BLS does not keep old ones for the components), beside BLS’s and the Cleveland Fed’s published figures. BLS revises five years of seasonal factors each February, after which this file is regenerated.
 

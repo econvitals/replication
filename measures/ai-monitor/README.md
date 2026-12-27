@@ -2,7 +2,7 @@
 
 **On econvitals.org:** the [AI Monitor](https://econvitals.org/tools/ai-monitor/). The page’s About tab states every method in words.
 
-**What it is.** Where AI shows up in the U.S. economy so far: jobs, investment and trade, markets, productivity and research. Most of the page is publishers’ own series. This folder rebuilds what Econvitals computes itself, in four sections, each a fresh implementation that shares no code with Econvitals’ builders:
+**What it is.** Where AI shows up in the U.S. economy so far: jobs, investment and trade, markets, productivity and research. Most of the page is publishers’ own series. This folder rebuilds what Econvitals computes itself, in five sections, each a fresh implementation that shares no code with Econvitals’ builders:
 
 | Section | Script | On the page | Matches |
 |:---:|:---:|:---:|:---:|
@@ -12,7 +12,7 @@
 | California unemployment claims | `claims.py` | claims by exposure quarter, by college graduates, the Bay Area and information and professional services (Jobs → Other) | Exact (to the page’s one decimal) |
 | Unemployment and employment rates | `survey.py` | unemployment by AI-exposure fifth; recent graduates’ unemployment and employment rates | Exact; **run by hand** (IPUMS microdata) |
 
-**Run it.** `python replicate.py` runs the four sections the nightly check runs (Markets needs a free `BEA_API_KEY`; the industries comparison needs [Node.js](https://nodejs.org/) 18 or later). `python survey.py --pull` (with an `IPUMS_API_KEY`) or `python survey.py --microdata <folder>` runs the fourth. Results go to `output/`. `check.json` lists every comparison with the page’s data files; it is assembled from the sections’ `check-<section>.json` by `merge_checks.py`.
+**Run it.** `python replicate.py` runs the four sections the nightly check runs (Markets needs a free `BEA_API_KEY`; the industries comparison needs [Node.js](https://nodejs.org/) 18 or later). `python survey.py --pull` (with an `IPUMS_API_KEY`) or `python survey.py --microdata <folder>` runs the fifth. Results go to `output/`. `check.json` lists every comparison with the page’s data files; it is assembled from the sections’ `check-<section>.json` by `merge_checks.py`.
 
 **Not here.** Series the page copies from their publishers (the Census Bureau’s business survey, Ramp, the AI companies’ usage data, payroll and price series) and the site-wide charts that have folders of their own (the data-center trade balance: [`data-center-trade`](../data-center-trade/); jobs in detailed industries against trend: [`trend-gaps`](../trend-gaps/)).
 
