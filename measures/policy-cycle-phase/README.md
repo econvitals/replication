@@ -7,7 +7,7 @@
 - the **policy rate** is the Bank for International Settlements’ daily series, topped up from four central banks’ own same-day feeds (the Federal Reserve, the European Central Bank, the Bank of England and the Bank of Canada) when the BIS trails them. A feed is used only after it agrees with the BIS on the BIS’s own last date;
 - the **last move** is the most recent day the rate changed, and its size;
 - a hike or cut in the **last six months** makes a bank *Hiking* or *Cutting*; a last move **six to twelve months** old makes it *On Hold*; **older than a year**, *Paused* (a month is 30.44 days);
-- the **year-to-date change** is today’s rate less the rate on January 1.
+- the **year-to-date change** is the latest rate less the rate on January 1 of the year that reading is dated in, so a row still dated December keeps that year’s change on January 1.
 
 It is a heuristic, not a market-implied path, and the BIS series can trail a central bank by a week or more. The matrix’s “next expected move” (a hand-set desk view or a lean read off the phase) is not part of this rule and is not rebuilt here.
 

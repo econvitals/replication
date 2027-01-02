@@ -115,7 +115,8 @@ def stance(s, today):
         else:
             phase = "Paused"
         out.update(last_move_date=when.date(), last_move_bps=bps, phase=phase)
-    jan1 = s[s.index <= pd.Timestamp(today.year, 1, 1)]
+    # The year is the reading's own: a rate last observed in December keeps that year's change.
+    jan1 = s[s.index <= pd.Timestamp(s.index[-1].year, 1, 1)]
     out["ytd_bps"] = round((out["rate"] - jan1.iloc[-1]) * 100) if len(jan1) else None
     out["phase_code"] = PHASE_CODE[out["phase"]]
     return out

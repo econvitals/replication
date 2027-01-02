@@ -115,7 +115,13 @@ def curve_us():
     since = curve.index[-1] - pd.DateOffset(days=45)
     frames = []
     for year in range(since.year, dt.date.today().year + 1):
-        df = pd.read_csv(io.StringIO(get(TREASURY.format(y=year))))
+        try:
+            df = pd.read_csv(io.StringIO(get(TREASURY.format(y=year))))
+        except RuntimeError as exc:
+            # A new year's file does not exist until Treasury posts that year's first curve.
+            if "HTTP 404" in str(exc) and year > since.year and dt.date.today() <= dt.date(year, 1, 10):
+                continue
+            raise
         df.index = pd.to_datetime(df.pop("Date"), format="%m/%d/%Y")
         frames.append(df[[c for c in UST_TENORS if c in df.columns]].rename(columns=UST_TENORS))
     par = pd.concat(frames).sort_index()
